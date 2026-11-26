@@ -1,5 +1,6 @@
 ---
 import FlowTable from "../shared/FlowTable.astro";
+import SectionHeading from "../shared/SectionHeading.astro";
 import Screenshot from "../shared/Screenshot.astro";
 
 interface Props {
@@ -26,6 +27,8 @@ interface Props {
   };
   search: {
     title: string;
+    hint: string;
+    cta: string;
   };
 }
 
@@ -43,15 +46,12 @@ const pdpImagePaths = [
 
 <div class="systems" id="systems">
 
-  <section class="decision-block">
+  <section class="decision-block" id="key-decision-1">
 
-    <span class="decision-label">
-      {eyebrows[0]}
-    </span>
-
-    <h3 class="decision-title">
-      {model.title}
-    </h3>
+    <SectionHeading
+      eyebrow={eyebrows[0]}
+      title={model.title}
+    />
 
     <p class="block-text">
       {model.text}
@@ -83,21 +83,17 @@ const pdpImagePaths = [
 
   </section>
 
-  <section class="decision-block">
+  <section class="decision-block" id="key-decision-2">
 
-    <span class="decision-label">
-      {eyebrows[1]}
-    </span>
-
-    <h3 class="decision-title">
-      {pdp.title}
-    </h3>
+    <SectionHeading
+      eyebrow={eyebrows[1]}
+      title={pdp.title}
+    />
 
     <div class="screenshot-grid" data-lightbox-group="pdp">
       {
         pdp.images.map((label, index) => (
           <Screenshot
-            id={`PDP ${index + 1}`}
             label={label}
             src={pdpImagePaths[index]}
           />
@@ -115,25 +111,23 @@ const pdpImagePaths = [
       <FlowTable
         title={pdp.affectsTitle}
         rows={pdp.affects}
+        stackedLabels
       />
 
     </div>
 
   </section>
 
-  <section class="decision-block">
+  <section class="decision-block" id="key-decision-3">
 
     <div class="decision-row">
 
       <div class="decision-heading">
 
-        <span class="decision-label">
-          {eyebrows[2]}
-        </span>
-
-        <h3 class="decision-title">
-          {orders.title}
-        </h3>
+        <SectionHeading
+          eyebrow={eyebrows[2]}
+          title={orders.title}
+        />
 
       </div>
 
@@ -153,12 +147,12 @@ const pdpImagePaths = [
 
     <div class="diagram-panel">
 
-      <div class="diagram">
+      <div class="diagram diagram-horizontal">
         {
           orders.chain.map((node, index) => (
             <>
               <span class="diagram-node">{node}</span>
-              {index < orders.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">↓</span>}
+              {index < orders.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">→</span>}
             </>
           ))
         }
@@ -168,23 +162,27 @@ const pdpImagePaths = [
 
   </section>
 
-  <section class="decision-block">
+  <section class="decision-block" id="key-decision-4">
 
-    <span class="decision-label">
-      {eyebrows[3]}
-    </span>
+    <SectionHeading
+      eyebrow={eyebrows[3]}
+      title={search.title}
+    />
 
-    <h3 class="decision-title">
-      {search.title}
-    </h3>
+    <div class="prototype-actions">
 
-    <div class="prototype-frame">
+      <p class="prototype-hint">
+        {search.hint}
+      </p>
 
-      <iframe
-        src={`${base}Prototipos/buscador-inteligente-laboratorio.html`}
-        title={search.title}
-        loading="lazy"
-      ></iframe>
+      <a
+        class="prototype-button"
+        href={`${base}Prototipos/buscador-inteligente-laboratorio.html`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {search.cta}
+      </a>
 
     </div>
 
@@ -198,42 +196,18 @@ const pdpImagePaths = [
 .decision-block {
 
   margin-top: var(--section-spacing);
+
+  padding-top: var(--gap-elements);
+
+  border-top: 1px solid var(--color-border);
+
+  scroll-margin-top: var(--space-xl);
 }
 
 
-.decision-label {
+.decision-heading :global(.section-heading) {
 
-  display: block;
-
-  margin-bottom: var(--gap-label);
-
-  color: var(--color-accent);
-
-  font-family: var(--font-mono);
-
-  font-size: var(--text-label);
-
-  font-weight: var(--weight-medium);
-
-  letter-spacing: 0;
-
-  line-height: var(--line-height-label);
-
-  text-transform: uppercase;
-}
-
-
-.decision-title {
-
-  margin: 0;
-
-  color: var(--color-highlight);
-
-  font-size: var(--text-subheading);
-
-  font-weight: var(--weight-medium);
-
-  line-height: var(--line-height-h3);
+  margin-bottom: 0;
 }
 
 
@@ -258,6 +232,10 @@ const pdpImagePaths = [
   align-items: start;
 
   gap: var(--gap-elements);
+}
+
+
+.block-text + .decision-row {
 
   margin-top: var(--gap-elements);
 }
@@ -292,6 +270,22 @@ const pdpImagePaths = [
   align-items: center;
 
   gap: var(--gap-grid);
+}
+
+
+.diagram-horizontal {
+
+  flex-direction: row;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+}
+
+
+.diagram-horizontal .diagram-node {
+
+  width: auto;
 }
 
 
@@ -355,7 +349,11 @@ const pdpImagePaths = [
 
   display: flex;
 
-  align-items: baseline;
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
 
   gap: var(--gap-elements);
 
@@ -397,33 +395,73 @@ const pdpImagePaths = [
 }
 
 
-.prototype-frame {
+.prototype-actions {
 
-  width: 100%;
+  display: flex;
 
-  aspect-ratio: 16 / 10;
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: var(--gap-elements);
 
   margin-top: var(--gap-elements);
 
-  overflow: hidden;
+  padding: var(--padding-callout);
 
   border: 1px solid var(--color-border);
 
-  border-radius: var(--radius-image-lg);
+  border-radius: var(--radius-callout);
 
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-callout);
 }
 
 
-.prototype-frame iframe {
+.prototype-hint {
 
-  display: block;
+  margin: 0;
 
-  width: 100%;
+  color: var(--color-text-secondary);
 
-  height: 100%;
+  font-size: var(--text-table);
 
-  border: 0;
+  line-height: var(--line-height-small);
+}
+
+
+.prototype-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  padding: var(--space-xs) var(--space-sm);
+
+  border-radius: var(--radius-sm);
+
+  background: var(--color-accent);
+
+  color: var(--color-bg-primary);
+
+  font-family: var(--font-body);
+
+  font-size: var(--text-label);
+
+  font-weight: var(--weight-medium);
+
+  line-height: var(--line-height-label);
+
+  text-decoration: none;
+
+  transition: opacity .2s ease;
+}
+
+
+.prototype-button:hover {
+
+  opacity: .85;
 }
 
 
@@ -439,11 +477,18 @@ const pdpImagePaths = [
 
   .stat-callout {
 
-    align-items: flex-start;
-
     flex-direction: column;
 
     gap: var(--space-xs);
+
+  }
+
+
+  .prototype-actions {
+
+    align-items: flex-start;
+
+    flex-direction: column;
 
   }
 

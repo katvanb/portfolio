@@ -675,6 +675,12 @@ const fr = {
         "KEY DECISION 3",
         "KEY DECISION 4"
       ],
+      indexLabels: [
+        "Décision clé 1",
+        "Décision clé 2",
+        "Décision clé 3",
+        "Décision clé 4"
+      ],
       model: {
         title: "Modèle Client / Contact",
         text:
@@ -695,13 +701,13 @@ const fr = {
           "PDP 3 — Variantes",
           "PDP 4 — Produits de gamme"
         ],
-        branchesTitle: "Branches sur la PDP",
+        branchesTitle: "Branches",
         branches: [
           "Les variantes dépendent du produit, pas du client.",
           "Ce qui concerne le client est de savoir s'il a une remise par défaut sur ce produit.",
           "Et s'il peut demander un devis sur la commande complète pour obtenir un meilleur prix."
         ],
-        affectsTitle: "Ce qui varie réellement par client",
+        affectsTitle: "Comment je l'ai géré",
         affects: [
           {
             label: "Remise par défaut",
@@ -722,7 +728,9 @@ const fr = {
         chain: ["COMMANDE", "BON DE LIVRAISON", "LIGNE"]
       },
       search: {
-        title: "La recherche comme outil de travail"
+        title: "La recherche comme outil de travail",
+        hint: "Vous voulez essayer le prototype ? Ouvrez-le dans un nouvel onglet.",
+        cta: "Essayer le prototype"
       }
     },
 

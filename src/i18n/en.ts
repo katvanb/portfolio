@@ -675,6 +675,12 @@ const en = {
         "KEY DECISION 3",
         "KEY DECISION 4"
       ],
+      indexLabels: [
+        "Key decision 1",
+        "Key decision 2",
+        "Key decision 3",
+        "Key decision 4"
+      ],
       model: {
         title: "Customer / Contact Model",
         text:
@@ -695,13 +701,13 @@ const en = {
           "PDP 3 — Variants",
           "PDP 4 — Family Products"
         ],
-        branchesTitle: "Branches on the PDP",
+        branchesTitle: "Branches",
         branches: [
           "Variants depend on the product, not on the customer.",
           "What affects the customer is whether they have a default discount on that product.",
           "And whether they can request a quote for the whole order to get a better price."
         ],
-        affectsTitle: "What actually varies per customer",
+        affectsTitle: "How I managed it",
         affects: [
           {
             label: "Default discount",
@@ -722,7 +728,9 @@ const en = {
         chain: ["ORDER", "DELIVERY NOTE", "LINE"]
       },
       search: {
-        title: "Search as a work tool"
+        title: "Search as a work tool",
+        hint: "Want to try the prototype? Open it in a new tab.",
+        cta: "Try the prototype"
       }
     },
 

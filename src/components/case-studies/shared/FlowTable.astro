@@ -7,12 +7,13 @@ interface Row {
 interface Props {
   title?: string;
   rows: Row[];
+  stackedLabels?: boolean;
 }
 
-const { title, rows } = Astro.props;
+const { title, rows, stackedLabels = false } = Astro.props;
 ---
 
-<div class="flow-table">
+<div class:list={["flow-table", { "stacked-labels": stackedLabels }]}>
 
   {
     title && (
@@ -82,6 +83,16 @@ const { title, rows } = Astro.props;
 }
 
 
+.stacked-labels .flow-rows li {
+
+  align-items: flex-start;
+
+  flex-direction: column;
+
+  gap: var(--space-xs);
+}
+
+
 .flow-label {
 
   flex-shrink: 0;
@@ -99,6 +110,14 @@ const { title, rows } = Astro.props;
   text-transform: uppercase;
 
   letter-spacing: 0;
+}
+
+
+.stacked-labels .flow-label {
+
+  min-width: 0;
+
+  text-transform: none;
 }
 
 

@@ -675,6 +675,12 @@ const es = {
         "KEY DECISION 3",
         "KEY DECISION 4"
       ],
+      indexLabels: [
+        "Decisión clave 1",
+        "Decisión clave 2",
+        "Decisión clave 3",
+        "Decisión clave 4"
+      ],
       model: {
         title: "Modelo Cliente / Contacto",
         text:
@@ -695,13 +701,13 @@ const es = {
           "PDP 3 — Variantes",
           "PDP 4 — Productos de familia"
         ],
-        branchesTitle: "Ramas en la PDP",
+        branchesTitle: "Ramas",
         branches: [
           "Las variantes dependen del producto, no del cliente.",
           "Lo que afecta al cliente es si tiene un descuento predeterminado sobre ese producto.",
           "Y si puede solicitar cotización del pedido completo para obtener mejor precio."
         ],
-        affectsTitle: "Qué varía realmente por cliente",
+        affectsTitle: "Cómo lo gestioné",
         affects: [
           {
             label: "Descuento predeterminado",
@@ -722,7 +728,9 @@ const es = {
         chain: ["ORDEN", "NOTA DE ENTREGA", "LÍNEA"]
       },
       search: {
-        title: "La búsqueda como herramienta de trabajo"
+        title: "La búsqueda como herramienta de trabajo",
+        hint: "¿Quieres probar el prototipo? Ábrelo en una pestaña nueva.",
+        cta: "Probar el prototipo"
       }
     },
 
