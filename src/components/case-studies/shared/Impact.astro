@@ -6,8 +6,8 @@ interface Props {
   eyebrow?: string;
   number?: string;
   title: string;
-  limitationTitle: string;
-  limitation: string;
+  limitationTitle?: string;
+  limitation?: string;
   columns: string[];
   rows: string[][];
   tableNote?: string;
@@ -41,17 +41,21 @@ const {
 
   <SectionHeading number={number} title={title} eyebrow={eyebrow} />
 
-  <div class="limitation">
+  {
+    limitationTitle && limitation && (
+      <div class="limitation">
 
-    <span class="limitation-label">
-      {limitationTitle}
-    </span>
+        <span class="limitation-label">
+          {limitationTitle}
+        </span>
 
-    <p class="limitation-text">
-      {limitation}
-    </p>
+        <p class="limitation-text">
+          {limitation}
+        </p>
 
-  </div>
+      </div>
+    )
+  }
 
   <DataTable
     columns={columns}

@@ -31,14 +31,14 @@ const fr = {
           title: "D'une idée à une plateforme de certification évolutive",
           tags: ["stratégie produit", "design de systèmes", "architecture", "ux entreprise"],
           link: `${import.meta.env.BASE_URL}fr/work/credential-platform/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/asset-01.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/mini.jpg`
         },
 
         {
           title: "Des achats assistés vers le libre-service",
           tags: ["découverte produit", "ux complexe", "libre-service", "systèmes métier"],
           link: `${import.meta.env.BASE_URL}fr/work/b2b-commerce/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/cover.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/mini.jpg`
         }
 
       ],
@@ -146,8 +146,8 @@ const fr = {
       tag: "PLATEFORME DE CERTIFICATS · SECTEUR ÉDUCATION ET ENTREPRISE",
       title: "D'une institution linéaire à un système multi-organisation",
       description: [
-        "Une plateforme B2B où les établissements scolaires, les entreprises et les organismes certificateurs émettent, gèrent et vérifient des certificats numériques —diplômes, certificats, badges et micro-certifications— en s'appuyant sur des standards internationaux tels que Blockchain, Open Badges et les Certificats Vérifiables du W3C.",
-        "Le projet partait de zéro. J'ai conçu le modèle organisationnel, le système de rôles et de permissions, la logique de crédits et les parcours qui permettent d'émettre des certificats à grande échelle sans que l'opération ne s'effondre."
+        "Une plateforme B2B qui aide les émetteurs de certificats à gérer et vérifier des certificats numériques à l'aide de standards mondiaux tels que Blockchain, Open Badges et les Verifiable Credentials du W3C.",
+        "Je l'ai construite de zéro (0 → 1) et j'ai conçu le fonctionnement des organisations, des rôles, des permissions, des règles de crédits et des parcours, afin que les certificats puissent être délivrés à grande échelle sans chaos opérationnel."
       ],
       role: "Product Designer",
       timeline: "2 ans · 3 livraisons de fonctionnalités (2 produit + 1 technique) · 4e itération en planification",
@@ -155,7 +155,7 @@ const fr = {
       focus: "2 fondatrices (ingénieures système) avec le mandat de répliquer un concurrent du secteur",
       ndaText:
         "Les détails ont été généralisés afin de protéger la confidentialité du client.",
-      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/hero.jpg`
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/Hero.jpg`
     },
 
     challenge: {
@@ -589,15 +589,16 @@ const fr = {
       tag: "B2B COMMERCE · DISTRIBUTION DE FOURNITURES DE LABORATOIRE",
       title: "De la vente assistée à l'auto-service",
       description: [
-        "Un distributeur leader de matériel, réactifs et équipements pour laboratoires du Pays Basque fonctionnait avec un processus entièrement manuel : commandes par téléphone et e-mail, catalogues en PDF, devis par e-mail et gestion des incidents sans plateforme. L'ERP était interne ; le client final n'y touchait jamais.",
-        "Mon travail consistait à traduire un modèle d'affaires fragmenté et manuel en un système d'auto-service fiable, scalable, et qui ne cannibalise pas la relation client."
+        "Un distributeur leader de matériels, réactifs et équipements de laboratoire en Espagne et au Portugal fonctionnait entièrement manuellement. Son ERP était interne : les employés l'utilisaient pour les achats et la gestion des stocks, mais les clients n'y avaient jamais accès.",
+        "J'ai transformé cette opération manuelle et fragmentée en une plateforme de libre-service fiable et évolutive, tout en conservant une expérience familière, en réduisant au minimum la courbe d'apprentissage et sans obliger les clients à changer leurs habitudes de travail."
       ],
       role: "Product Designer (encadrant 1 UI/UX Designer et supervisant 3 développeurs)",
       timeline: "2 ans · 3 versions livrées · 4e en planification",
       team: "PM (manager direct) · PO client · Équipe technique · Marketing · Ventes · Opérations",
       focus: "Référence constante : Fisher Scientific, le concurrent principal",
       ndaText:
-        "Les détails ont été généralisés afin de protéger la confidentialité du client."
+        "Les détails ont été généralisés afin de protéger la confidentialité du client.",
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/Hero.jpg`
     },
 
     challenge: {
@@ -653,7 +654,7 @@ const fr = {
       ],
       pivotLabel: "Le défi de conception n'était pas…",
       pivot:
-        "Mettre un catalogue en ligne. Il s'agissait de traduire un modèle d'affaires fragmenté et manuel en un système d'auto-service fiable, scalable, et qui ne cannibalise pas la relation client."
+        "Transformer un processus de commande B2B manuel en un système en libre-service adopté, capable de gérer la complexité opérationnelle réelle."
     },
 
     vision: {
@@ -838,66 +839,40 @@ const fr = {
     impact: {
       number: "04",
       title: "Impact : Ce que Nous Savons (Sans Métriques Formelles)",
-      limitationTitle: "Limitation honnête",
-      limitation:
-        "L'entreprise n'a jamais défini de métriques formelles. La mesure reposait sur la satisfaction des parties prenantes — ce qui était demandé versus ce qui a été livré — et non sur le comportement des utilisateurs finaux.",
-      columns: ["Domaine", "Avant", "Après", "Preuve"],
+      columns: ["Domaine", "Impact"],
       rows: [
         [
-          "Gestion des commandes",
-          "100% par téléphone et e-mail",
-          "Auto-service sur le portail",
-          "Moins d'appels pour la gestion des commandes"
+          "Processus commercial",
+          "Est passé du téléphone, de l'e-mail et des PDF à une plateforme en libre-service pour les commandes et les devis."
         ],
         [
-          "Support technique",
-          "E-mails directs sans traçabilité",
-          "Tickets centralisés sur la plateforme et l'ERP",
-          "Les départements reçoivent les tickets depuis la plateforme"
+          "Modèle client",
+          "Le projet a modélisé le client comme une organisation avec plusieurs contacts, et non comme une transaction individuelle isolée. Cela a permis les remises héritées, l'activité partagée et un paiement pré-rempli."
         ],
         [
-          "Mise à jour des produits",
-          "Processus lent et désorganisé",
-          "Quasi immédiate pour le client",
-          "Retours internes des Opérations"
+          "Qualité des commandes",
+          "Il a privilégié des commandes valides dès la première tentative, en acceptant l'arbitrage de l'absence d'achat en un clic."
         ],
         [
-          "Devis",
-          "Manuels, par e-mail",
-          "Générables sur la plateforme",
-          "Livré en V2"
+          "Opérations réelles",
+          "Le détail de commande a été conçu comme une hiérarchie : commande → bon de livraison → ligne, car 65 % des commandes étaient réparties sur plusieurs bons de livraison."
         ],
         [
-          "Historique d'achats",
-          "Inexistant pour le client",
-          "Son propre historique et celui de ses contacts visibles",
-          "Livré en V2"
+          "Découverte produit",
+          "La recherche est devenue un outil de travail pour les acheteurs professionnels : nom, SKU, marque, catégorie et suggestions de produits similaires."
         ],
         [
-          "Commande récurrente",
-          "Manuelle",
-          "Commande complète repassable et marquable comme favorite",
-          "Livré en V2"
+          "Adoption organisationnelle",
+          "Le projet n'a pas été imposé ; il a été négocié. Les ventes ont accepté un modèle hybride, le marketing a priorisé les métriques et la direction a utilisé Fisher Scientific comme référence, pas comme copie."
+        ],
+        [
+          "Faisabilité technique",
+          "La conception a été réalisée dans des contraintes réelles : limites de stockage, inventaire mis à jour toutes les deux semaines via Excel et images produits déconnectées des produits."
         ]
       ],
-      tableNote:
-        "Là où j'ai un signal qualitatif je le dis ; là où je n'ai pas de métrique je laisse la cellule telle quelle plutôt que d'en inventer une.",
-      evolutionTitle: "Évolution du produit",
-      evolution: [
-        "3 versions livrées en 2 ans.",
-        "4e version en planification."
-      ],
-      pendingTitle: "En attente",
-      pending: [
-        "Analytique",
-        "Gestion avancée client / contact",
-        "Retours",
-        "Incidents",
-        "Devis avec flux d'approbation automatisés"
-      ],
-      quoteLabel: "Phrase d'impact",
+      quoteLabel: "Déclaration d'impact",
       quote:
-        "J'ai numérisé un processus 100% manuel — téléphone, e-mail, PDF — en une plateforme d'auto-service qui gère aujourd'hui commandes, devis et support technique, réduisant les appels opérationnels et centralisant l'activité client dans l'ERP."
+        "Le système est devenu viable et capable de gérer la complexité réelle. Au final, l'architecture du modèle numérique de l'entreprise a été restructurée."
     },
 
     reflections: {

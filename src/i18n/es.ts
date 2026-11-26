@@ -31,14 +31,14 @@ const es = {
           title: "De una idea a una plataforma de credenciales escalable",
           tags: ["estrategia de producto", "diseño de sistemas", "arquitectura", "ux empresarial"],
           link: `${import.meta.env.BASE_URL}es/work/credential-platform/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/asset-01.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/mini.jpg`
         },
 
         {
           title: "De compras asistidas a autoservicio",
           tags: ["descubrimiento de producto", "ux compleja", "autoservicio", "sistemas de negocio"],
           link: `${import.meta.env.BASE_URL}es/work/b2b-commerce/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/cover.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/mini.jpg`
         }
 
       ],
@@ -146,8 +146,8 @@ const es = {
       tag: "PLATAFORMA DE CREDENCIALES · SECTOR EDUCATIVO Y CORPORATIVO",
       title: "De institución lineal a sistema multi-organización",
       description: [
-        "Una plataforma B2B donde instituciones educativas, corporaciones y entes certificadores emiten, gestionan y verifican credenciales digitales —títulos, certificados, insignias y microcredenciales— usando estándares internacionales como Blockchain, Open Badges y credenciales verificables de la W3C.",
-        "El proyecto fue 0 → 1. Diseñé el modelo organizacional, el sistema de roles y permisos, la lógica de créditos y los flujos que hacen posible emitir credenciales a escala sin que la operación colapse."
+        "Una plataforma B2B que ayuda a los emisores de credenciales a gestionar y verificar credenciales digitales usando estándares globales como Blockchain, Open Badges y W3C Verifiable Credentials.",
+        "La construí desde cero (0 → 1) y diseñé cómo funcionan las organizaciones, los roles, los permisos, las reglas de créditos y los flujos de trabajo, para que las credenciales puedan emitirse a escala sin caos operativo."
       ],
       role: "Product Designer",
       timeline: "2 años · 3 cortes de funcionalidades (2 de producto + 1 técnico) · 4ª iteración en planificación",
@@ -155,7 +155,7 @@ const es = {
       focus: "2 fundadoras (ingenieras de sistemas) con mandato de replicar un competidor del sector",
       ndaText:
         "Los detalles se han generalizado para proteger la confidencialidad del cliente.",
-      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/hero.jpg`
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/Hero.jpg`
     },
 
     challenge: {
@@ -589,15 +589,16 @@ const es = {
       tag: "B2B COMMERCE · DISTRIBUCIÓN DE SUMINISTROS PARA LABORATORIOS",
       title: "De la venta asistida al autoservicio",
       description: [
-        "Un distribuidor líder de material, reactivos y equipamiento para laboratorios en el País Vasco operaba con un proceso completamente manual: pedidos por teléfono y email, catálogos en PDF, cotizaciones por correo y gestión de incidencias sin plataforma. Su ERP era interno; el cliente final nunca lo tocaba.",
-        "Mi trabajo fue traducir un modelo de negocio fragmentado y manual en un sistema de autoservicio que fuera confiable, escalable y que no canibalizara la relación con el cliente."
+        "Un distribuidor líder de materiales, reactivos y equipos de laboratorio en España y Portugal dependía de un proceso completamente manual. Su ERP era interno: lo usaban los empleados para comprar y gestionar el inventario, pero los clientes nunca lo utilizaban.",
+        "Transformé esa operación manual y fragmentada en una plataforma de autoservicio fiable y escalable, manteniendo una experiencia familiar, minimizando la curva de aprendizaje y sin obligar a los clientes a cambiar su forma de trabajar."
       ],
       role: "Product Designer (liderando 1 UI/UX Designer y supervisando a 3 programadores)",
       timeline: "2 años · 3 versiones desplegadas · 4ª en planificación",
       team: "PM (mi jefe directo) · PO del cliente · Equipo técnico · Marketing · Ventas · Operaciones",
       focus: "Benchmark constante: Fisher Scientific, la competencia principal",
       ndaText:
-        "Los detalles se han generalizado para proteger la confidencialidad del cliente."
+        "Los detalles se han generalizado para proteger la confidencialidad del cliente.",
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/Hero.jpg`
     },
 
     challenge: {
@@ -653,7 +654,7 @@ const es = {
       ],
       pivotLabel: "El reto de diseño no era…",
       pivot:
-        "Poner un catálogo online. Era traducir un modelo de negocio fragmentado y manual en un sistema de autoservicio que fuera confiable, escalable y que no canibalizara la relación con el cliente."
+        "Convertir un proceso de pedidos B2B manual en un sistema de autoservicio adoptado que funcione con una complejidad operativa real."
     },
 
     vision: {
@@ -838,66 +839,40 @@ const es = {
     impact: {
       number: "04",
       title: "Impacto: Lo que sabemos (sin métricas formales)",
-      limitationTitle: "Limitación honesta",
-      limitation:
-        "La empresa nunca definió métricas formales. La medición se basaba en satisfacción del stakeholder —lo solicitado frente a lo entregado— y no en comportamiento del usuario final.",
-      columns: ["Área", "Antes", "Después", "Evidencia"],
+      columns: ["Área", "Impacto"],
       rows: [
         [
-          "Gestión de pedidos",
-          "100% por teléfono y email",
-          "Autoservicio en el portal",
-          "Menos llamadas para gestión de pedidos"
+          "Proceso comercial",
+          "Pasó de teléfono, email y PDF a una plataforma de autoservicio para pedidos y cotizaciones."
         ],
         [
-          "Soporte técnico",
-          "Correos directos sin registro",
-          "Tickets centralizados en plataforma y ERP",
-          "Los departamentos reciben tickets desde la plataforma"
+          "Modelo de cliente",
+          "El proyecto modeló al cliente como una organización con múltiples contactos, no como una transacción individual aislada. Esto permitió descuentos heredados, actividad compartida y checkout pre-rellenado."
         ],
         [
-          "Actualización de productos",
-          "Proceso lento y descoordinado",
-          "Casi inmediata para el cliente",
-          "Feedback interno de Operaciones"
+          "Calidad del pedido",
+          "Priorizó pedidos válidos a la primera, aceptando el coste de no ofrecer compra en un clic."
         ],
         [
-          "Cotizaciones",
-          "Manuales por email",
-          "Generables en la plataforma",
-          "Funcionalidad desplegada en V2"
+          "Operaciones reales",
+          "El detalle del pedido se diseñó como una jerarquía: pedido → albarán → línea, porque el 65% de los pedidos se dividía en varios albaranes."
         ],
         [
-          "Historial de compras",
-          "Inexistente para el cliente",
-          "Historial propio y de contactos visible",
-          "Funcionalidad desplegada en V2"
+          "Descubrimiento de productos",
+          "La búsqueda se convirtió en una herramienta de trabajo para compradores profesionales: nombre, SKU, marca, categoría y sugerencias de productos similares."
         ],
         [
-          "Recompra",
-          "Manual",
-          "Pedido completo reordenable y marcable como favorito",
-          "Funcionalidad desplegada en V2"
+          "Adopción organizacional",
+          "El proyecto no se impuso; se negoció. Ventas aceptó un modelo híbrido; Marketing priorizó las métricas; el CEO usó Fisher Scientific como referencia, no como copia."
+        ],
+        [
+          "Viabilidad técnica",
+          "El diseño se hizo dentro de restricciones reales: límites de almacenamiento, inventario actualizado cada dos semanas mediante Excel e imágenes de producto desconectadas de los productos."
         ]
-      ],
-      tableNote:
-        "Donde tengo una señal cualitativa la digo; donde no tengo métrica dejo la celda como está en lugar de inventarla.",
-      evolutionTitle: "Evolución del producto",
-      evolution: [
-        "3 versiones desplegadas en 2 años.",
-        "4ª versión en planificación."
-      ],
-      pendingTitle: "Pendiente",
-      pending: [
-        "Analíticas",
-        "Gestión avanzada de cliente / contacto",
-        "Devoluciones",
-        "Incidencias",
-        "Cotizaciones con flujos de aprobación automatizados"
       ],
       quoteLabel: "Frase de impacto",
       quote:
-        "Digitalizamos un proceso 100% manual —teléfono, email, PDFs— en una plataforma de autoservicio que hoy gestiona pedidos, cotizaciones y soporte técnico, reduciendo llamadas operativas y centralizando la actividad del cliente en el ERP."
+        "El sistema se volvió viable y capaz de gestionar la complejidad real. Al final, se reestructuró la arquitectura del modelo digital de la empresa."
     },
 
     reflections: {

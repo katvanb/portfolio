@@ -67,94 +67,92 @@ const descriptionModeLabel = labels.descriptionModeLabel ?? "Choose case study l
     )
   }
 
-  <div class="hero-content">
+  <div class="hero-heading">
 
-    <div class="title-frame">
+    <span class="eyebrow">
+      {content.tag}
+    </span>
 
-      <span class="eyebrow">
-        {content.tag}
-      </span>
-
-      <h1>
-        {content.title}
-      </h1>
-
-    </div>
-
-    {
-      content.summary ? (
-        <>
-          <div
-            class="description-modes"
-            role="group"
-            aria-label={descriptionModeLabel}
-            data-description-modes
-          >
-            <button
-              type="button"
-              class="description-mode"
-              data-description-target="summary"
-              aria-pressed="true"
-            >
-              {summaryLabel}
-            </button>
-
-            <button
-              type="button"
-              class="description-mode"
-              data-description-target="long"
-              aria-pressed="false"
-            >
-              {longVersionLabel}
-            </button>
-          </div>
-
-          <div class="description-panel" data-description-panel="summary">
-            <p class="description">
-              {content.summary}
-            </p>
-          </div>
-
-          <div class="description-panel" data-description-panel="long" hidden>
-            {
-              descriptionParagraphs.map((paragraph) => (
-                <p class="description">{paragraph}</p>
-              ))
-            }
-          </div>
-        </>
-      ) : (
-        descriptionParagraphs.map((paragraph) => (
-          <p class="description">{paragraph}</p>
-        ))
-      )
-    }
-
-    {
-      nda && content.ndaText && (
-        <p class="nda-disclaimer">
-          {content.ndaText}
-        </p>
-      )
-    }
-
-    {
-      readingTime && (
-        <span class="reading-time">
-          {readingTime}
-        </span>
-      )
-    }
+    <h1>
+      {content.title}
+    </h1>
 
   </div>
 
 
-  <div class="divider"></div>
+  <div class="hero-details">
+
+    <div class="hero-copy">
+
+      {
+        content.summary ? (
+          <>
+            <div
+              class="description-modes"
+              role="group"
+              aria-label={descriptionModeLabel}
+              data-description-modes
+            >
+              <button
+                type="button"
+                class="description-mode"
+                data-description-target="summary"
+                aria-pressed="true"
+              >
+                {summaryLabel}
+              </button>
+
+              <button
+                type="button"
+                class="description-mode"
+                data-description-target="long"
+                aria-pressed="false"
+              >
+                {longVersionLabel}
+              </button>
+            </div>
+
+            <div class="description-panel" data-description-panel="summary">
+              <p class="description">
+                {content.summary}
+              </p>
+            </div>
+
+            <div class="description-panel" data-description-panel="long" hidden>
+              {
+                descriptionParagraphs.map((paragraph) => (
+                  <p class="description">{paragraph}</p>
+                ))
+              }
+            </div>
+          </>
+        ) : (
+          descriptionParagraphs.map((paragraph) => (
+            <p class="description">{paragraph}</p>
+          ))
+        )
+      }
+
+      {
+        nda && content.ndaText && (
+          <p class="nda-disclaimer">
+            {content.ndaText}
+          </p>
+        )
+      }
+
+      {
+        readingTime && (
+          <span class="reading-time">
+            {readingTime}
+          </span>
+        )
+      }
+
+    </div>
 
 
-  <div class="metadata">
-
-    <div class="metadata-row">
+    <div class="metadata">
 
       <div class="metadata-item">
 
@@ -163,7 +161,7 @@ const descriptionModeLabel = labels.descriptionModeLabel ?? "Choose case study l
         </span>
 
         <p>
-            {content.role}
+          {content.role}
         </p>
 
       </div>
@@ -176,15 +174,11 @@ const descriptionModeLabel = labels.descriptionModeLabel ?? "Choose case study l
         </span>
 
         <p>
-            {content.timeline}
+          {content.timeline}
         </p>
 
       </div>
 
-    </div>
-
-
-    <div class="metadata-row team">
 
       <div class="metadata-item">
 
@@ -238,9 +232,31 @@ const descriptionModeLabel = labels.descriptionModeLabel ?? "Choose case study l
 }
 
 
-.hero-content {
+.hero-heading {
+
+  width: 100%;
 
   max-width: var(--content-width);
+
+}
+
+
+.hero-details {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  align-items: start;
+
+}
+
+
+.hero-copy {
+
+  min-width: 0;
 
 }
 
@@ -296,21 +312,6 @@ const descriptionModeLabel = labels.descriptionModeLabel ?? "Choose case study l
 }
 
 
-.title-frame {
-
-  width: 100%;
-
-  padding: var(--space-md);
-
-  border: 1px solid var(--color-border);
-
-  border-radius: var(--radius-md);
-
-  background: var(--color-bg-callout);
-
-}
-
-
 h1 {
 
   margin: 0;
@@ -332,7 +333,7 @@ h1 {
 
   max-width: var(--content-width);
 
-  margin: var(--gap-elements) 0 0;
+  margin: 0;
 
   color: var(--color-text-secondary);
 
@@ -355,8 +356,6 @@ h1 {
   display: inline-flex;
 
   gap: 2px;
-
-  margin-top: var(--space-lg);
 
   padding: 2px;
 
@@ -427,7 +426,7 @@ h1 {
 
 .description-panel {
 
-  margin-top: var(--space-md);
+  margin-top: 0;
 
 }
 
@@ -456,7 +455,7 @@ h1 {
 .nda-disclaimer {
   max-width: var(--content-width);
 
-  margin: var(--gap-elements) 0 0;
+  margin: 16px 0 0;
 
   padding: var(--padding-callout);
 
@@ -491,31 +490,15 @@ h1 {
 }
 
 
-.divider {
-
-  width: 100%;
-
-  height: 1px;
-
-  background: var(--color-border);
-
-}
-
-
 .metadata {
 
-  width: 100%;
+  display: flex;
 
-}
+  flex-direction: column;
 
+  gap: 16px;
 
-.metadata-row {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: var(--gap-elements);
+  min-width: 0;
 
 }
 
@@ -525,8 +508,6 @@ h1 {
   display: flex;
 
   flex-direction: column;
-
-  gap: 4px;
 
 }
 
@@ -565,13 +546,6 @@ h1 {
 }
 
 
-.team {
-
-  margin-top: var(--gap-elements);
-
-}
-
-
 @media (max-width: 768px) {
 
   h1 {
@@ -581,18 +555,9 @@ h1 {
   }
 
 
-  .metadata-row {
+  .hero-details {
 
     grid-template-columns: 1fr;
-
-    gap: var(--gap-elements);
-
-  }
-
-
-  .team {
-
-    margin-top: var(--gap-elements);
 
   }
 

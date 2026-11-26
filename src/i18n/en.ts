@@ -31,14 +31,14 @@ const en = {
           title: "From an idea to a scalable credentialing platform",
           tags: ["product strategy", "system design", "architecture", "enterprise ux"],
           link: `${import.meta.env.BASE_URL}work/credential-platform/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/asset-01.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/mini.jpg`
         },
 
         {
           title: "Turning a sales-assisted business into a self-service one",
           tags: ["product discovery", "complex ux", "self-service", "business systems"],
           link: `${import.meta.env.BASE_URL}work/b2b-commerce/`,
-          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/cover.png`
+          image: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/mini.jpg`
         }
 
       ],
@@ -146,8 +146,8 @@ const en = {
       tag: "CREDENTIAL PLATFORM · EDUCATION AND CORPORATE SECTOR",
       title: "From a linear institution to a multi-organization system",
       description: [
-        "A B2B platform where educational institutions, corporations and certifying bodies issue, manage and verify digital credentials —degrees, certificates, badges and micro-credentials— using international standards such as Blockchain, Open Badges and W3C Verifiable Credentials.",
-        "The project was 0 → 1. I designed the organizational model, the role and permission system, the credit logic and the workflows that make issuing credentials at scale possible without the operation collapsing."
+        "A B2B platform that helps credential issuers, manage, and verify digital credentials using global standards like Blockchain, Open Badges, and W3C Verifiable Credentials.",
+        "I built it from scratch (0 → 1) and designed how organizations, roles, permissions, credit rules, and workflows work—so credentials can be issued at scale without operational chaos."
       ],
       role: "Product Designer",
       timeline: "2 years · 3 feature releases (2 product + 1 technical) · 4th iteration in planning",
@@ -155,7 +155,7 @@ const en = {
       focus: "2 founders (systems engineers) with a mandate to replicate a sector competitor",
       ndaText:
         "Details have been generalized to protect client confidentiality.",
-      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/hero.jpg`
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/credential-platform/2x/Hero.jpg`
     },
 
     challenge: {
@@ -589,15 +589,16 @@ const en = {
       tag: "B2B COMMERCE · LABORATORY SUPPLY DISTRIBUTION",
       title: "From assisted selling to self-service",
       description: [
-        "A leading distributor of materials, reagents and equipment for laboratories in the Basque Country ran on a completely manual process: orders by phone and email, catalogs in PDF, quotes by email and incident management with no platform. The ERP was internal; the end customer never touched it.",
-        "My work was to translate a fragmented, manual business model into a self-service system that was reliable, scalable, and would not cannibalize the customer relationship."
+        "A leading distributor of lab materials, reagents, and equipment across Spain and Portugal relied on a fully manual process. Its ERP was internal only—used by employees for purchasing and inventory, never by customers.",
+        "I transformed that fragmented manual operation into a reliable, scalable self-service platform while keeping the experience familiar, minimizing the learning curve, and avoiding forcing customers to change how they already worked."
       ],
       role: "Product Designer (leading 1 UI/UX Designer and supervising 3 developers)",
       timeline: "2 years · 3 versions shipped · 4th in planning",
       team: "PM (direct manager) · Client PO · Engineering · Marketing · Sales · Operations",
       focus: "Constant benchmark: Fisher Scientific, the main competitor",
       ndaText:
-        "Details have been generalized to protect client confidentiality."
+        "Details have been generalized to protect client confidentiality.",
+      heroImage: `${import.meta.env.BASE_URL}images/case-studies/b2b-commerce/2x/Hero.jpg`
     },
 
     challenge: {
@@ -653,7 +654,7 @@ const en = {
       ],
       pivotLabel: "The design challenge was not…",
       pivot:
-        "Putting a catalog online. It was translating a fragmented, manual business model into a self-service system that was reliable, scalable, and would not cannibalize the customer relationship."
+        "Turn a manual B2B ordering process into an adopted self-service system that works for real operational complexity."
     },
 
     vision: {
@@ -838,66 +839,40 @@ const en = {
     impact: {
       number: "04",
       title: "Impact: What We Know (Without Formal Metrics)",
-      limitationTitle: "Honest limitation",
-      limitation:
-        "The company never defined formal metrics. Measurement relied on stakeholder satisfaction — what was requested versus what was delivered — not on end-user behavior.",
-      columns: ["Area", "Before", "After", "Evidence"],
+      columns: ["Area", "Impact"],
       rows: [
         [
-          "Order management",
-          "100% by phone and email",
-          "Self-service in the portal",
-          "Fewer calls for order management"
+          "Commercial process",
+          "Moved from phone, email, and PDFs to a self-service platform for orders and quotes."
         ],
         [
-          "Technical support",
-          "Direct emails with no record",
-          "Tickets centralized in the platform and the ERP",
-          "Departments receive tickets from the platform"
+          "Customer model",
+          "The project modeled the customer as an organization with multiple contacts, not as an isolated individual transaction. This enabled inherited discounts, shared activity, and pre-filled checkout."
         ],
         [
-          "Product updates",
-          "Slow, uncoordinated process",
-          "Almost immediate for the customer",
-          "Internal feedback from Operations"
+          "Order quality",
+          "It prioritized valid orders on the first attempt, accepting the trade-off of no one-click purchasing."
         ],
         [
-          "Quotes",
-          "Manual, by email",
-          "Generable in the platform",
-          "Shipped in V2"
+          "Real operations",
+          "The order detail was designed as a hierarchy: order → delivery note → line, because 65% of orders split into multiple delivery notes."
         ],
         [
-          "Purchase history",
-          "Did not exist for the customer",
-          "Own history and contacts' history visible",
-          "Shipped in V2"
+          "Product discovery",
+          "Search became a work tool for professional buyers: name, SKU, brand, category, and similar-product suggestions."
         ],
         [
-          "Reorder",
-          "Manual",
-          "Complete order reorderable and markable as favorite",
-          "Shipped in V2"
+          "Organizational adoption",
+          "The project was not imposed; it was negotiated. Sales accepted a hybrid model; Marketing prioritized metrics; the CEO used Fisher Scientific as a reference, not a copy."
+        ],
+        [
+          "Technical feasibility",
+          "Design was done within real constraints: storage limits, inventory updated biweekly via Excel, and product images disconnected from products."
         ]
-      ],
-      tableNote:
-        "Where I have a qualitative signal I say so; where I do not have a metric I leave the cell as it is rather than inventing one.",
-      evolutionTitle: "Product evolution",
-      evolution: [
-        "3 versions shipped in 2 years.",
-        "4th version in planning."
-      ],
-      pendingTitle: "Still pending",
-      pending: [
-        "Analytics",
-        "Advanced customer / contact management",
-        "Returns",
-        "Incidents",
-        "Quotes with automated approval flows"
       ],
       quoteLabel: "Impact statement",
       quote:
-        "I digitalized a 100% manual process (phone, email, PDFs) into a self-service platform that today manages orders, quotes and technical support, reducing operational calls and centralizing customer activity in the ERP."
+        "The system became viable, and capable of handling real complexity. In the end, the company's digital model architecture was restructured."
     },
 
     reflections: {

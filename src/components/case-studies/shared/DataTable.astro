@@ -31,7 +31,7 @@ const { columns, rows, emphasis = [0], note } = Astro.props;
             <tr>
               {
                 row.map((cell, index) => (
-                  <td class={emphasis.includes(index) ? "strong" : undefined}>
+                  <td class={emphasis.includes(index) ? "emphasis" : undefined}>
                     {cell}
                   </td>
                 ))
@@ -121,9 +121,11 @@ tr:last-child td {
 }
 
 
-td.strong {
+td.emphasis {
 
-  color: var(--color-text-primary);
+  color: var(--color-highlight);
+
+  font-weight: var(--weight-medium);
 }
 
 
