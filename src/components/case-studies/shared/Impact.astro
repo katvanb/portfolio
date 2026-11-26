@@ -4,7 +4,6 @@ import DataTable from "../shared/DataTable.astro";
 
 interface Props {
   eyebrow?: string;
-  number?: string;
   title: string;
   limitationTitle?: string;
   limitation?: string;
@@ -21,7 +20,6 @@ interface Props {
 
 const {
   eyebrow,
-  number,
   title,
   limitationTitle,
   limitation,
@@ -39,7 +37,7 @@ const {
 
 <section class="impact" id="impact">
 
-  <SectionHeading number={number} title={title} eyebrow={eyebrow} />
+  <SectionHeading title={title} eyebrow={eyebrow} />
 
   {
     limitationTitle && limitation && (
@@ -146,11 +144,11 @@ const {
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -180,9 +178,9 @@ const {
 
 .sub-title {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
+  margin: var(--gap-elements) 0 var(--gap-elements);
 
-  font-size: var(--font-size-h3);
+  font-size: var(--text-subheading);
 
   line-height: var(--line-height-h3);
 
@@ -218,7 +216,7 @@ const {
 
   color: var(--color-text-secondary);
 
-  font-size: var(--font-size-small);
+  font-size: var(--text-table);
 
   line-height: var(--line-height-small);
 }
@@ -228,7 +226,7 @@ const {
 
   width: var(--quote-width);
 
-  margin: var(--gap-blocks) auto 0;
+  margin: var(--gap-elements) auto 0;
 
   padding: var(--padding-callout);
 
@@ -262,11 +260,11 @@ const {
 
   margin-top: var(--gap-label);
 
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 

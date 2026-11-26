@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL;
 
 <section class="challenge" id="challenge">
 
-  <SectionHeading number="00" title={title} eyebrow={eyebrow} />
+  <SectionHeading title={title} eyebrow={eyebrow} />
 
   <div class="body">
 
@@ -206,7 +206,7 @@ const base = import.meta.env.BASE_URL;
 
 .sub-title {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
+  margin: var(--gap-elements) 0 var(--gap-elements);
 
   font-size: var(--text-subheading);
 
@@ -296,11 +296,11 @@ const base = import.meta.env.BASE_URL;
 
   padding-top: var(--space-sm);
 
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -373,7 +373,7 @@ const base = import.meta.env.BASE_URL;
 
 .context {
 
-  margin-top: var(--gap-blocks);
+  margin-top: var(--gap-elements);
 
   padding: var(--padding-callout);
 
@@ -392,11 +392,11 @@ const base = import.meta.env.BASE_URL;
 
   margin: 0 0 var(--gap-label);
 
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -510,11 +510,11 @@ const base = import.meta.env.BASE_URL;
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 

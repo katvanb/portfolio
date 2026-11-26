@@ -55,37 +55,29 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
     />
 
     <CommerceVision
-      number={c.vision.number}
       title={c.vision.title}
       paragraphs={c.vision.paragraphs}
       discoveryTitle={c.vision.discoveryTitle}
       discoveryStats={c.vision.discoveryStats}
-      discoveryText={c.vision.discoveryText}
       insightLabel={c.vision.insightLabel}
       insight={c.vision.insight}
       decisionLabel={c.vision.decisionLabel}
       decision={c.vision.decision}
       flowTitle={c.vision.flowTitle}
       flow={c.vision.flow}
-      enablesTitle={c.vision.enablesTitle}
-      enables={c.vision.enables}
       futureTitle={c.vision.futureTitle}
       future={c.vision.future}
     />
 
     <SystemsThinking
-      number={c.systems.number}
-      title={c.systems.title}
-      paragraphs={c.systems.paragraphs}
+      eyebrows={c.systems.eyebrows}
       model={c.systems.model}
       pdp={c.systems.pdp}
       orders={c.systems.orders}
       search={c.systems.search}
-      screenshots={c.systems.screenshots}
     />
 
     <Execution
-      number={c.execution.number}
       title={c.execution.title}
       paragraphs={c.execution.paragraphs}
       feasibilityTitle={c.execution.feasibilityTitle}
@@ -100,7 +92,6 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
     />
 
     <Impact
-      number={c.impact.number}
       title={c.impact.title}
       columns={c.impact.columns}
       rows={c.impact.rows}
@@ -109,7 +100,6 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
     />
 
     <Reflections
-      number={c.reflections.number}
       title={c.reflections.title}
       intro={c.reflections.intro}
       contributionTitle={c.reflections.contributionTitle}
@@ -126,10 +116,6 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
 
   .case-study {
     width: 100%;
-  }
-
-  .case-study {
-    --section-spacing: var(--gap-blocks);
   }
 
 

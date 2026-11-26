@@ -119,7 +119,7 @@ b {
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -131,11 +131,6 @@ b {
 
   color: var(--color-accent);
 
-}
-
-
-:root {
-  --section-spacing: 80px;
 }
 
 

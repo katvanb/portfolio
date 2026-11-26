@@ -4,19 +4,18 @@ import DataTable from "../shared/DataTable.astro";
 
 interface Props {
   eyebrow?: string;
-  number?: string;
   title: string;
   intro: string;
   columns: string[];
   rows: string[][];
 }
 
-const { eyebrow, number, title, intro, columns, rows } = Astro.props;
+const { eyebrow, title, intro, columns, rows } = Astro.props;
 ---
 
 <section class="tradeoffs" id="tradeoffs">
 
-  <SectionHeading number={number} title={title} eyebrow={eyebrow} />
+  <SectionHeading title={title} eyebrow={eyebrow} />
 
   <p class="intro">
     {intro}

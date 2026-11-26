@@ -551,24 +551,7 @@ const fr = {
           "Fonctionnalités ajoutées sans vision systémique",
           "Documentée, en attente de remédiation"
         ]
-      ],
-      evolutionTitle: "Évolution",
-      evolution: [
-        "2 ans de développement.",
-        "3 livraisons de fonctionnalités : 2 produit + 1 technique.",
-        "4e itération en planification."
-      ],
-      pendingTitle: "En attente",
-      pending: [
-        "Analytique produit formelle",
-        "Portail des personnes certifiées",
-        "Marque blanche",
-        "Adaptation à d'autres pays",
-        "Exigences Europass et ELM"
-      ],
-      quoteLabel: "Phrase d'impact",
-      quote:
-        "J'ai conçu de zéro une plateforme B2B d'émission de certificats numériques pour des établissements scolaires et des entreprises, en définissant le modèle d'organisations, de rôles, de permissions, d'historique d'activité et de plans de crédits qui soutient l'opération actuelle du produit."
+      ]
     },
 
     reflections: {
@@ -652,13 +635,11 @@ const fr = {
           text: "Difficulté à trouver un produit ou des alternatives similaires."
         }
       ],
-      pivotLabel: "Le défi de conception n'était pas…",
       pivot:
         "Transformer un processus de commande B2B manuel en un système en libre-service adopté, capable de gérer la complexité opérationnelle réelle."
     },
 
     vision: {
-      number: "01",
       title: "Vision Produit : De la Digitalisation d'un Catalogue à un Système de Commerce",
       paragraphs: [
         "Ma première décision a été de définir la vision produit. Nous ne pouvions ni répliquer le catalogue PDF ni copier Fisher Scientific sans comprendre d'abord notre propre activité."
@@ -669,67 +650,58 @@ const fr = {
         { value: "6", label: "départements impliqués" },
         { value: "1", label: "jeu de critères unifié" }
       ],
-      discoveryText:
-        "J'ai animé 28 réunions en un mois avec 6 départements — Ventes, Opérations, Marketing et l'équipe qui structurait les catégories du catalogue — pour cartographier le processus réel et unifier les critères. Chaque département avait sa propre compréhension et ses propres incohérences.",
       insightLabel: "L'insight clé",
       insight:
         "L'activité ne vendait pas des produits. Elle vendait l'accès aux produits, avec des règles de prix et des conditions propres à chaque client. La complexité n'était pas dans le catalogue, elle était dans les règles métier.",
       decisionLabel: "La décision stratégique",
       decision:
         "Au lieu de construire un e-commerce traditionnel, nous avons conçu un Système de Commerce avec un modèle produit unifié. L'utilisateur peut chercher un produit, l'acheter si le système le permet, ou demander un devis sinon.",
-      flowTitle: "Le parcours que cela a ouvert",
+      flowTitle: "Flux ouvert",
       flow: [
         { step: "CHERCHER", text: "Trouver un produit par nom, référence, marque ou catégorie." },
         { step: "ACHETER OU DEVISER", text: "Le système décide quel chemin est ouvert pour ce client et ce produit." },
         { step: "HISTORIQUE", text: "Chaque devis et chaque commande alimentent l'historique du client." },
         { step: "RECOMMANDER", text: "Une commande complète peut être repassée, ou marquée comme favorite." }
       ],
-      enablesTitle: "Ce que cela a laissé ouvert",
-      enables: [
-        "Flux d'approbation automatisés.",
-        "Historique d'activité au-dessus d'un devis.",
-        "Repasser une commande complète.",
-        "Marquer des commandes comme favorites."
-      ],
       futureTitle: "Vision future",
       future:
-        "Un système qui gère en auto-service les permissions des contacts qui supervisent d'autres contacts.",
-      screenshot: {
-        id: "SHOT 01",
-        label: "Diagramme du Système de Commerce — chercher → acheter ou deviser → historique → recommander",
-        note: "Remplacer par le vrai diagramme. C'est celui qui explique tout le produit en une image."
-      }
+        "Un système qui gère en auto-service les permissions des contacts qui supervisent d'autres contacts."
     },
 
     systems: {
-      number: "02",
-      title: "Pensée Systémique : Concevoir pour une Complexité Réelle",
-      paragraphs: [
-        "Les règles métier étaient plus complexes que l'interface. Chaque partie de cette section est une décision visant à rendre cette complexité lisible plutôt qu'à la cacher."
+      eyebrows: [
+        "KEY DECISION 1",
+        "KEY DECISION 2",
+        "KEY DECISION 3",
+        "KEY DECISION 4"
       ],
       model: {
-        title: "Le modèle client / contact",
+        title: "Modèle Client / Contact",
         text:
           "Nous avons découvert qu'un client se comporte comme une organisation avec plusieurs membres qui partagent les mêmes avantages. Chaque client a un code ; les contacts (employés) commandent avec ce code et en héritent des remises. Le client voit toute l'activité de ses contacts.",
         chain: ["ORGANISATION", "CONTACTS", "ACTIVITÉ"],
-        outcomesTitle: "Modéliser ainsi a permis :",
-        outcomes: [
+        tableTitle: "Ce que cela a permis",
+        rows: [
           "Un historique d'achats par contact et consolidé.",
           "Une base pour les permissions futures.",
           "Un tunnel de commande pré-rempli, car plus de 85% des créateurs de commandes sont des employés, pas des propriétaires."
         ]
       },
       pdp: {
-        title: "La page détail produit (PDP)",
-        text:
-          "Il n'existe pas de chemin nominal unique. Il y a des branches selon le type de produit : variantes, conditions, matières dangereuses, glace sèche. L'objectif reste toujours le même : chercher → sélectionner → ajouter au panier → acheter.",
-        branchesTitle: "Branches sur la PDP :",
+        title: "Page de Détail Produit",
+        images: [
+          "PDP 1 — Par défaut",
+          "PDP 2 — Informations",
+          "PDP 3 — Variantes",
+          "PDP 4 — Produits de gamme"
+        ],
+        branchesTitle: "Branches sur la PDP",
         branches: [
           "Les variantes dépendent du produit, pas du client.",
           "Ce qui concerne le client est de savoir s'il a une remise par défaut sur ce produit.",
           "Et s'il peut demander un devis sur la commande complète pour obtenir un meilleur prix."
         ],
-        affectsTitle: "Ce qui varie réellement par client :",
+        affectsTitle: "Ce qui varie réellement par client",
         affects: [
           {
             label: "Remise par défaut",
@@ -739,51 +711,22 @@ const fr = {
             label: "Devis sur la commande complète",
             text: "Si le client peut demander un devis sur la commande complète pour obtenir un meilleur prix."
           }
-        ],
-        tradeoffLabel: "L'arbitrage",
-        tradeoff:
-          "Nous avons réconcilié des règles métier qui entraient en conflit — remise automatique contre devis manuel — en privilégiant que chaque commande soit valide dès la première tentative. Cela a réduit les erreurs et les retours, au prix de ne pas proposer d'achat en un clic."
+        ]
       },
       orders: {
-        title: "La complexité opérationnelle : bons de livraison",
+        title: "Complexité opérationnelle : Bons de Livraison",
         stat: {
           value: "65%",
-          label: "des commandes étaient réparties sur plusieurs bons de livraison tout en appartenant à une seule commande"
+          label: "des commandes ont été réparties sur plusieurs bons de livraison tout en appartenant à une seule commande."
         },
-        text:
-          "Le détail de commande ne pouvait pas être une liste plate. La hiérarchie devait montrer ce qui appartenait à quelle livraison sans perdre la vue d'ensemble.",
         chain: ["COMMANDE", "BON DE LIVRAISON", "LIGNE"]
       },
       search: {
-        title: "La recherche comme outil de travail",
-        text:
-          "La recherche n'est pas une barre de recherche. Pour un acheteur professionnel, c'est un outil de découverte — et c'est comme cela que je l'ai conçue.",
-        capabilities: [
-          "Recherche par nom, référence, marque et catégorie.",
-          "Suggestion de produits similaires (demandée par le Marketing)."
-        ]
-      },
-      screenshots: [
-        {
-          id: "SHOT 02",
-          label: "Arbre de décision de la PDP — variantes, conditions, remise contre devis",
-          note: "Remplacer par une capture réelle. La branche où remise et devis s'affrontent est celle à montrer."
-        },
-        {
-          id: "SHOT 03",
-          label: "Détail de commande hiérarchique — commande → bon de livraison → ligne",
-          note: "Remplacer par une capture réelle. L'imbrication doit être visible d'un coup d'œil."
-        },
-        {
-          id: "SHOT 04",
-          label: "Recherche unifiée — référence, marque, catégorie, produits similaires",
-          note: "Remplacer par une capture réelle."
-        }
-      ]
+        title: "La recherche comme outil de travail"
+      }
     },
 
     execution: {
-      number: "03",
       title: "Exécution et Leadership : Aligner l'Organisation",
       paragraphs: [
         "Le succès dépendait de deux choses à la fois : que ce soit techniquement possible, et que les départements l'adoptent."
@@ -837,7 +780,6 @@ const fr = {
     },
 
     impact: {
-      number: "04",
       title: "Impact : Ce que Nous Savons (Sans Métriques Formelles)",
       columns: ["Domaine", "Impact"],
       rows: [
@@ -876,7 +818,6 @@ const fr = {
     },
 
     reflections: {
-      number: "05",
       title: "Réflexions et Vision Future",
       intro:
         "Ce projet n'était pas qu'une refonte d'UI/UX. C'était la re-architecture du modèle d'affaires numérique de l'entreprise, sous de fortes contraintes techniques et une culture organisationnelle résistante au changement.",

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub organizaciones · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F7F8;
+    --card: #FFFFFF;
+    --border: #E5E7EB;
+    --row-border: #E5E7EB;
+    --head-bg: #F3F4F6;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+    --accent: #10B981;
+    --accent-strong: #0D9488;
+    --accent-soft: #ECFDF5;
+    --indigo: #4F46E5;
+    --coral: #EF4444;
+    --coral-soft: #FEF2F2;
+    --empty: #E5E7EB;
+    --warn: #B45309;
+    --warn-soft: #FFFBEB;
+    --radius: 12px;
+    --ease: cubic-bezier(.2,.7,.3,1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 64px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .title-row { display: flex; gap: 10px; align-items: flex-start; }
+  .title-row svg { flex: none; margin-top: 2px; color: var(--text); }
+  h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -.01em; }
+  .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
+
+  .head-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  .pool {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px 6px 8px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .pool-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-strong);
+    display: grid; place-items: center;
+  }
+  .pool strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pool .pool-total { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .pool.flash { border-color: var(--accent); background: var(--accent-soft); }
+
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 0; padding: 6px 4px;
+    color: var(--accent-strong); font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; border-radius: 6px;
+  }
+  .link-btn:hover { color: var(--accent); }
+
+  /* ---------- Table ---------- */
+  .table-scroll { overflow-x: auto; border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 13px; }
+  thead th {
+    background: var(--head-bg);
+    color: var(--muted);
+    font-weight: 500;
+    text-align: left;
+    padding: 12px 10px;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 10px 0 0 10px; padding-left: 14px; }
+  thead th:last-child { border-radius: 0 10px 10px 0; text-align: right; padding-right: 14px; }
+  tbody td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--row-border);
+    vertical-align: top;
+    line-height: 20px;
+  }
+  tbody td:first-child { padding-left: 14px; font-weight: 500; }
+  tbody td:last-child { text-align: right; padding-right: 14px; }
+  tbody tr { transition: background .2s var(--ease); }
+  tbody tr:hover { background: #FAFAFB; }
+  tbody tr.editing { background: #FAFAFB; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Credits cell */
+  .credits-cell { width: 190px; }
+  .credits-view {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 150px; height: 26px;
+  }
+  .icon-btn {
+    display: inline-grid; place-items: center;
+    width: 26px; height: 26px;
+    background: none; border: 0; padding: 0;
+    color: var(--muted); cursor: pointer; border-radius: 6px;
+    transition: color .15s, background .15s, opacity .15s;
+  }
+  .icon-btn:hover { color: var(--text); background: var(--head-bg); }
+  .icon-btn:disabled { color: #D1D5DB; cursor: not-allowed; background: none; }
+  .edit-btn { opacity: .35; }
+  tr:hover .edit-btn, .edit-btn:focus-visible { opacity: 1; }
+
+  .credits-edit { width: 150px; animation: pop .18s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+  .edit-line {
+    display: flex; align-items: center; gap: 2px;
+    border-bottom: 1.5px solid var(--muted);
+    transition: border-color .2s;
+  }
+  .edit-line:focus-within { border-bottom-color: var(--accent-strong); }
+  .edit-line.invalid { border-bottom-color: var(--coral); }
+  .edit-line input {
+    flex: 1; min-width: 0;
+    border: 0; outline: 0; background: transparent;
+    font: inherit; font-size: 13px; color: var(--text);
+    padding: 3px 0; font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+  }
+  .edit-line input::-webkit-outer-spin-button,
+  .edit-line input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .confirm-btn:not(:disabled) { color: var(--accent-strong); }
+  .confirm-btn:not(:disabled):hover { background: var(--accent-soft); }
+
+  .hint { font-size: 12px; color: var(--faint); margin-top: 6px; line-height: 16px; transition: color .2s; }
+  .hint.error { color: var(--coral); }
+  .hint .warn-ico { vertical-align: -2px; margin-right: 3px; }
+
+  /* Segmented bar */
+  .usage { display: flex; align-items: center; gap: 10px; height: 26px; white-space: nowrap; }
+  .seg { display: flex; gap: 2px; }
+  .seg span {
+    width: 6px; height: 16px; border-radius: 1.5px;
+    background: var(--empty);
+    transition: background-color .35s var(--ease);
+  }
+  .seg[data-tone="normal"] span.on { background: var(--indigo); }
+  .seg[data-tone="full"] span.on { background: var(--coral); }
+  .frac { font-variant-numeric: tabular-nums; color: var(--text); min-width: 64px; }
+
+  /* Status */
+  .status { display: inline-flex; align-items: center; gap: 6px; height: 26px; white-space: nowrap; transition: opacity .2s; }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+  .status[data-s="active"]::before { background: var(--accent); }
+  .status[data-s="low"]::before { background: #F59E0B; }
+  .status[data-s="limit"]::before { background: var(--coral); }
+  .status[data-s="limit"] { color: var(--coral); }
+  .status.stale { opacity: .4; }
+  .status.changed { animation: settle .6s var(--ease); }
+  @keyframes settle { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+  /* Actions menu */
+  .menu-wrap { position: relative; display: inline-block; }
+  .menu {
+    position: absolute; right: 0; top: 30px; z-index: 5;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(17,24,39,.08);
+    padding: 6px; min-width: 180px; text-align: left;
+    animation: pop .15s var(--ease);
+  }
+  .menu button {
+    display: block; width: 100%; text-align: left;
+    background: none; border: 0; padding: 8px 10px; border-radius: 6px;
+    font: inherit; font-size: 13px; color: var(--text); cursor: pointer;
+  }
+  .menu button:hover { background: var(--head-bg); }
+  .menu button.danger { color: var(--coral); }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: var(--text); color: #fff; font-size: 13px;
+    padding: 10px 16px; border-radius: 10px;
+    display: flex; align-items: center; gap: 8px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s var(--ease), transform .25s var(--ease);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast svg { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .edit-line input:focus-visible { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 48px; }
+    .card { padding: 18px 14px; }
+    .head-actions { width: 100%; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-labelledby="title">
+    <header class="card-head">
+      <div class="title-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+        <div>
+          <h1 id="title">Sub organizaciones</h1>
+          <p class="subtitle">Administra los consumibles y accesos de tu red.</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <div class="pool" id="pool" title="Créditos de la organización aún sin asignar">
+          <span class="pool-dot" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg>
+          </span>
+          <span><strong id="poolAvailable">200</strong> disponibles <span class="pool-total">· <span id="poolAssigned">800</span>/1000 asignados</span></span>
+        </div>
+        <button class="link-btn" type="button" id="createBtn" title="No incluido en este prototipo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Crear sub-organización
+        </button>
+      </div>
+    </header>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Sub organización</th>
+            <th scope="col">Usuarios</th>
+            <th scope="col">Créditos asignados</th>
+            <th scope="col">Consumo (Uso)</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+(() => {
+  const TOTAL_CREDITS = 1000;
+
+  const orgs = [
+    { id: 1, name: "Facultad de Ingeniería", users: 25, assigned: 250, used: 200 },
+    { id: 2, name: "Centro de Idiomas",      users: 18, assigned: 200, used: 200 },
+    { id: 3, name: "Escuela de Posgrados",   users: 15, assigned: 150, used: 80  },
+    { id: 4, name: "Bootcamp de Datos",      users: 12, assigned: 100, used: 100 },
+    { id: 5, name: "Certificadora Cloud",    users: 9,  assigned: 60,  used: 15  },
+    { id: 6, name: "Evento Anual Tech",      users: 8,  assigned: 40,  used: 0   },
+  ];
+
+  let editingId = null;
+  let openMenuId = null;
+
+  const icons = {
+    pencil: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></svg>',
+    x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    dots: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    warn: '<svg class="warn-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+  };
+
+  /* ---------- Derived values ---------- */
+  const totalAssigned = () => orgs.reduce((s, o) => s + o.assigned, 0);
+  const poolAvailable = () => TOTAL_CREDITS - totalAssigned();
+  const fmt = n => n.toLocaleString("es-CO");
+
+  function getStatus(used, assigned) {
+    if (used === 0) return { key: "none", label: "Sin uso" };
+    if (assigned > 0 && used >= assigned) return { key: "limit", label: "Límite alcanzado" };
+    if (assigned > 0 && used / assigned < 0.3) return { key: "low", label: "Activa (Bajo uso)" };
+    return { key: "active", label: "Activa" };
+  }
+
+  function barHTML(used, assigned) {
+    const ratio = assigned > 0 ? Math.min(used / assigned, 1) : 0;
+    let filled = Math.floor(ratio * 10 + 1e-9);
+    if (used > 0 && filled === 0) filled = 1;
+    const tone = ratio >= 1 ? "full" : "normal";
+    let blocks = "";
+    for (let i = 0; i < 10; i++) blocks += `<span class="${i < filled ? "on" : ""}"></span>`;
+    return `<div class="usage" aria-label="Consumo: ${used} de ${assigned} créditos">
+      <div class="seg" data-tone="${tone}">${blocks}</div>
+      <span class="frac">${fmt(used)}/${fmt(assigned)}</span>
+    </div>`;
+  }
+
+  /* Validation against the global pool for a given org and draft value */
+  function validate(org, raw) {
+    const maxAllowed = org.assigned + poolAvailable();
+    if (raw === "" || raw === null) return { ok: false, msg: "Ingresa una cantidad de créditos.", available: poolAvailable() };
+    const value = Number(raw);
+    const available = poolAvailable() - (value - org.assigned);
+    if (!Number.isInteger(value) || value < 0) return { ok: false, msg: "Usa un número entero positivo.", available };
+    if (value < org.used) return { ok: false, msg: `Mínimo ${fmt(org.used)}: ya se usaron ${fmt(org.used)} créditos.`, available };
+    if (value > maxAllowed) return { ok: false, msg: `Excede el pool. Máximo ${fmt(maxAllowed)} créditos.`, available };
+    return { ok: true, value, available };
+  }
+
+  /* ---------- Rendering ---------- */
+  function rowHTML(o) {
+    const isEditing = editingId === o.id;
+    const status = getStatus(o.used, o.assigned);
+
+    const credits = isEditing
+      ? `<div class="credits-edit">
+          <div class="edit-line" data-line>
+            <input type="number" min="${o.used}" step="1" value="${o.assigned}" data-input aria-label="Créditos asignados a ${o.name}">
+            <button class="icon-btn" type="button" data-cancel aria-label="Cancelar edición">${icons.x}</button>
+            <button class="icon-btn confirm-btn" type="button" data-confirm aria-label="Guardar créditos">${icons.check}</button>
+          </div>
+          <div class="hint" data-hint aria-live="polite">${fmt(poolAvailable())} créditos disponibles.</div>
+        </div>`
+      : `<div class="credits-view">
+          <span class="num">${fmt(o.assigned)}</span>
+          <button class="icon-btn edit-btn" type="button" data-edit aria-label="Editar créditos de ${o.name}">${icons.pencil}</button>
+        </div>`;
+
+    const menu = openMenuId === o.id
+      ? `<div class="menu" role="menu">
+          <button role="menuitem" data-menu-action="Ver detalle">Ver detalle</button>
+          <button role="menuitem" data-menu-action="Gestionar usuarios">Gestionar usuarios</button>
+          <button role="menuitem" data-menu-action="Historial de consumo">Historial de consumo</button>
+          <button role="menuitem" class="danger" data-menu-action="Desactivar">Desactivar</button>
+        </div>` : "";
+
+    return `<tr data-id="${o.id}" class="${isEditing ? "editing" : ""}">
+      <td>${o.name}</td>
+      <td class="num"><div style="height:26px;display:flex;align-items:center">${o.users}</div></td>
+      <td class="credits-cell">${credits}</td>
+      <td data-usage>${barHTML(o.used, o.assigned)}</td>
+      <td><span class="status" data-status data-s="${status.key}">${status.label}</span></td>
+      <td><div class="menu-wrap">
+        <button class="icon-btn" type="button" data-menu aria-haspopup="menu" aria-expanded="${openMenuId === o.id}" aria-label="Acciones de ${o.name}">${icons.dots}</button>
+        ${menu}
+      </div></td>
+    </tr>`;
+  }
+
+  const tbody = document.getElementById("tbody");
+
+  function render() {
+    tbody.innerHTML = orgs.map(rowHTML).join("");
+    document.getElementById("poolAvailable").textContent = fmt(poolAvailable());
+    document.getElementById("poolAssigned").textContent = fmt(totalAssigned());
+
+    if (editingId !== null) {
+      const input = tbody.querySelector("[data-input]");
+      input.focus();
+      input.select();
+      updateDraft();
+    }
+  }
+
+  /* Live preview while editing: hint, bar and status dim */
+  function updateDraft() {
+    const row = tbody.querySelector("tr.editing");
+    if (!row) return;
+    const org = orgs.find(o => o.id === editingId);
+    const input = row.querySelector("[data-input]");
+    const hint = row.querySelector("[data-hint]");
+    const line = row.querySelector("[data-line]");
+    const confirm = row.querySelector("[data-confirm]");
+    const statusEl = row.querySelector("[data-status]");
+    const usageCell = row.querySelector("[data-usage]");
+
+    const res = validate(org, input.value);
+    confirm.disabled = !res.ok;
+    line.classList.toggle("invalid", !res.ok);
+    input.setAttribute("aria-invalid", String(!res.ok));
+
+    if (res.ok) {
+      hint.classList.remove("error");
+      hint.textContent = `${fmt(res.available)} créditos disponibles.`;
+      usageCell.innerHTML = barHTML(org.used, res.value);
+    } else {
+      hint.classList.add("error");
+      hint.innerHTML = icons.warn + res.msg;
+      usageCell.innerHTML = barHTML(org.used, org.assigned);
+    }
+    statusEl.classList.toggle("stale", res.ok && res.value !== org.assigned);
+  }
+
+  function startEdit(id) {
+    editingId = id;
+    openMenuId = null;
+    render();
+  }
+
+  function cancelEdit() {
+    const id = editingId;
+    editingId = null;
+    render();
+    tbody.querySelector(`tr[data-id="${id}"] [data-edit]`)?.focus();
+  }
+
+  function saveEdit() {
+    const org = orgs.find(o => o.id === editingId);
+    const input = tbody.querySelector("[data-input]");
+    const res = validate(org, input.value);
+    if (!res.ok) return;
+
+    const prevStatus = getStatus(org.used, org.assigned).key;
+    const changed = res.value !== org.assigned;
+    org.assigned = res.value;
+    editingId = null;
+    render();
+
+    const row = tbody.querySelector(`tr[data-id="${org.id}"]`);
+    if (getStatus(org.used, org.assigned).key !== prevStatus) row.querySelector("[data-status]").classList.add("changed");
+    row.querySelector("[data-edit]").focus();
+
+    if (changed) {
+      flashPool();
+      toast(`Créditos de ${org.name} actualizados a ${fmt(org.assigned)}.`);
+    }
+  }
+
+  function flashPool() {
+    const p = document.getElementById("pool");
+    p.classList.add("flash");
+    setTimeout(() => p.classList.remove("flash"), 700);
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    document.getElementById("toastText").textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  /* ---------- Events ---------- */
+  tbody.addEventListener("click", e => {
+    const row = e.target.closest("tr");
+    if (!row) return;
+    const id = Number(row.dataset.id);
+
+    if (e.target.closest("[data-edit]")) {
+      if (editingId !== null && editingId !== id) editingId = null;
+      startEdit(id);
+    } else if (e.target.closest("[data-cancel]")) {
+      cancelEdit();
+    } else if (e.target.closest("[data-confirm]")) {
+      saveEdit();
+    } else if (e.target.closest("[data-menu-action]")) {
+      const action = e.target.closest("[data-menu-action]").dataset.menuAction;
+      const org = orgs.find(o => o.id === id);
+      openMenuId = null;
+      render();
+      toast(`${action}: ${org.name} (prototipo)`);
+    } else if (e.target.closest("[data-menu]")) {
+      e.stopPropagation();
+      openMenuId = openMenuId === id ? null : id;
+      render();
+    }
+  });
+
+  tbody.addEventListener("input", e => {
+    if (e.target.matches("[data-input]")) updateDraft();
+  });
+
+  tbody.addEventListener("keydown", e => {
+    if (!e.target.matches("[data-input]")) return;
+    if (e.key === "Enter") { e.preventDefault(); saveEdit(); }
+    if (e.key === "Escape") { e.preventDefault(); cancelEdit(); }
+  });
+
+  document.addEventListener("click", e => {
+    if (openMenuId !== null && !e.target.closest(".menu-wrap")) {
+      openMenuId = null;
+      render();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && openMenuId !== null) { openMenuId = null; render(); }
+  });
+
+  document.getElementById("createBtn").addEventListener("click", () => {
+    toast("Crear sub-organización no forma parte de este prototipo.");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

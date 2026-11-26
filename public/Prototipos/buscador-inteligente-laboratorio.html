@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog · Smart search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-text: #0F3460;
+    --text: #1E293B;
+    --muted: #64748B;
+    --faint: #94A3B8;
+    --border: #E2E8F0;
+    --line: #CBD5E1;
+    --surface: #F8FAFC;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --badge-bg: #DCEEFB;
+    --badge-text: #1E40AF;
+    --green: #047857;
+    --green-soft: #ECFDF5;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --red: #DC2626;
+    --ease: cubic-bezier(.2,.7,.3,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text); background: #fff;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+  }
+  button { font: inherit; color: inherit; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Top nav ---------- */
+  .topnav { background: var(--navy); color: #fff; }
+  .topnav .container { display: flex; align-items: center; height: 52px; gap: 28px; font-size: 14px; }
+  .nav-item { display: inline-flex; align-items: center; gap: 6px; opacity: .95; cursor: default; white-space: nowrap; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+  .caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; }
+
+  /* ---------- Search sub-bar ---------- */
+  .subbar { background: #fff; border-bottom: 1px solid var(--border); }
+  .subbar .container { padding-top: 14px; padding-bottom: 12px; }
+  .search-wrap { position: relative; max-width: 720px; }
+  .search-box {
+    display: flex; align-items: center; height: 46px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 0 6px 0 14px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+  .search-box > svg { color: var(--faint); flex: none; }
+  .search-box input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    font: inherit; font-size: 15px; color: var(--text); padding: 0 10px; height: 100%;
+  }
+  .search-box input::placeholder { color: var(--faint); }
+  .search-box input::-webkit-search-cancel-button { display: none; }
+  .icon-btn {
+    display: inline-grid; place-items: center; width: 34px; height: 34px;
+    border: 0; background: none; border-radius: 8px; cursor: pointer; color: var(--muted);
+  }
+  .icon-btn:hover { background: var(--surface); color: var(--text); }
+  .clear-btn[hidden] { display: none; }
+  .search-go { background: var(--navy); color: #fff; }
+  .search-go:hover { background: var(--navy-text); color: #fff; }
+
+  .quick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .quick-label { margin-right: 4px; }
+  .pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s, background .15s;
+  }
+  .pill:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .pill small { color: var(--faint); margin-left: 4px; font-size: 11px; }
+
+  /* ---------- Dropdown ---------- */
+  .dropdown {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 30;
+    width: min(940px, calc(100vw - 32px));
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(11,37,69,.16);
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .16s var(--ease), transform .16s var(--ease);
+    max-height: min(620px, calc(100vh - 140px)); overflow-y: auto;
+  }
+  .dropdown.open { opacity: 1; transform: none; pointer-events: auto; }
+  .dd-notice {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 18px; background: var(--blue-soft); color: var(--navy-text);
+    font-size: 13px; border-bottom: 1px solid #DBEAFE; border-radius: 12px 12px 0 0;
+  }
+  .dd-notice strong { font-weight: 700; }
+  .dd-notice span.orig { color: var(--muted); }
+  .dd-cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+  .dd-left { padding: 16px 12px 16px 16px; border-right: 1px solid var(--border); }
+  .dd-right { padding: 16px 16px 12px; }
+  .dd-h { font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 0 0 6px 6px; }
+  .dd-group + .dd-group { margin-top: 16px; }
+  .dd-link {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    border: 0; background: none; text-align: left; cursor: pointer;
+    padding: 7px 8px; border-radius: 7px; font-size: 13.5px;
+  }
+  .dd-link svg { color: var(--faint); flex: none; }
+  .dd-link .count { margin-left: auto; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .dd-link:hover, .dd-link.is-active { background: var(--surface); }
+  mark { background: none; color: inherit; font-weight: 700; }
+
+  .dd-prod {
+    display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 12px; align-items: center;
+    width: 100%; text-align: left; border: 0; background: none; cursor: pointer;
+    padding: 8px; border-radius: 9px;
+  }
+  .dd-prod:hover, .dd-prod.is-active { background: var(--surface); }
+  .dd-thumb { width: 52px; height: 52px; border-radius: 7px; background: var(--surface); border: 1px solid #EEF2F6; display: grid; place-items: center; }
+  .dd-thumb svg { width: 40px; height: 40px; }
+  .dd-name { font-size: 13px; font-weight: 600; line-height: 18px; display: block; }
+  .dd-meta { display: block; font-size: 12px; color: var(--muted); line-height: 17px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .dd-meta b { color: var(--text); font-weight: 600; }
+  .exact {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 5px;
+    background: var(--green-soft); color: var(--green); border: 1px solid #A7F3D0;
+    font-size: 11.5px; font-weight: 600; border-radius: 6px; padding: 2px 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dd-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; white-space: nowrap; }
+  .dd-price { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dd-price.consult { color: var(--blue); font-weight: 500; }
+  .stock { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px; }
+  .stock.in { background: var(--green-soft); color: var(--green); }
+  .stock.out { background: var(--amber-soft); color: var(--amber); }
+  .dd-all {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; margin-top: 8px; padding: 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: #fff; color: var(--blue);
+    font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .dd-all:hover, .dd-all.is-active { background: var(--blue-soft); border-color: #BFDBFE; }
+
+  .dd-empty-state { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .dd-recent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .dd-recent-head .dd-h { margin-bottom: 0; }
+  .text-btn { border: 0; background: none; color: var(--blue); font-size: 12px; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+  .text-btn:hover { text-decoration: underline; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 4px; }
+  .chip {
+    border: 1px solid var(--border); background: #fff; border-radius: 8px;
+    padding: 7px 11px; font-size: 13px; cursor: pointer;
+  }
+  .chip:hover, .chip.is-active { border-color: var(--blue); background: var(--blue-soft); }
+  .muted-note { font-size: 13px; color: var(--faint); padding: 6px 8px; }
+
+  .zero { padding: 28px 24px; display: flex; gap: 14px; align-items: flex-start; }
+  .zero-ico { width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--surface); display: grid; place-items: center; color: var(--muted); }
+  .zero p { margin: 0; font-size: 14px; line-height: 21px; max-width: 60ch; }
+  .zero p + p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Main layout ---------- */
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; padding-top: 22px; padding-bottom: 64px; }
+
+  /* Sidebar */
+  .side-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .side-count { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .btn-outline {
+    border: 1px solid var(--text); background: #fff; border-radius: 6px;
+    padding: 6px 10px; font-size: 13px; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--surface); }
+  .toggles { margin-top: 22px; display: grid; gap: 12px; }
+  .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .track {
+    width: 32px; height: 18px; border-radius: 999px; border: 2px solid var(--muted);
+    position: relative; flex: none; transition: border-color .2s, background .2s;
+  }
+  .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--muted); transition: transform .2s var(--ease), background .2s;
+  }
+  .switch input:checked + .track { border-color: #16A34A; background: #16A34A; }
+  .switch input:checked + .track::after { transform: translateX(14px); background: #fff; }
+  .switch input:focus-visible + .track { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .filter { margin-top: 28px; }
+  .filter h3 { font-size: 17px; font-weight: 500; color: var(--navy-text); margin: 0 0 12px; }
+  .mini-search { display: flex; align-items: center; height: 38px; border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; margin-bottom: 10px; }
+  .mini-search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 13px; }
+  .mini-search:focus-within { border-color: var(--blue); }
+  .checks { display: grid; gap: 9px; }
+  .check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+  .check input { width: 17px; height: 17px; margin: 0; accent-color: var(--navy); flex: none; }
+  .check .n { margin-left: auto; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .check.dim { color: var(--faint); }
+  .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .price-row label { display: flex; align-items: center; height: 38px; border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; gap: 4px; font-size: 13px; color: var(--muted); }
+  .price-row label:focus-within { border-color: var(--blue); }
+  .price-row input { width: 100%; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 13px; color: var(--text); -moz-appearance: textfield; }
+  .price-row input::-webkit-outer-spin-button, .price-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  /* Catalog */
+  .cat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  .cat-head h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .cat-sub { font-size: 13px; color: var(--muted); margin: 4px 0 0; min-height: 0; }
+  .cat-sub:empty { display: none; }
+  .sort { position: relative; flex: none; }
+  .sort select {
+    appearance: none; -webkit-appearance: none; border: 0; background: transparent;
+    font: inherit; font-size: 15px; color: var(--text); padding: 6px 24px 6px 6px; cursor: pointer; border-radius: 6px;
+  }
+  .sort::after { content: ""; position: absolute; right: 6px; top: 50%; margin-top: -2px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--text); pointer-events: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin-top: 26px; }
+  .card {
+    display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px;
+    text-align: left; border: 0; background: none; padding: 0; cursor: pointer;
+    border-radius: 10px;
+  }
+  .card:hover .thumb { border-color: #BFDBFE; }
+  .card:hover .c-title { color: var(--blue); }
+  .thumb {
+    position: relative; width: 116px; height: 116px; border-radius: 8px;
+    background: var(--surface); border: 1px solid #EEF2F6;
+    display: grid; place-items: center; transition: border-color .15s;
+  }
+  .thumb svg { width: 78px; height: 78px; }
+  .disc {
+    position: absolute; top: 0; left: 0; background: var(--badge-bg); color: var(--badge-text);
+    font-size: 12px; padding: 3px 6px; border-radius: 8px 0 8px 0; font-variant-numeric: tabular-nums;
+  }
+  .c-body { display: flex; flex-direction: column; min-height: 116px; min-width: 0; }
+  .c-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 16px;
+    color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    transition: color .15s;
+  }
+  .c-specs { font-size: 11.5px; color: var(--muted); line-height: 16px; margin-top: 4px; overflow-wrap: anywhere; }
+  .c-bottom { margin-top: auto; padding-top: 6px; }
+  .alts { display: flex; align-items: center; gap: 5px; color: var(--blue); font-size: 12.5px; font-weight: 600; }
+  .price { font-size: 13px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .price.sale { display: inline-flex; gap: 6px; background: var(--badge-bg); color: var(--badge-text); border-radius: 4px; padding: 1px 6px; }
+  .price.sale s { color: var(--red); font-weight: 500; }
+  .consult-chip { display: inline-block; margin-top: 3px; background: var(--blue-soft); color: var(--blue); font-size: 12.5px; font-weight: 500; border-radius: 4px; padding: 2px 8px; }
+
+  .grid-empty { grid-column: 1 / -1; padding: 48px 24px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+  .grid-empty strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 6px; }
+  .grid-empty .btn-outline { margin-top: 14px; }
+
+  /* ---------- Modal ---------- */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 60; background: rgba(11,37,69,.45);
+    display: grid; place-items: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .2s var(--ease);
+  }
+  .modal-bg.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    width: min(820px, 100%); max-height: calc(100vh - 40px); overflow-y: auto;
+    background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(11,37,69,.3);
+    transform: translateY(8px); transition: transform .25s var(--ease);
+    position: relative;
+  }
+  .modal-bg.open .modal { transform: none; }
+  .modal-close { position: absolute; top: 12px; right: 12px; }
+  .m-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; padding: 28px; }
+  .m-img { position: relative; height: 260px; border-radius: 12px; background: var(--surface); border: 1px solid #EEF2F6; display: grid; place-items: center; }
+  .m-img svg { width: 170px; height: 170px; }
+  .m-brand { font-size: 13px; color: var(--blue); font-weight: 600; }
+  .m-title { font-size: 20px; line-height: 26px; margin: 4px 36px 10px 0; letter-spacing: -.01em; }
+  .m-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .m-price { font-size: 18px; font-weight: 700; margin: 14px 0 18px; font-variant-numeric: tabular-nums; }
+  .m-price s { color: var(--red); font-weight: 500; font-size: 14px; margin-left: 6px; }
+  .m-price .consult-chip { font-size: 14px; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 8px 12px 8px 0; width: 150px; vertical-align: top; border-top: 1px solid var(--border); }
+  .spec-table td { padding: 8px 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .formula { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; margin: 0 4px 4px 0; font-size: 12px; }
+  .m-alts { border-top: 1px solid var(--border); padding: 20px 28px 26px; }
+  .m-alts h3 { font-size: 14px; margin: 0 0 10px; }
+  .m-alt-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .m-alt {
+    display: flex; gap: 10px; align-items: center; text-align: left;
+    border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px; cursor: pointer;
+  }
+  .m-alt:hover { border-color: #BFDBFE; background: var(--blue-soft); }
+  .m-alt .dd-thumb { width: 44px; height: 44px; flex: none; }
+  .m-alt .dd-thumb svg { width: 32px; height: 32px; }
+  .m-alt span { font-size: 12px; line-height: 16px; font-weight: 600; }
+  .m-alt small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .search-box input:focus-visible { outline: none; }
+
+  @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 20px; }
+    .nav-right .hide-sm { display: none; }
+    .dd-cols { grid-template-columns: 1fr; }
+    .dd-left { border-right: 0; border-bottom: 1px solid var(--border); order: 2; }
+    .dd-right { order: 1; }
+    .dd-empty-state { grid-template-columns: 1fr; }
+    .m-grid { grid-template-columns: 1fr; }
+    .m-alt-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .topnav .container { gap: 16px; }
+    .dd-prod { grid-template-columns: 44px minmax(0,1fr); }
+    .dd-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; }
+    .dropdown { width: calc(100vw - 32px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="container">
+    <span class="nav-item" title="Not included in this prototype">Research <i class="caret"></i></span>
+    <span class="nav-item" title="Not included in this prototype">Clinic <i class="caret"></i></span>
+    <div class="nav-right">
+      <span class="nav-item hide-sm" title="Not included in this prototype">Catalogs</span>
+      <span class="nav-item hide-sm" title="Not included in this prototype">Promos</span>
+      <span class="nav-item hide-sm" title="Not included in this prototype">Blog</span>
+      <span class="nav-item hide-sm" title="Not included in this prototype">About us</span>
+      <span class="nav-item" title="Not included in this prototype">EN <i class="caret"></i></span>
+      <span class="nav-item hide-sm" title="Not included in this prototype">Spain <i class="caret"></i></span>
+      <span class="nav-item" title="Not included in this prototype" aria-label="Account">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.4a7 7 0 0 1 11.6 0"/></svg>
+      </span>
+      <span class="nav-item" title="Not included in this prototype" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<div class="subbar">
+  <div class="container">
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Search by name, formula, brand, SKU or CAS number"
+          role="combobox" aria-expanded="false" aria-controls="dropdown" aria-autocomplete="list">
+        <button class="icon-btn clear-btn" id="clearBtn" type="button" aria-label="Clear search" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <button class="icon-btn search-go" id="goBtn" type="button" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+      <div class="dropdown" id="dropdown" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+    <div class="quick" id="quick">
+      <span class="quick-label">Quick tests (click to try):</span>
+    </div>
+  </div>
+</div>
+
+<main class="container layout">
+  <aside aria-label="Filters">
+    <div class="side-top">
+      <span class="side-count" id="count">18 products</span>
+      <button class="btn-outline" type="button" id="resetBtn">Delete Filters</button>
+    </div>
+
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" role="switch" id="fDiscount"><span class="track"></span>Discounted products</label>
+      <label class="switch"><input type="checkbox" role="switch" id="fStock"><span class="track"></span>Only products in stock</label>
+    </div>
+
+    <section class="filter">
+      <h3>Category</h3>
+      <label class="mini-search">
+        <input type="text" id="catSearch" placeholder="Search" aria-label="Search categories">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </label>
+      <div class="checks" id="catList"></div>
+    </section>
+
+    <section class="filter">
+      <h3>Price</h3>
+      <div class="price-row">
+        <label><input type="number" id="pMin" min="0" placeholder="Min" aria-label="Minimum price">€</label>
+        <label><input type="number" id="pMax" min="0" placeholder="Max" aria-label="Maximum price">€</label>
+      </div>
+    </section>
+
+    <section class="filter">
+      <h3>Brand</h3>
+      <div class="checks" id="brandList"></div>
+    </section>
+  </aside>
+
+  <section aria-labelledby="catTitle">
+    <div class="cat-head">
+      <div>
+        <h1 id="catTitle">Showing all products</h1>
+        <p class="cat-sub" id="catSub"></p>
+      </div>
+      <div class="sort">
+        <select id="sort" aria-label="Sort by">
+          <option value="relevance">Relevance</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal"></div>
+</div>
+
+<script>
+(() => {
+  /* =====================================================
+     Illustrations
+     ===================================================== */
+  const ART = {
+    bottle: (glass = "#B45309", cap = "#1E3A8A") => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="31" y="8" width="18" height="9" rx="2" fill="${cap}"/>
+      <path d="M30 17h20v7c7 3 11 9 11 16v26a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V40c0-7 4-13 11-16z" fill="${glass}" opacity=".82"/>
+      <path d="M24 30c-2 3-3 6-3 10v8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45" fill="none"/>
+      <rect x="23" y="41" width="34" height="20" rx="2" fill="#fff"/>
+      <rect x="27" y="46" width="20" height="2.6" rx="1.3" fill="#64748B"/>
+      <rect x="27" y="51" width="13" height="2.6" rx="1.3" fill="#CBD5E1"/>
+      <path d="M48 52l3-5 3 5z" fill="#EF4444"/></svg>`,
+    jar: (cap = "#2563EB") => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="22" y="12" width="36" height="11" rx="2" fill="${cap}"/>
+      <rect x="20" y="22" width="40" height="48" rx="5" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="24" y="34" width="32" height="22" rx="2" fill="#EFF6FF"/>
+      <rect x="28" y="39" width="20" height="2.6" rx="1.3" fill="#1E40AF"/>
+      <rect x="28" y="44" width="14" height="2.6" rx="1.3" fill="#93C5FD"/>
+      <rect x="28" y="49" width="17" height="2.6" rx="1.3" fill="#93C5FD"/></svg>`,
+    microtube: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      ${[14, 34, 54].map((x, i) => `<g transform="translate(${x} ${i === 1 ? 10 : 16})">
+        <rect x="0" y="0" width="13" height="5" rx="1.5" fill="#E2E8F0" stroke="#94A3B8"/>
+        <path d="M1 5h11v22c0 7-3 14-5.5 18C4 41 1 34 1 27z" fill="#F1F5F9" stroke="#94A3B8"/>
+        <path d="M3 22h7" stroke="#94A3B8"/><path d="M3 28h7" stroke="#94A3B8"/>
+        <path d="M12 2c4 0 5 4 3 6" fill="none" stroke="#94A3B8"/></g>`).join("")}</svg>`,
+    conical: (cap = "#14B8A6") => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="27" y="6" width="26" height="12" rx="3" fill="${cap}"/>
+      <rect x="27" y="14" width="26" height="3" fill="#000" opacity=".1"/>
+      <path d="M29 18h22v40l-11 16-11-16z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M29 40h22v18l-11 16-11-16z" fill="#E0F2FE"/>
+      ${[24, 30, 36, 42, 48, 54].map(y => `<path d="M31 ${y}h${y % 12 === 0 ? 8 : 5}" stroke="#64748B" stroke-width="1"/>`).join("")}</svg>`,
+    glove: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <g fill="#38BDF8">
+        <rect x="21" y="20" width="8" height="26" rx="4" transform="rotate(-8 25 33)"/>
+        <rect x="30" y="12" width="8" height="32" rx="4"/>
+        <rect x="40" y="13" width="8" height="31" rx="4"/>
+        <rect x="49" y="19" width="7.5" height="26" rx="3.75" transform="rotate(8 52 32)"/>
+        <path d="M22 40h34v12c0 7-4 12-9 14v8H31v-8c-6-3-9-8-9-14z"/>
+        <rect x="56" y="40" width="8" height="22" rx="4" transform="rotate(38 60 51)"/>
+      </g>
+      <path d="M31 66h16" stroke="#0EA5E9" stroke-width="2"/></svg>`,
+    spectro: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="8" y="30" width="64" height="32" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="8" y="22" width="40" height="10" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="52" y="36" width="15" height="11" rx="1.5" fill="#1E3A8A"/>
+      <path d="M54 44l3-4 3 2 4-4" stroke="#7DD3FC" stroke-width="1.4" fill="none"/>
+      <rect x="14" y="38" width="30" height="3" rx="1.5" fill="#94A3B8"/>
+      <circle cx="55" cy="54" r="2" fill="#94A3B8"/><circle cx="62" cy="54" r="2" fill="#94A3B8"/>
+      <rect x="12" y="62" width="8" height="4" fill="#94A3B8"/><rect x="60" y="62" width="8" height="4" fill="#94A3B8"/></svg>`,
+    flask: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="32" y="8" width="16" height="4" rx="2" fill="#94A3B8"/>
+      <path d="M34 12h12v18l17 34a5 5 0 0 1-4.5 7.2h-37A5 5 0 0 1 17 64l17-34z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M24 52h32l7 12a5 5 0 0 1-4.5 7.2h-37A5 5 0 0 1 17 64z" fill="#BFDBFE" opacity=".8"/>
+      <path d="M38 22h6M38 28h4" stroke="#64748B"/></svg>`,
+    beaker: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M18 14h46l-4 4v50a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M22 44h38v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#BFDBFE" opacity=".8"/>
+      ${[26, 34, 42, 50, 58].map(y => `<path d="M48 ${y}h8" stroke="#64748B"/>`).join("")}</svg>`,
+    goggles: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M6 38c4-2 8-3 10-3M74 38c-4-2-8-3-10-3" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 32c0-4 4-6 26-6s26 2 26 6v12c0 7-5 11-12 11-6 0-8-6-14-6s-8 6-14 6c-7 0-12-4-12-11z" fill="#BAE6FD" stroke="#0369A1" stroke-width="2" opacity=".9"/>
+      <path d="M22 34c4-2 10-2 12-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+    coat: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M30 8l10 8 10-8 14 6 8 30-8 3-3-14v38H19V33l-3 14-8-3 8-30z" fill="#fff" stroke="#94A3B8" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M40 16v55" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M30 8l10 18 10-18" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="45" y="36" width="10" height="7" rx="1" fill="none" stroke="#94A3B8"/>
+      <circle cx="43" cy="44" r="1.3" fill="#94A3B8"/><circle cx="43" cy="54" r="1.3" fill="#94A3B8"/></svg>`,
+    centrifuge: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M10 44c0-14 13-24 30-24s30 10 30 24v16a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+      <ellipse cx="40" cy="40" rx="22" ry="9" fill="#CBD5E1" stroke="#94A3B8"/>
+      <ellipse cx="40" cy="40" rx="9" ry="3.5" fill="#94A3B8"/>
+      <rect x="18" y="52" width="18" height="7" rx="1.5" fill="#1E3A8A"/>
+      <circle cx="52" cy="56" r="3" fill="#14B8A6"/><circle cx="61" cy="56" r="3" fill="#94A3B8"/></svg>`,
+    balance: () => `<svg viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="16" y="12" width="48" height="36" rx="3" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M40 12v36" stroke="#CBD5E1"/>
+      <ellipse cx="40" cy="44" rx="12" ry="2.5" fill="#94A3B8"/>
+      <rect x="10" y="48" width="60" height="18" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="18" y="53" width="22" height="8" rx="1.5" fill="#1E3A8A"/>
+      <path d="M22 57h14" stroke="#7DD3FC" stroke-width="1.6"/>
+      <circle cx="52" cy="57" r="2.5" fill="#94A3B8"/><circle cx="60" cy="57" r="2.5" fill="#94A3B8"/></svg>`,
+  };
+
+  /* =====================================================
+     Catalog data (18 products)
+     ===================================================== */
+  const PRODUCTS = [
+    { id: 1, name: "Acetone ACS reagent grade 1 L", sku: "CHE-6764", cas: "67-64-1",
+      synonyms: ["propanone", "CH3COCH3", "dimethyl ketone", "acetone"], brand: "Merck", category: "Reagents & Chemicals",
+      specs: "ACS grade • Purity ≥99.5% • 1 L bottle", priceRange: [38.90, 52.40], discountBadge: "Up to 5%",
+      alternativesCount: 4, inStock: true, art: () => ART.bottle("#B45309", "#1E3A8A") },
+    { id: 2, name: "Sulfuric acid 98% analytical grade", sku: "CHE-7664", cas: "7664-93-9",
+      synonyms: ["H2SO4", "sulphuric acid", "oil of vitriol"], brand: "PanReac AppliChem", category: "Reagents & Chemicals",
+      specs: "Analytical grade • 98% • 2.5 L bottle", priceRange: [64.20, 89.50], discountBadge: null,
+      alternativesCount: 3, inStock: true, art: () => ART.bottle("#92400E", "#B91C1C") },
+    { id: 3, name: "Sodium chloride ACS reagent 500 g", sku: "CHE-7647", cas: "7647-14-5",
+      synonyms: ["NaCl", "table salt", "halite"], brand: "Merck", category: "Reagents & Chemicals",
+      specs: "ACS reagent • Purity ≥99.5% • 500 g jar", price: 22.40, oldPrice: 23.60, discountBadge: "-5%",
+      alternativesCount: 2, inStock: true, art: () => ART.jar("#1E3A8A") },
+    { id: 4, name: "Absolute ethanol HPLC grade 2.5 L", sku: "CHE-6417", cas: "64-17-5",
+      synonyms: ["EtOH", "ethyl alcohol", "C2H5OH"], brand: "Honeywell", category: "Reagents & Chemicals",
+      specs: "HPLC grade • Purity ≥99.9% • 2.5 L bottle", priceRange: [72.15, 96.80], discountBadge: "Up to 4.99%",
+      alternativesCount: 3, inStock: false, art: () => ART.bottle("#7DD3FC", "#0F766E") },
+    { id: 5, name: "Eppendorf microcentrifuge tubes 1.5 mL", sku: "EPP-002", cas: null,
+      synonyms: ["eppendorf", "microcentrifuge tubes", "microtubes"], brand: "Eppendorf", category: "Centrifuge tubes",
+      specs: "Polypropylene • Safe-Lock lid • Bag of 500", price: 18.05, oldPrice: 19.00, discountBadge: "-5%",
+      alternativesCount: 4, inStock: true, art: () => ART.microtube() },
+    { id: 6, name: "Sterile conical centrifuge tubes 50 mL", sku: "PQN-501", cas: null,
+      synonyms: ["falcon", "conical tubes", "50 ml tube"], brand: "PQN Essentials", category: "Centrifuge tubes",
+      specs: "Sterile • Graduated • Case of 500", priceRange: [68.40, 98.99], discountBadge: "Up to 5%",
+      alternativesCount: 3, inStock: true, art: () => ART.conical("#14B8A6") },
+    { id: 7, name: "Blue nitrile gloves, powder-free (100 pcs)", sku: "GLV-104", cas: null,
+      synonyms: ["lab gloves", "nitrile", "disposable gloves"], brand: "Naturflex", category: "Gloves & Protection",
+      specs: "Powder-free • Sizes S–XL • Box of 100", priceRange: [8.41, 8.55], discountBadge: "Up to 5%",
+      alternativesCount: 5, inStock: true, art: () => ART.glove() },
+    { id: 8, name: "UV-VIS double beam spectrophotometer", sku: "EQP-900", cas: null,
+      synonyms: ["spectrophotometer", "uv vis", "spectrometer"], brand: "Agilent", category: "Equipment",
+      specs: "190–1100 nm • Double beam • Software included", consultPrice: true, discountBadge: null,
+      alternativesCount: 2, inStock: false, art: () => ART.spectro() },
+    { id: 9, name: "Erlenmeyer flask, borosilicate glass 250 mL", sku: "GLS-250", cas: null,
+      synonyms: ["erlenmeyer", "conical flask"], brand: "Duran", category: "Glassware",
+      specs: "Borosilicate 3.3 • Graduated • Pack of 10", priceRange: [42.30, 48.90], discountBadge: null,
+      alternativesCount: 3, inStock: true, art: () => ART.flask() },
+    { id: 10, name: "Methanol HPLC grade 2.5 L", sku: "CHE-6756", cas: "67-56-1",
+      synonyms: ["MeOH", "CH3OH", "methyl alcohol", "wood alcohol"], brand: "Honeywell", category: "Reagents & Chemicals",
+      specs: "HPLC grade • Purity ≥99.9% • 2.5 L bottle", priceRange: [54.60, 71.20], discountBadge: "Up to 5%",
+      alternativesCount: 2, inStock: true, art: () => ART.bottle("#BAE6FD", "#1E3A8A") },
+    { id: 11, name: "Sodium hydroxide pellets ACS reagent 1 kg", sku: "CHE-1310", cas: "1310-73-2",
+      synonyms: ["NaOH", "caustic soda", "lye"], brand: "PanReac AppliChem", category: "Reagents & Chemicals",
+      specs: "ACS reagent • Purity ≥98% • 1 kg jar", price: 27.30, oldPrice: 28.75, discountBadge: "-5.04%",
+      alternativesCount: 2, inStock: true, art: () => ART.jar("#B91C1C") },
+    { id: 12, name: "Hydrochloric acid 37% ACS grade 1 L", sku: "CHE-7601", cas: "7647-01-0",
+      synonyms: ["HCl", "muriatic acid"], brand: "Merck", category: "Reagents & Chemicals",
+      specs: "ACS grade • 37% • 1 L bottle", priceRange: [31.80, 44.10], discountBadge: null,
+      alternativesCount: 3, inStock: false, art: () => ART.bottle("#A16207", "#B91C1C") },
+    { id: 13, name: "Sterile conical centrifuge tubes 15 mL", sku: "PQN-151", cas: null,
+      synonyms: ["falcon 15", "conical tubes", "15 ml tube"], brand: "PQN Essentials", category: "Centrifuge tubes",
+      specs: "Sterile • DNase/RNase free • Case of 500", priceRange: [56.72, 71.16], discountBadge: "Up to 4.99%",
+      alternativesCount: 2, inStock: true, art: () => ART.conical("#F97316") },
+    { id: 14, name: "Anti-fog safety goggles", sku: "PPE-210", cas: null,
+      synonyms: ["goggles", "eye protection", "safety glasses"], brand: "3M", category: "Gloves & Protection",
+      specs: "EN 166 • Polycarbonate • Adjustable strap", priceRange: [12.90, 15.40], discountBadge: null,
+      alternativesCount: 4, inStock: true, art: () => ART.goggles() },
+    { id: 15, name: "Cotton lab coat", sku: "PPE-330", cas: null,
+      synonyms: ["lab coat", "protective clothing"], brand: "Delta Plus", category: "Gloves & Protection",
+      specs: "100% cotton • Sizes S–XXL • Snap closure", priceRange: [24.50, 29.90], discountBadge: "Up to 5%",
+      alternativesCount: 3, inStock: false, art: () => ART.coat() },
+    { id: 16, name: "Refrigerated microcentrifuge 5424 R", sku: "EQP-512", cas: null,
+      synonyms: ["centrifuge", "microcentrifuge", "refrigerated centrifuge"], brand: "Eppendorf", category: "Equipment",
+      specs: "Up to 21,130 × g • 24 places • −10 to 40 °C", consultPrice: true, discountBadge: null,
+      alternativesCount: 2, inStock: true, art: () => ART.centrifuge() },
+    { id: 17, name: "Analytical balance 0.1 mg", sku: "EQP-220", cas: null,
+      synonyms: ["balance", "analytical scale", "precision balance"], brand: "Mettler Toledo", category: "Equipment",
+      specs: "220 g capacity • 0.1 mg readability • Internal calibration", consultPrice: true, discountBadge: null,
+      alternativesCount: 3, inStock: true, art: () => ART.balance() },
+    { id: 18, name: "Low-form beaker 600 mL", sku: "GLS-600", cas: null,
+      synonyms: ["beaker", "griffin beaker"], brand: "Duran", category: "Glassware",
+      specs: "Borosilicate 3.3 • With spout • Pack of 10", priceRange: [21.60, 26.40], discountBadge: null,
+      alternativesCount: 2, inStock: true, art: () => ART.beaker() },
+  ];
+  const CATEGORIES = ["Centrifuge tubes", "Reagents & Chemicals", "Gloves & Protection", "Equipment", "Glassware"];
+
+  /* =====================================================
+     Text helpers
+     ===================================================== */
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const codeNorm = s => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = n => `${n.toFixed(2)} €`;
+  const minPrice = p => p.consultPrice ? null : (p.price ?? p.priceRange[0]);
+  const maxPrice = p => p.consultPrice ? null : (p.price ?? p.priceRange[1]);
+  const tokenize = q => norm(q).split(/\s+/).filter(Boolean);
+
+  // Highlight query tokens inside the original text (accent-insensitive)
+  function hl(text, tokens) {
+    let n = "", map = [];
+    for (let i = 0; i < text.length; i++) {
+      for (const c of norm(text[i]) || text[i]) { n += c; map.push(i); }
+    }
+    const marked = new Array(text.length).fill(false);
+    tokens.forEach(t => {
+      if (!t) return;
+      let idx = n.indexOf(t);
+      while (idx !== -1) {
+        for (let k = idx; k < idx + t.length; k++) marked[map[k]] = true;
+        idx = n.indexOf(t, idx + t.length);
+      }
+    });
+    let out = "", open = false;
+    for (let i = 0; i < text.length; i++) {
+      if (marked[i] && !open) { out += "<mark>"; open = true; }
+      if (!marked[i] && open) { out += "</mark>"; open = false; }
+      out += esc(text[i]);
+    }
+    return open ? out + "</mark>" : out;
+  }
+
+  function levenshtein(a, b) {
+    if (Math.abs(a.length - b.length) > 3) return 99;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  /* Precomputed search fields */
+  PRODUCTS.forEach(p => {
+    p._name = norm(p.name);
+    p._syn = p.synonyms.map(norm);
+    p._brand = norm(p.brand);
+    p._cat = norm(p.category);
+    p._all = [p._name, ...p._syn, p._brand, p._cat].join(" | ");
+    p._sku = codeNorm(p.sku);
+    p._cas = p.cas ? codeNorm(p.cas) : null;
+  });
+
+  /* Vocabulary for typo correction: normalized word -> display word (keeps accents) */
+  const VOCAB = new Map();
+  const addWord = w => {
+    if (!/^[a-záéíóúüñ]{4,}$/i.test(w)) return;
+    const key = norm(w);
+    const display = w.toLowerCase();
+    const current = VOCAB.get(key);
+    if (!current || (/[áéíóúüñ]/.test(display) && !/[áéíóúüñ]/.test(current))) VOCAB.set(key, display);
+  };
+  PRODUCTS.forEach(p => {
+    [p.name, ...p.synonyms, p.brand, p.category].forEach(s => s.split(/[\s,()/%-]+/).forEach(addWord));
+  });
+
+  /* =====================================================
+     Search engine
+     ===================================================== */
+  function partialSearch(tokens) {
+    const out = [];
+    PRODUCTS.forEach(p => {
+      if (!tokens.every(t => p._all.includes(t))) return;
+      let score = 0;
+      tokens.forEach(t => {
+        if (p._name.startsWith(t)) score += 50;
+        else if (p._name.includes(t)) score += 30;
+        if (p._syn.some(s => s.startsWith(t))) score += 25;
+        else if (p._syn.some(s => s.includes(t))) score += 15;
+        if (p._brand.includes(t)) score += 20;
+        if (p._cat.includes(t)) score += 10;
+      });
+      out.push({ p, score, exact: null });
+    });
+    return out.sort((a, b) => b.score - a.score);
+  }
+
+  function correctTokens(tokens) {
+    let changed = false;
+    const words = [...VOCAB.keys()];
+    const fixed = tokens.map(t => {
+      if (t.length < 4 || !/^[a-zñ]+$/.test(t)) return { t, display: t };
+      if (words.some(w => w.includes(t))) return { t, display: VOCAB.get(t) || t };
+      const limit = t.length <= 5 ? 1 : t.length <= 9 ? 2 : 3;
+      let best = null, bestD = 99;
+      words.forEach(w => {
+        const d = levenshtein(t, w);
+        if (d < bestD) { bestD = d; best = w; }
+      });
+      if (best && bestD <= limit) { changed = true; return { t: best, display: VOCAB.get(best) }; }
+      return { t, display: t };
+    });
+    return changed ? fixed : null;
+  }
+
+  function search(raw) {
+    const q = raw.trim();
+    const tokens = tokenize(q);
+    if (!tokens.length) return { items: [], tokens, corrected: null };
+
+    // 1. SKU / CAS: only a complete code counts
+    const cq = codeNorm(q);
+    const exact = [];
+    if (cq.length >= 4) {
+      PRODUCTS.forEach(p => {
+        if (p._cas && p._cas === cq) exact.push({ p, score: 1000, exact: { type: "CAS", code: p.cas } });
+        else if (p._sku === cq) exact.push({ p, score: 1000, exact: { type: "SKU", code: p.sku } });
+      });
+    }
+
+    // 2. Name, brand, category, synonyms and formulas: partial match
+    const partial = partialSearch(tokens).filter(r => !exact.some(e => e.p.id === r.p.id));
+    if (exact.length || partial.length) return { items: [...exact, ...partial], tokens, corrected: null };
+
+    // 3. Typo correction
+    const fixed = correctTokens(tokens);
+    if (fixed) {
+      const newTokens = fixed.map(f => f.t);
+      const items = partialSearch(newTokens);
+      if (items.length) {
+        let label = fixed.map(f => f.display).join(" ");
+        label = label.charAt(0).toUpperCase() + label.slice(1);
+        return { items, tokens: newTokens, corrected: label };
+      }
+    }
+    return { items: [], tokens, corrected: null };
+  }
+
+  /* =====================================================
+     Recent searches (localStorage with in-memory fallback)
+     ===================================================== */
+  const RECENT_KEY = "labcat.recentSearches.en";
+  let memoryRecent = ["67-64-1", "Centrifuge tubes", "Merck"];
+  function getRecent() {
+    try {
+      const v = localStorage.getItem(RECENT_KEY);
+      return v ? JSON.parse(v) : memoryRecent;
+    } catch { return memoryRecent; }
+  }
+  function setRecent(list) {
+    memoryRecent = list;
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch {}
+  }
+  function pushRecent(q) {
+    const list = getRecent().filter(r => norm(r) !== norm(q));
+    list.unshift(q);
+    setRecent(list.slice(0, 6));
+  }
+
+  /* =====================================================
+     Catalog state & rendering
+     ===================================================== */
+  const state = {
+    query: "", corrected: null, base: PRODUCTS.map(p => ({ p, score: 0, exact: null })),
+    discount: false, stock: false, cats: new Set(), brands: new Set(), min: null, max: null, sort: "relevance",
+  };
+
+  const $ = s => document.querySelector(s);
+  const grid = $("#grid");
+
+  function priceHTML(p) {
+    if (p.consultPrice) return `<span class="consult-chip">Consult Price</span>`;
+    if (p.oldPrice) return `<span class="price sale">${money(p.price)} <s>${money(p.oldPrice)}</s></span>`;
+    return `<div class="price">${money(p.priceRange[0])} - ${money(p.priceRange[1])}</div>`;
+  }
+  const altIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.5 13 3l6 3v13l-8 3-6-3z" opacity=".35"/><path d="M8 7.5 15 5l4 1.5v12L12 21l-4-1.8z"/></svg>`;
+
+  function filtered() {
+    let list = state.base.filter(({ p }) => {
+      if (state.discount && !p.discountBadge) return false;
+      if (state.stock && !p.inStock) return false;
+      if (state.cats.size && !state.cats.has(p.category)) return false;
+      if (state.brands.size && !state.brands.has(p.brand)) return false;
+      if (state.min !== null || state.max !== null) {
+        if (p.consultPrice) return false;
+        if (state.min !== null && maxPrice(p) < state.min) return false;
+        if (state.max !== null && minPrice(p) > state.max) return false;
+      }
+      return true;
+    });
+    const byPrice = (a, b, dir) => {
+      const pa = minPrice(a.p), pb = minPrice(b.p);
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return (pa - pb) * dir;
+    };
+    if (state.sort === "price-asc") list = [...list].sort((a, b) => byPrice(a, b, 1));
+    if (state.sort === "price-desc") list = [...list].sort((a, b) => byPrice(a, b, -1));
+    if (state.sort === "name") list = [...list].sort((a, b) => a.p.name.localeCompare(b.p.name, "en"));
+    return list;
+  }
+
+  function renderSidebar() {
+    // Categories with counts from the current result set
+    const term = norm($("#catSearch").value);
+    $("#catList").innerHTML = CATEGORIES
+      .filter(c => !term || norm(c).includes(term))
+      .map(c => {
+        const n = state.base.filter(r => r.p.category === c).length;
+        return `<label class="check ${n ? "" : "dim"}"><input type="checkbox" data-cat="${esc(c)}" ${state.cats.has(c) ? "checked" : ""}>${esc(c)}<span class="n">${n}</span></label>`;
+      }).join("") || `<div class="muted-note">No categories match.</div>`;
+
+    // Brands: only the ones present in the result set (plus any still checked)
+    const brands = [...new Set([...state.base.map(r => r.p.brand), ...state.brands])].sort((a, b) => a.localeCompare(b));
+    $("#brandList").innerHTML = brands.map(b => {
+      const n = state.base.filter(r => r.p.brand === b).length;
+      return `<label class="check"><input type="checkbox" data-brand="${esc(b)}" ${state.brands.has(b) ? "checked" : ""}>${esc(b)}<span class="n">${n}</span></label>`;
+    }).join("");
+  }
+
+  function renderTitle() {
+    let title = "Showing all products", sub = "";
+    if (state.query) {
+      title = `Results for '${state.corrected || state.query}'`;
+      if (state.corrected) sub = `Showing results for “${state.corrected}” (instead of “${state.query}”).`;
+    } else if (state.brands.size === 1 && !state.cats.size) {
+      title = `Brand: ${[...state.brands][0]}`;
+    } else if (state.cats.size === 1 && !state.brands.size) {
+      title = `Category: ${[...state.cats][0]}`;
+    }
+    $("#catTitle").textContent = title;
+    $("#catSub").textContent = sub;
+  }
+
+  function renderGrid() {
+    const list = filtered();
+    $("#count").textContent = `${list.length} ${list.length === 1 ? "product" : "products"}`;
+    if (!list.length) {
+      grid.innerHTML = `<div class="grid-empty"><strong>No products match these filters.</strong>
+        ${state.query && !state.base.length
+          ? `We found no matches for “${esc(state.query)}”. Check the full CAS number or SKU.`
+          : "Remove a filter to see more results."}
+        <br><button class="btn-outline" type="button" data-reset>Delete Filters</button></div>`;
+      return;
+    }
+    grid.innerHTML = list.map(({ p }) => `
+      <button class="card" type="button" data-open="${p.id}">
+        <span class="thumb">${p.discountBadge ? `<span class="disc">${p.discountBadge}</span>` : ""}${p.art()}</span>
+        <span class="c-body">
+          <span class="c-title">${esc(p.name)}</span>
+          <span class="c-specs">SKU ${p.sku}${p.cas ? ` • CAS ${p.cas}` : ""}<br>${esc(p.specs)}</span>
+          <span class="c-bottom">
+            <span class="alts">${altIcon}Alternatives ${p.alternativesCount}</span>
+            ${priceHTML(p)}
+          </span>
+        </span>
+      </button>`).join("");
+  }
+
+  function renderCatalog() { renderSidebar(); renderTitle(); renderGrid(); }
+
+  function resetFilters({ keepToggles = false } = {}) {
+    state.cats.clear(); state.brands.clear();
+    state.min = state.max = null;
+    $("#pMin").value = $("#pMax").value = "";
+    $("#catSearch").value = "";
+    if (!keepToggles) { state.discount = state.stock = false; $("#fDiscount").checked = $("#fStock").checked = false; }
+  }
+
+  function setQuery(q) {
+    state.query = q;
+    if (!q) { state.base = PRODUCTS.map(p => ({ p, score: 0, exact: null })); state.corrected = null; return; }
+    const res = search(q);
+    state.base = res.items;
+    state.corrected = res.corrected;
+  }
+
+  /* =====================================================
+     Search bar & dropdown
+     ===================================================== */
+  const input = $("#q"), dropdown = $("#dropdown"), clearBtn = $("#clearBtn");
+  let activeIndex = -1;
+
+  const ico = {
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    tag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>',
+    folder: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>',
+    check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  };
+
+  function openDropdown() {
+    renderDropdown();
+    dropdown.classList.add("open");
+    input.setAttribute("aria-expanded", "true");
+  }
+  function closeDropdown() {
+    dropdown.classList.remove("open");
+    input.setAttribute("aria-expanded", "false");
+    activeIndex = -1;
+  }
+
+  function emptyPanel() {
+    const recent = getRecent();
+    return `<div class="dd-empty-state">
+      <div>
+        <div class="dd-recent-head">
+          <p class="dd-h">Recent searches</p>
+          ${recent.length ? `<button class="text-btn" type="button" data-clear-history>Clear history</button>` : ""}
+        </div>
+        ${recent.length
+          ? recent.map(r => `<button class="dd-link" type="button" data-nav data-commit="${esc(r)}">${ico.clock}${esc(r)}</button>`).join("")
+          : `<div class="muted-note">No recent searches yet.</div>`}
+      </div>
+      <div>
+        <p class="dd-h">Popular categories</p>
+        <div class="chips">
+          ${CATEGORIES.map(c => `<button class="chip" type="button" data-nav data-cat-go="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function suggestionsFor(res, q) {
+    const out = [];
+    const seen = new Set();
+    const add = s => { const k = norm(s); if (!seen.has(k) && k !== norm(q)) { seen.add(k); out.push(s); } };
+    res.items.slice(0, 8).forEach(({ p, exact }) => {
+      if (exact) { add(p.name); return; }
+      [...p.synonyms, p.name].forEach(s => {
+        const n = norm(s);
+        if (res.tokens.some(t => n.includes(t))) add(s);
+      });
+    });
+    return out.slice(0, 5);
+  }
+
+  function prodRow({ p, exact }, tokens) {
+    const exactBadge = exact
+      ? `<span class="exact">${ico.check}${exact.type === "CAS" ? `Exact CAS match: ${exact.code}` : `Exact SKU match: ${exact.code}`}</span>`
+      : "";
+    const sku = exact?.type === "SKU" ? `<mark>${p.sku}</mark>` : p.sku;
+    const cas = p.cas ? (exact?.type === "CAS" ? ` · CAS <b><mark>${p.cas}</mark></b>` : ` · CAS <b>${p.cas}</b>`) : "";
+    const price = p.consultPrice
+      ? `<span class="dd-price consult">Consult Price</span>`
+      : `<span class="dd-price">${p.oldPrice ? money(p.price) : `${money(p.priceRange[0])} – ${money(p.priceRange[1])}`}</span>`;
+    return `<button class="dd-prod" type="button" role="option" data-nav data-open="${p.id}">
+      <span class="dd-thumb">${p.art()}</span>
+      <span>
+        <span class="dd-name">${hl(p.name, tokens)}</span>
+        <span class="dd-meta">SKU <b>${sku}</b>${cas}</span>
+        <span class="dd-meta">${esc(p.specs)}</span>
+        ${exactBadge}
+      </span>
+      <span class="dd-side">
+        <span class="stock ${p.inStock ? "in" : "out"}">${p.inStock ? "In stock" : "On request"}</span>
+        ${price}
+      </span>
+    </button>`;
+  }
+
+  function renderDropdown() {
+    const q = input.value.trim();
+    activeIndex = -1;
+    if (!q) { dropdown.innerHTML = emptyPanel(); return; }
+
+    const res = search(q);
+    if (!res.items.length) {
+      dropdown.innerHTML = `<div class="zero">
+        <span class="zero-ico">${ico.search}</span>
+        <div>
+          <p>We couldn’t find exact matches for “<strong>${esc(q)}</strong>”. Check the full CAS number or SKU, or request a quote for an on-demand reagent.</p>
+          <p>SKU and CAS codes only match when complete (for example, 67-64-1 or 67641).</p>
+        </div>
+      </div>`;
+      return;
+    }
+
+    const notice = res.corrected
+      ? `<div class="dd-notice">${ico.info}<span>Showing results for <strong>“${esc(res.corrected)}”</strong> <span class="orig">(instead of “${esc(q)}”)</span></span></div>`
+      : "";
+
+    const sugg = suggestionsFor(res, q);
+    const brandCounts = {}, catCounts = {};
+    res.items.forEach(({ p }) => {
+      brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
+      catCounts[p.category] = (catCounts[p.category] || 0) + 1;
+    });
+    const top = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+    dropdown.innerHTML = `${notice}
+      <div class="dd-cols">
+        <div class="dd-left">
+          ${sugg.length ? `<div class="dd-group"><p class="dd-h">Similar searches</p>
+            ${sugg.map(s => `<button class="dd-link" type="button" data-nav data-commit="${esc(s)}">${ico.search}<span>${hl(s, res.tokens)}</span></button>`).join("")}
+          </div>` : ""}
+          <div class="dd-group"><p class="dd-h">Related brands</p>
+            ${top(brandCounts).map(([b, n]) => `<button class="dd-link" type="button" data-nav data-brand-go="${esc(b)}">${ico.tag}${hl(b, res.tokens)}<span class="count">${n}</span></button>`).join("")}
+          </div>
+          <div class="dd-group"><p class="dd-h">Related categories</p>
+            ${top(catCounts).map(([c, n]) => `<button class="dd-link" type="button" data-nav data-cat-go="${esc(c)}">${ico.folder}${hl(c, res.tokens)}<span class="count">${n}</span></button>`).join("")}
+          </div>
+        </div>
+        <div class="dd-right">
+          <p class="dd-h">Products (${res.items.length})</p>
+          ${res.items.slice(0, 5).map(r => prodRow(r, res.tokens)).join("")}
+          <button class="dd-all" type="button" data-nav data-commit="${esc(q)}">See all ${res.items.length} results</button>
+        </div>
+      </div>`;
+  }
+
+  function commit(q) {
+    q = q.trim();
+    input.value = q;
+    clearBtn.hidden = !q;
+    if (q) pushRecent(q);
+    resetFilters({ keepToggles: true });
+    setQuery(q);
+    renderCatalog();
+    closeDropdown();
+    input.blur();
+  }
+
+  function filterBy(kind, value) {
+    input.value = "";
+    clearBtn.hidden = true;
+    resetFilters({ keepToggles: true });
+    setQuery("");
+    (kind === "brand" ? state.brands : state.cats).add(value);
+    renderCatalog();
+    closeDropdown();
+    input.blur();
+  }
+
+  /* Dropdown actions (mousedown keeps focus logic simple) */
+  dropdown.addEventListener("mousedown", e => e.preventDefault());
+  dropdown.addEventListener("click", e => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.hasAttribute("data-clear-history")) { setRecent([]); renderDropdown(); return; }
+    if (t.dataset.commit !== undefined) return commit(t.dataset.commit);
+    if (t.dataset.brandGo) return filterBy("brand", t.dataset.brandGo);
+    if (t.dataset.catGo) return filterBy("cat", t.dataset.catGo);
+    if (t.dataset.open) { closeDropdown(); openModal(Number(t.dataset.open)); }
+  });
+
+  input.addEventListener("focus", openDropdown);
+  input.addEventListener("input", () => {
+    clearBtn.hidden = !input.value;
+    if (!dropdown.classList.contains("open")) openDropdown(); else renderDropdown();
+  });
+
+  input.addEventListener("keydown", e => {
+    const items = [...dropdown.querySelectorAll("[data-nav]")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!dropdown.classList.contains("open")) openDropdown();
+      e.preventDefault();
+      if (!items.length) return;
+      activeIndex = e.key === "ArrowDown" ? (activeIndex + 1) % items.length : (activeIndex - 1 + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
+      items[activeIndex].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (activeIndex >= 0 && items[activeIndex]) items[activeIndex].click();
+      else if (input.value.trim()) commit(input.value);
+    } else if (e.key === "Escape") {
+      closeDropdown();
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    clearBtn.hidden = true;
+    input.focus();
+    openDropdown();
+  });
+  $("#goBtn").addEventListener("click", () => {
+    if (input.value.trim()) commit(input.value); else input.focus();
+  });
+
+  document.addEventListener("mousedown", e => {
+    if (!e.target.closest("#searchWrap")) closeDropdown();
+  });
+
+  /* Quick test pills */
+  const QUICK = [
+    ["67-64-1", "full CAS"], ["67-64", "partial CAS"], ["EPP-002", "SKU"], ["spectophotometer", "typo"],
+    ["acetne", "typo"], ["erlenmyer", "typo"], ["H2SO4", "formula"], ["H2S", "partial"],
+    ["Gloves", ""], ["Merck", "brand"], ["lidocaine", "no results"],
+  ];
+  $("#quick").insertAdjacentHTML("beforeend", QUICK.map(([q, hint]) =>
+    `<button class="pill" type="button" data-q="${esc(q)}">${esc(q)}${hint ? `<small>${hint}</small>` : ""}</button>`).join(""));
+  $("#quick").addEventListener("click", e => {
+    const b = e.target.closest("[data-q]");
+    if (!b) return;
+    input.value = b.dataset.q;
+    clearBtn.hidden = false;
+    input.focus();
+    openDropdown();
+  });
+
+  /* =====================================================
+     Sidebar & catalog events
+     ===================================================== */
+  $("#fDiscount").addEventListener("change", e => { state.discount = e.target.checked; renderGrid(); });
+  $("#fStock").addEventListener("change", e => { state.stock = e.target.checked; renderGrid(); });
+  $("#catSearch").addEventListener("input", renderSidebar);
+  $("#catList").addEventListener("change", e => {
+    const c = e.target.dataset.cat;
+    if (!c) return;
+    e.target.checked ? state.cats.add(c) : state.cats.delete(c);
+    renderTitle(); renderGrid();
+  });
+  $("#brandList").addEventListener("change", e => {
+    const b = e.target.dataset.brand;
+    if (!b) return;
+    e.target.checked ? state.brands.add(b) : state.brands.delete(b);
+    renderTitle(); renderGrid();
+  });
+  const priceInput = () => {
+    const a = $("#pMin").value, b = $("#pMax").value;
+    state.min = a === "" ? null : Number(a);
+    state.max = b === "" ? null : Number(b);
+    renderGrid();
+  };
+  $("#pMin").addEventListener("input", priceInput);
+  $("#pMax").addEventListener("input", priceInput);
+  $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); });
+
+  function resetAll() {
+    input.value = "";
+    clearBtn.hidden = true;
+    resetFilters();
+    setQuery("");
+    renderCatalog();
+  }
+  $("#resetBtn").addEventListener("click", resetAll);
+  grid.addEventListener("click", e => {
+    if (e.target.closest("[data-reset]")) return resetAll();
+    const card = e.target.closest("[data-open]");
+    if (card) openModal(Number(card.dataset.open));
+  });
+
+  /* =====================================================
+     Product modal
+     ===================================================== */
+  const modalBg = $("#modalBg"), modal = $("#modal");
+  let lastFocus = null;
+
+  function openModal(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!modalBg.classList.contains("open")) lastFocus = document.activeElement;
+    const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 3);
+    const price = p.consultPrice
+      ? `<span class="consult-chip">Consult Price</span>`
+      : p.oldPrice ? `${money(p.price)}<s>${money(p.oldPrice)}</s>` : `${money(p.priceRange[0])} – ${money(p.priceRange[1])}`;
+
+    modal.innerHTML = `
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="m-grid">
+        <div class="m-img">${p.discountBadge ? `<span class="disc">${p.discountBadge}</span>` : ""}${p.art()}</div>
+        <div>
+          <div class="m-brand">${esc(p.brand)}</div>
+          <h2 class="m-title" id="mTitle">${esc(p.name)}</h2>
+          <div class="m-badges">
+            <span class="stock ${p.inStock ? "in" : "out"}">${p.inStock ? "In stock" : "On request"}</span>
+            <span class="alts">${altIcon}Alternatives ${p.alternativesCount}</span>
+          </div>
+          <div class="m-price">${price}</div>
+          <table class="spec-table">
+            <tr><th scope="row">SKU</th><td>${p.sku}</td></tr>
+            <tr><th scope="row">CAS number</th><td>${p.cas || "N/A"}</td></tr>
+            <tr><th scope="row">Category</th><td>${esc(p.category)}</td></tr>
+            <tr><th scope="row">Purity / pack size</th><td>${esc(p.specs)}</td></tr>
+            <tr><th scope="row">Synonyms & formulas</th><td>${p.synonyms.map(s => `<span class="formula">${esc(s)}</span>`).join("")}</td></tr>
+          </table>
+        </div>
+      </div>
+      ${related.length ? `<div class="m-alts">
+        <h3>Alternatives in ${esc(p.category)}</h3>
+        <div class="m-alt-list">
+          ${related.map(r => `<button class="m-alt" type="button" data-open="${r.id}">
+            <span class="dd-thumb">${r.art()}</span>
+            <span>${esc(r.name)}<small>${r.sku} · ${esc(r.brand)}</small></span>
+          </button>`).join("")}
+        </div>
+      </div>` : ""}`;
+    modalBg.classList.add("open");
+    modal.scrollTop = 0;
+    modal.querySelector("[data-close]").focus();
+  }
+
+  function closeModal() {
+    modalBg.classList.remove("open");
+    lastFocus?.focus?.();
+  }
+
+  modalBg.addEventListener("click", e => {
+    if (e.target === modalBg || e.target.closest("[data-close]")) return closeModal();
+    const alt = e.target.closest("[data-open]");
+    if (alt) openModal(Number(alt.dataset.open));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modalBg.classList.contains("open")) closeModal();
+  });
+
+  renderCatalog();
+})();
+</script>
+</body>
+</html>

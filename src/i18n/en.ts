@@ -551,24 +551,7 @@ const en = {
           "Features added without systemic vision",
           "Documented, still pending remediation"
         ]
-      ],
-      evolutionTitle: "Evolution",
-      evolution: [
-        "2 years of development.",
-        "3 feature releases: 2 product + 1 technical.",
-        "4th iteration in planning."
-      ],
-      pendingTitle: "Still pending",
-      pending: [
-        "Formal product analytics",
-        "Accredited portal",
-        "White label",
-        "Adaptation to other countries",
-        "Europass and ELM requirements"
-      ],
-      quoteLabel: "Impact statement",
-      quote:
-        "I designed from scratch a B2B digital credential platform for educational institutions and corporations, defining the model of organizations, roles, permissions, activity history and credit plans that supports the product's current operation."
+      ]
     },
 
     reflections: {
@@ -652,13 +635,11 @@ const en = {
           text: "Difficulty finding products or similar alternatives."
         }
       ],
-      pivotLabel: "The design challenge was not…",
       pivot:
         "Turn a manual B2B ordering process into an adopted self-service system that works for real operational complexity."
     },
 
     vision: {
-      number: "01",
       title: "Product Vision: From Digitizing a Catalog to Building a Commerce System",
       paragraphs: [
         "My first decision was to define the product vision. We could not replicate the PDF catalog or copy Fisher Scientific without first understanding our own business."
@@ -669,67 +650,58 @@ const en = {
         { value: "6", label: "departments involved" },
         { value: "1", label: "shared set of criteria" }
       ],
-      discoveryText:
-        "I led 28 meetings in one month with 6 departments — Sales, Operations, Marketing, and the team that structured the catalog categories — to map the real process and unify criteria. Every department had its own understanding and its own inconsistencies.",
       insightLabel: "The key insight",
       insight:
         "The business did not sell products. It sold access to products, with pricing rules and conditions specific to each customer. The complexity was not in the catalog, it was in the business rules.",
       decisionLabel: "The strategic decision",
       decision:
         "Instead of building a traditional e-commerce, we designed a Commerce System with a unified product model. The user can search for a product, buy it if the system allows it, or request a quote if it does not.",
-      flowTitle: "The flow this opened up",
+      flowTitle: "Opened flow",
       flow: [
         { step: "SEARCH", text: "Find a product by name, SKU, brand or category." },
         { step: "BUY OR QUOTE", text: "The system decides which path is available for this customer and this product." },
         { step: "HISTORY", text: "Every quote and order accumulates activity on the customer record." },
         { step: "REORDER", text: "A whole order can be reordered, or marked as a favorite." }
       ],
-      enablesTitle: "What this left open for",
-      enables: [
-        "Automated approval flows.",
-        "Activity history on top of a quote.",
-        "Reordering a complete order.",
-        "Marking orders as favorites."
-      ],
       futureTitle: "Future vision",
       future:
-        "A system that supports self-managed permissions for contacts who supervise other contacts.",
-      screenshot: {
-        id: "SHOT 01",
-        label: "Commerce System diagram — search → buy or quote → history → reorder",
-        note: "Replace with the real diagram. This is the diagram that explains the whole product in one image."
-      }
+        "A system that supports self-managed permissions for contacts who supervise other contacts."
     },
 
     systems: {
-      number: "02",
-      title: "Systems Thinking: Designing for Real Complexity",
-      paragraphs: [
-        "The business rules were more complex than the interface. Every part of this section is a decision to make that complexity legible instead of hiding it."
+      eyebrows: [
+        "KEY DECISION 1",
+        "KEY DECISION 2",
+        "KEY DECISION 3",
+        "KEY DECISION 4"
       ],
       model: {
-        title: "The customer / contact model",
+        title: "Customer / Contact Model",
         text:
           "We discovered that a customer behaves like an organization with multiple members who share benefits. Each customer has a code; contacts (employees) purchase with that code and inherit its discounts. The customer sees all activity from their contacts.",
         chain: ["ORGANIZATION", "CONTACTS", "ACTIVITY"],
-        outcomesTitle: "Modeling it this way allowed:",
-        outcomes: [
+        tableTitle: "What allowed",
+        rows: [
           "Purchase history per contact and consolidated.",
           "A foundation for future permissions.",
           "Pre-filled checkout — because more than 85% of order creators are employees, not owners."
         ]
       },
       pdp: {
-        title: "The product detail page (PDP)",
-        text:
-          "There is no single happy path. There are branches depending on the product type: variants, conditions, hazardous materials, dry ice. The goal is always the same: search → select → add to cart → buy.",
-        branchesTitle: "Branches on the PDP:",
+        title: "Product Detail Page",
+        images: [
+          "PDP 1 — Default",
+          "PDP 2 — Info",
+          "PDP 3 — Variants",
+          "PDP 4 — Family Products"
+        ],
+        branchesTitle: "Branches on the PDP",
         branches: [
           "Variants depend on the product, not on the customer.",
           "What affects the customer is whether they have a default discount on that product.",
           "And whether they can request a quote for the whole order to get a better price."
         ],
-        affectsTitle: "What actually varies per customer:",
+        affectsTitle: "What actually varies per customer",
         affects: [
           {
             label: "Default discount",
@@ -739,51 +711,22 @@ const en = {
             label: "Quote on the full order",
             text: "Whether the customer can request a quote for the complete order to obtain a better price."
           }
-        ],
-        tradeoffLabel: "The trade-off",
-        tradeoff:
-          "We reconciled business rules that collided (automatic discount vs. manual quote) by prioritizing that every order be valid on the first attempt. This reduced errors and returns, at the cost of not offering one-click purchasing."
+        ]
       },
       orders: {
-        title: "Operational complexity: delivery notes",
+        title: "Operational complexity: Delivery Notes",
         stat: {
           value: "65%",
-          label: "of orders were split across several delivery notes while belonging to a single order"
+          label: "of orders were split across several delivery notes while belonging to a single order."
         },
-        text:
-          "The order detail could not be a flat list. So the hierarchy had to show what belongs to which delivery without losing the overall view.",
         chain: ["ORDER", "DELIVERY NOTE", "LINE"]
       },
       search: {
-        title: "Search as a work tool",
-        text:
-          "Search is not a search box. For professional buyers it is a discovery tool, so I designed it as one.",
-        capabilities: [
-          "Search by name, SKU, brand and category.",
-          "Suggest similar products (requested by Marketing)."
-        ]
-      },
-      screenshots: [
-        {
-          id: "SHOT 02",
-          label: "PDP decision tree — variants, conditions, discount vs. quote",
-          note: "Replace with a real capture. The branch where discount and quote compete is the one to show."
-        },
-        {
-          id: "SHOT 03",
-          label: "Hierarchical order detail — order → delivery note → line",
-          note: "Replace with a real capture. The nesting has to be visible at a glance."
-        },
-        {
-          id: "SHOT 04",
-          label: "Unified search — SKU, brand, category, similar products",
-          note: "Replace with a real capture."
-        }
-      ]
+        title: "Search as a work tool"
+      }
     },
 
     execution: {
-      number: "03",
       title: "Execution and Leadership: Aligning the Organization",
       paragraphs: [
         "Success depended on two things at once: that it was technically possible, and that the departments adopted it."
@@ -837,7 +780,6 @@ const en = {
     },
 
     impact: {
-      number: "04",
       title: "Impact: What We Know (Without Formal Metrics)",
       columns: ["Area", "Impact"],
       rows: [
@@ -876,7 +818,6 @@ const en = {
     },
 
     reflections: {
-      number: "05",
       title: "Reflections and Future Vision",
       intro:
         "This project was not only a UI/UX redesign. It was the re-architecture of the company's digital business model, under strong technical constraints and an organizational culture resistant to change.",

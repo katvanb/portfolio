@@ -551,24 +551,7 @@ const es = {
           "Funcionalidades añadidas sin visión sistémica",
           "Documentada, pendiente de remediar"
         ]
-      ],
-      evolutionTitle: "Evolución",
-      evolution: [
-        "2 años de desarrollo.",
-        "3 cortes de funcionalidades: 2 de producto + 1 técnico.",
-        "4ª iteración en planificación."
-      ],
-      pendingTitle: "Pendiente",
-      pending: [
-        "Analíticas formales de producto",
-        "Portal de acreditados",
-        "Marca blanca",
-        "Adaptación a otros países",
-        "Requisitos Europass y ELM"
-      ],
-      quoteLabel: "Frase de impacto",
-      quote:
-        "Diseñé de cero una plataforma B2B de emisión de credenciales digitales para instituciones educativas y corporativas, definiendo el modelo de organizaciones, roles, permisos, historial de actividad y planes de consumo que soporta la operación actual del producto."
+      ]
     },
 
     reflections: {
@@ -652,13 +635,11 @@ const es = {
           text: "Dificultad para encontrar productos o similares."
         }
       ],
-      pivotLabel: "El reto de diseño no era…",
       pivot:
         "Convertir un proceso de pedidos B2B manual en un sistema de autoservicio adoptado que funcione con una complejidad operativa real."
     },
 
     vision: {
-      number: "01",
       title: "Visión de Producto: De Digitalizar un Catálogo a Construir un Sistema de Comercio",
       paragraphs: [
         "Mi primera decisión fue definir la visión del producto. No podíamos replicar el catálogo PDF ni copiar a Fisher Scientific sin entender primero nuestro propio negocio."
@@ -669,67 +650,58 @@ const es = {
         { value: "6", label: "departamentos involucrados" },
         { value: "1", label: "conjunto de criterios unificado" }
       ],
-      discoveryText:
-        "Lideré 28 reuniones en un mes con 6 departamentos —Ventas, Operaciones, Marketing y el equipo que estructuraba las categorías del catálogo— para mapear el proceso real y unificar criterios. Cada departamento tenía su propio entendimiento y sus propias inconsistencias.",
       insightLabel: "El insight clave",
       insight:
         "El negocio no vendía productos; vendía acceso a productos con reglas de precio y condiciones específicas por cliente. La complejidad no estaba en el catálogo, sino en las reglas de negocio.",
       decisionLabel: "La decisión estratégica",
       decision:
         "En lugar de construir un e-commerce tradicional, diseñamos un Sistema de Comercio con un modelo de producto unificado. El usuario puede buscar un producto, comprarlo si el sistema lo permite, o cotizarlo si no.",
-      flowTitle: "El flujo que esto abrió",
+      flowTitle: "Flujo abierto",
       flow: [
         { step: "BUSCAR", text: "Encontrar un producto por nombre, SKU, marca o categoría." },
         { step: "COMPRAR O COTIZAR", text: "El sistema decide qué vía está disponible para este cliente y este producto." },
         { step: "HISTORIAL", text: "Cada cotización y cada pedido acumulan actividad en el registro del cliente." },
         { step: "RECOMPRAR", text: "Un pedido completo se puede volver a pedir, o marcarse como favorito." }
       ],
-      enablesTitle: "Qué dejó esto abierto para",
-      enables: [
-        "Flujos de aprobación automatizados.",
-        "Historial de actividad sobre una cotización.",
-        "Recomprar un pedido completo.",
-        "Marcar pedidos como favoritos."
-      ],
       futureTitle: "Visión a futuro",
       future:
-        "Que el sistema soportara autogestión de permisos para contactos que supervisan a otros contactos.",
-      screenshot: {
-        id: "SHOT 01",
-        label: "Diagrama del Sistema de Comercio — buscar → comprar o cotizar → historial → recompra",
-        note: "Reemplazar con el diagrama real. Es el diagrama que explica todo el producto en una sola imagen."
-      }
+        "Que el sistema soportara autogestión de permisos para contactos que supervisan a otros contactos."
     },
 
     systems: {
-      number: "02",
-      title: "Pensamiento Sistémico: Diseñar para la Complejidad Real",
-      paragraphs: [
-        "Las reglas de negocio eran más complejas que la interfaz. Cada parte de esta sección es una decisión para hacer esa complejidad legible en lugar de esconderla."
+      eyebrows: [
+        "KEY DECISION 1",
+        "KEY DECISION 2",
+        "KEY DECISION 3",
+        "KEY DECISION 4"
       ],
       model: {
-        title: "El modelo cliente / contacto",
+        title: "Modelo Cliente / Contacto",
         text:
           "Descubrimos que un cliente se comporta como una organización con varios miembros que comparten beneficios. Cada cliente tiene un código; los contactos (empleados) compran con ese código y heredan sus descuentos. El cliente ve toda la actividad de sus contactos.",
         chain: ["ORGANIZACIÓN", "CONTACTOS", "ACTIVIDAD"],
-        outcomesTitle: "Modelarlo así permitió:",
-        outcomes: [
+        tableTitle: "Qué permitió",
+        rows: [
           "Historial de compras por contacto y consolidado.",
           "Base para permisos futuros.",
           "Checkout con datos precargados, porque más del 85% de quienes crean órdenes son empleados, no dueños."
         ]
       },
       pdp: {
-        title: "La página de detalle de producto (PDP)",
-        text:
-          "No existe un happy path único. Hay ramificaciones según el tipo de producto: variantes, condiciones, materiales peligrosos, hielo seco. El objetivo siempre es el mismo: buscar → seleccionar → agregar al carrito → comprar.",
-        branchesTitle: "Ramificaciones en la PDP:",
+        title: "Página de Detalle de Producto",
+        images: [
+          "PDP 1 — Predeterminado",
+          "PDP 2 — Información",
+          "PDP 3 — Variantes",
+          "PDP 4 — Productos de familia"
+        ],
+        branchesTitle: "Ramas en la PDP",
         branches: [
           "Las variantes dependen del producto, no del cliente.",
           "Lo que afecta al cliente es si tiene un descuento predeterminado sobre ese producto.",
           "Y si puede solicitar cotización del pedido completo para obtener mejor precio."
         ],
-        affectsTitle: "Lo que realmente varía por cliente:",
+        affectsTitle: "Qué varía realmente por cliente",
         affects: [
           {
             label: "Descuento predeterminado",
@@ -739,51 +711,22 @@ const es = {
             label: "Cotización del pedido completo",
             text: "Si el cliente puede solicitar cotización del pedido completo para obtener un mejor precio."
           }
-        ],
-        tradeoffLabel: "El trade-off",
-        tradeoff:
-          "Reconciliamos reglas de negocio que chocaban —descuento automático frente a cotización manual— priorizando que cada pedido fuera válido desde el primer intento. Esto redujo errores y devoluciones, a costa de no ofrecer compra en un clic."
-      },
-      orders: {
-        title: "La complejidad operativa: albaranes",
-        stat: {
-          value: "65%",
-          label: "de los pedidos se repartían en varios albaranes aun perteneciendo a una sola orden"
-        },
-        text:
-          "El detalle de pedido no podía ser una lista plana. La jerarquía tenía que mostrar qué pertenecía a cada entrega sin perder la visión global.",
-        chain: ["ORDEN", "ALBARÁN", "LÍNEA"]
-      },
-      search: {
-        title: "La búsqueda como herramienta de trabajo",
-        text:
-          "La búsqueda no es un buscador. Para compradores profesionales es una herramienta de descubrimiento, y así la diseñé.",
-        capabilities: [
-          "Búsqueda por nombre, SKU, marca y categoría.",
-          "Sugiere productos similares (petición de Marketing)."
         ]
       },
-      screenshots: [
-        {
-          id: "SHOT 02",
-          label: "Árbol de decisión de la PDP — variantes, condiciones, descuento frente a cotización",
-          note: "Reemplazar con una captura real. La rama donde compiten descuento y cotización es la que hay que mostrar."
+      orders: {
+        title: "Complejidad operativa: Notas de Entrega",
+        stat: {
+          value: "65%",
+          label: "de los pedidos se dividieron en varias notas de entrega aunque pertenecían a un solo pedido."
         },
-        {
-          id: "SHOT 03",
-          label: "Detalle de pedido jerárquico — orden → albarán → línea",
-          note: "Reemplazar con una captura real. El anidamiento tiene que verse de un vistazo."
-        },
-        {
-          id: "SHOT 04",
-          label: "Búsqueda unificada — SKU, marca, categoría, similares",
-          note: "Reemplazar con una captura real."
-        }
-      ]
+        chain: ["ORDEN", "NOTA DE ENTREGA", "LÍNEA"]
+      },
+      search: {
+        title: "La búsqueda como herramienta de trabajo"
+      }
     },
 
     execution: {
-      number: "03",
       title: "Ejecución y Liderazgo: Alineando a la Organización",
       paragraphs: [
         "El éxito dependía de dos cosas a la vez: que fuera técnicamente posible y que los departamentos lo adoptaran."
@@ -837,7 +780,6 @@ const es = {
     },
 
     impact: {
-      number: "04",
       title: "Impacto: Lo que sabemos (sin métricas formales)",
       columns: ["Área", "Impacto"],
       rows: [
@@ -876,7 +818,6 @@ const es = {
     },
 
     reflections: {
-      number: "05",
       title: "Reflexiones y Visión de Futuro",
       intro:
         "Este proyecto no fue solo un rediseño de UI/UX. Fue la re-arquitectura del modelo de negocio digital de la compañía, con restricciones técnicas fuertes y una cultura organizacional resistente al cambio.",

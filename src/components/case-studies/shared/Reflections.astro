@@ -3,7 +3,6 @@ import SectionHeading from "../shared/SectionHeading.astro";
 
 interface Props {
   eyebrow?: string;
-  number?: string;
   title: string;
   intro?: string;
   contributionTitle?: string;
@@ -14,7 +13,6 @@ interface Props {
 
 const {
   eyebrow,
-  number,
   title,
   intro,
   contributionTitle,
@@ -26,7 +24,7 @@ const {
 
 <section class="reflections" id="reflections">
 
-  <SectionHeading number={number} title={title} eyebrow={eyebrow} />
+  <SectionHeading title={title} eyebrow={eyebrow} />
 
   {
     intro && (
@@ -86,7 +84,7 @@ const {
 
   color: var(--color-text-secondary);
 
-  font-size: var(--font-size-body);
+  font-size: var(--text-body);
 
   line-height: var(--line-height-body);
 }
@@ -94,9 +92,9 @@ const {
 
 .sub-title {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
+  margin: var(--gap-elements) 0 var(--gap-elements);
 
-  font-size: var(--font-size-h3);
+  font-size: var(--text-subheading);
 
   line-height: var(--line-height-h3);
 
@@ -132,7 +130,7 @@ const {
 
   color: var(--color-text-primary);
 
-  font-size: var(--font-size-body);
+  font-size: var(--text-body);
 
   line-height: var(--line-height-body);
 
@@ -152,7 +150,7 @@ const {
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -187,7 +185,7 @@ const {
 
   color: var(--color-text-secondary);
 
-  font-size: var(--font-size-small);
+  font-size: var(--text-table);
 
   line-height: var(--line-height-small);
 }

@@ -158,8 +158,9 @@
   --space-2xl: 96px;
 
   /* Semantic spacing */
-  --gap-blocks: 80px;    /* Between vertical blocks */
-  --gap-elements: 32px;  /* Between elements inside a block */
+  --gap-blocks: 40px;    /* Between sections */
+  --gap-elements: 32px;  /* Between elements inside a section */
+  --section-spacing: var(--gap-blocks);
   --gap-label: 16px;     /* Label to content */
   --gap-card-label: 12px; /* Card label to content */
   --gap-cards: 16px;     /* Horizontal cards */

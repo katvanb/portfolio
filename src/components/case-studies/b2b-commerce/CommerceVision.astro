@@ -1,48 +1,43 @@
 ---
 import SectionHeading from "../shared/SectionHeading.astro";
+import FlowTable from "../shared/FlowTable.astro";
 
 interface Props {
-  number: string;
   title: string;
   paragraphs: string[];
   discoveryTitle: string;
   discoveryStats: { value: string; label: string }[];
-  discoveryText: string;
   insightLabel: string;
   insight: string;
   decisionLabel: string;
   decision: string;
   flowTitle: string;
   flow: { step: string; text: string }[];
-  enablesTitle: string;
-  enables: string[];
   futureTitle: string;
   future: string;
 }
 
 const {
-  number,
   title,
   paragraphs,
   discoveryTitle,
   discoveryStats,
-  discoveryText,
   insightLabel,
   insight,
   decisionLabel,
   decision,
   flowTitle,
   flow,
-  enablesTitle,
-  enables,
   futureTitle,
   future,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="vision" id="vision">
 
-  <SectionHeading number={number} title={title} />
+  <SectionHeading title={title} eyebrow={discoveryTitle} />
 
   <div class="body">
     {
@@ -51,10 +46,6 @@ const {
       ))
     }
   </div>
-
-  <h3 class="sub-title">
-    {discoveryTitle}
-  </h3>
 
   <div class="stats">
     {
@@ -67,31 +58,57 @@ const {
     }
   </div>
 
-  <p class="discovery-text">
-    {discoveryText}
-  </p>
+  <div class="callouts">
 
-  <div class="insight">
+    <div class="callout">
 
-    <span class="insight-label">
-      {insightLabel}
-    </span>
+      <img
+        class="callout-icon"
+        src={`${base}images/shared/information.png`}
+        alt=""
+        width={40}
+        height={40}
+        aria-hidden="true"
+      />
 
-    <p class="insight-text">
-      {insight}
-    </p>
+      <div class="callout-content">
 
-  </div>
+        <span class="callout-label">
+          {insightLabel}
+        </span>
 
-  <div class="decision">
+        <p class="callout-text">
+          {insight}
+        </p>
 
-    <span class="decision-label">
-      {decisionLabel}
-    </span>
+      </div>
 
-    <p class="decision-text">
-      {decision}
-    </p>
+    </div>
+
+    <div class="callout">
+
+      <img
+        class="callout-icon"
+        src={`${base}images/shared/check-mark.png`}
+        alt=""
+        width={40}
+        height={40}
+        aria-hidden="true"
+      />
+
+      <div class="callout-content">
+
+        <span class="callout-label">
+          {decisionLabel}
+        </span>
+
+        <p class="callout-text">
+          {decision}
+        </p>
+
+      </div>
+
+    </div>
 
   </div>
 
@@ -99,28 +116,9 @@ const {
     {flowTitle}
   </h3>
 
-  <ol class="flow">
-    {
-      flow.map((step) => (
-        <li>
-          <span class="flow-step">{step.step}</span>
-          <span class="flow-text">{step.text}</span>
-        </li>
-      ))
-    }
-  </ol>
-
-  <h3 class="sub-title">
-    {enablesTitle}
-  </h3>
-
-  <ul class="enables">
-    {
-      enables.map((item) => (
-        <li>{item}</li>
-      ))
-    }
-  </ul>
+  <FlowTable
+    rows={flow.map((step) => ({ label: step.step, text: step.text }))}
+  />
 
   <div class="future">
 
@@ -168,7 +166,7 @@ const {
 
 .sub-title {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
+  margin: var(--gap-elements) 0 var(--gap-elements);
 
   font-size: var(--text-subheading);
 
@@ -179,6 +177,8 @@ const {
 
 
 .stats {
+
+  margin-top: var(--gap-elements);
 
   display: grid;
 
@@ -209,6 +209,7 @@ const {
 
 
 .stat:last-child {
+
   border-right: none;
 }
 
@@ -223,7 +224,7 @@ const {
 
   color: var(--color-accent);
 
-  letter-spacing: -0.02em;
+  letter-spacing: var(--letter-spacing-h1);
 }
 
 
@@ -237,46 +238,61 @@ const {
 }
 
 
-.discovery-text {
+.callouts {
 
-  margin: var(--gap-label) 0 0;
+  display: grid;
 
-  color: var(--color-text-secondary);
+  grid-template-columns: 1fr 1fr;
 
-  font-size: var(--text-body);
+  gap: var(--gap-cards);
 
-  line-height: var(--line-height-body);
-}
-
-
-.insight,
-.decision {
+  align-items: start;
 
   margin-top: var(--gap-elements);
-
-  padding: var(--padding-callout);
-
-  border-left: var(--border-callout) solid var(--color-accent);
-
-  background: var(--color-bg-callout);
-
-  border-radius: var(--radius-callout);
 }
 
 
-.insight-label,
-.decision-label,
-.future-label {
+.callout {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: var(--space-xs);
+
+  min-width: 0;
+}
+
+
+.callout-icon {
+
+  flex-shrink: 0;
+
+  width: 40px;
+
+  height: 40px;
+
+  object-fit: contain;
+}
+
+
+.callout-content {
+
+  min-width: 0;
+}
+
+
+.callout-label {
 
   display: block;
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -288,119 +304,15 @@ const {
 }
 
 
-.insight-text {
+.callout-text {
 
   margin: 0;
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-subheading);
-
-  line-height: var(--line-height-h3);
-
-  font-weight: var(--weight-medium);
-}
-
-
-.decision-text {
-
-  margin: 0;
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-body);
-
-  line-height: var(--line-height-body);
-}
-
-
-.flow {
-
-  margin: 0;
-
-  padding: 0;
-
-  list-style: none;
-
-  border-top: 1px solid var(--color-border);
-}
-
-
-.flow li {
-
-  display: flex;
-
-  align-items: baseline;
-
-  gap: var(--gap-elements);
-
-  padding: var(--padding-table-cell);
-
-  border-bottom: 1px solid var(--color-border);
-}
-
-
-.flow-step {
-
-  flex-shrink: 0;
-
-  min-width: 180px;
-
-  font-family: var(--font-mono);
-
-  font-size: 1rem;
-
-  text-transform: uppercase;
-
-  color: var(--color-accent);
-
-  letter-spacing: 0;
-}
-
-
-.flow-text {
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-body);
-
-  line-height: var(--line-height-body);
-}
-
-
-.enables {
-
-  display: grid;
-
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 0;
-
-  margin: 0;
-
-  padding: 0;
-
-  list-style: none;
-
-  border-top: 1px solid var(--color-border);
-
-  border-left: 1px solid var(--color-border);
-}
-
-
-.enables li {
-
-  padding: var(--padding-table-cell);
-
-  border-right: 1px solid var(--color-border);
-
-  border-bottom: 1px solid var(--color-border);
 
   color: var(--color-text-secondary);
 
-  font-size: var(--text-body);
+  font-size: var(--text-table);
 
-  line-height: var(--line-height-body);
+  line-height: var(--line-height-small);
 }
 
 
@@ -418,22 +330,44 @@ const {
 }
 
 
+.future-label {
+
+  display: block;
+
+  margin-bottom: var(--gap-label);
+
+  color: var(--color-accent);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
+
+  text-transform: uppercase;
+
+  font-weight: var(--weight-medium);
+
+  letter-spacing: 0;
+
+  line-height: var(--line-height-label);
+}
+
+
 .future-text {
 
   margin: 0;
 
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 
-  font-size: var(--text-body);
+  font-size: var(--text-table);
 
-  line-height: var(--line-height-body);
+  line-height: var(--line-height-small);
 }
 
 
 @media (max-width: 768px) {
 
   .stats,
-  .enables {
+  .callouts {
 
     grid-template-columns: 1fr;
 
@@ -450,16 +384,8 @@ const {
 
 
   .stat:last-child {
+
     border-bottom: none;
-  }
-
-
-  .flow li {
-
-    flex-direction: column;
-
-    gap: var(--space-xs);
-
   }
 
 }

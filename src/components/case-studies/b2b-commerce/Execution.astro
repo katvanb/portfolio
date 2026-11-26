@@ -2,7 +2,6 @@
 import SectionHeading from "../shared/SectionHeading.astro";
 
 interface Props {
-  number: string;
   title: string;
   paragraphs: string[];
   feasibilityTitle: string;
@@ -17,7 +16,6 @@ interface Props {
 }
 
 const {
-  number,
   title,
   paragraphs,
   feasibilityTitle,
@@ -34,7 +32,7 @@ const {
 
 <section class="execution" id="execution">
 
-  <SectionHeading number={number} title={title} />
+  <SectionHeading title={title} />
 
   <div class="body">
     {
@@ -137,9 +135,7 @@ const {
 
 .sub-title {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
-
-  padding-top: var(--space-sm);
+  margin: var(--gap-elements) 0 var(--gap-elements);
 
   border-top: 1px solid var(--color-border);
 
@@ -213,7 +209,7 @@ const {
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 }
@@ -249,7 +245,7 @@ const {
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -353,7 +349,7 @@ const {
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
@@ -371,9 +367,9 @@ const {
 
   color: var(--color-text-primary);
 
-  font-size: var(--text-body);
+  font-size: var(--text-table);
 
-  line-height: var(--line-height-body);
+  line-height: var(--line-height-small);
 }
 
 

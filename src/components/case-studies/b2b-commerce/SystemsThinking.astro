@@ -1,218 +1,243 @@
 ---
-import SectionHeading from "../shared/SectionHeading.astro";
+import FlowTable from "../shared/FlowTable.astro";
 import Screenshot from "../shared/Screenshot.astro";
 
 interface Props {
-  number: string;
-  title: string;
-  paragraphs: string[];
+  eyebrows: string[];
   model: {
     title: string;
     text: string;
     chain: string[];
-    outcomesTitle: string;
-    outcomes: string[];
+    tableTitle: string;
+    rows: string[];
   };
   pdp: {
     title: string;
-    text: string;
+    images: string[];
     branchesTitle: string;
     branches: string[];
     affectsTitle: string;
     affects: { label: string; text: string }[];
-    tradeoffLabel: string;
-    tradeoff: string;
   };
   orders: {
     title: string;
     stat: { value: string; label: string };
-    text: string;
     chain: string[];
   };
   search: {
     title: string;
-    text: string;
-    capabilities: string[];
   };
-  screenshots: { id: string; label: string; note: string }[];
 }
 
-const {
-  number,
-  title,
-  paragraphs,
-  model,
-  pdp,
-  orders,
-  search,
-  screenshots,
-} = Astro.props;
+const { eyebrows, model, pdp, orders, search } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+
+const pdpImagePaths = [
+  `${base}images/case-studies/b2b-commerce/2x/PDP%201%20-%20Default.jpg`,
+  `${base}images/case-studies/b2b-commerce/2x/PDP%202%20-%20Info.jpg`,
+  `${base}images/case-studies/b2b-commerce/2x/PDP%203%20-%20Variants.jpg`,
+  `${base}images/case-studies/b2b-commerce/2x/PDP%204%20-%20Family%20Products.jpg`,
+];
 ---
 
-<section class="systems" id="systems">
+<div class="systems" id="systems">
 
-  <SectionHeading number={number} title={title} />
+  <section class="decision-block">
 
-  <div class="body">
-    {
-      paragraphs.map((paragraph) => (
-        <p>{paragraph}</p>
-      ))
-    }
-  </div>
-
-  <h3 class="sub-title">
-    {model.title}
-  </h3>
-
-  <p class="block-text">
-    {model.text}
-  </p>
-
-  <div class="chain">
-    {
-      model.chain.map((node, index) => (
-        <>
-          <span class="chain-node">{node}</span>
-          {index < model.chain.length - 1 && <span class="chain-arrow" aria-hidden="true">→</span>}
-        </>
-      ))
-    }
-  </div>
-
-  <p class="sub-label">
-    {model.outcomesTitle}
-  </p>
-
-  <ul class="list">
-    {
-      model.outcomes.map((item) => (
-        <li>{item}</li>
-      ))
-    }
-  </ul>
-
-  <h3 class="sub-title">
-    {pdp.title}
-  </h3>
-
-  <p class="block-text">
-    {pdp.text}
-  </p>
-
-  <p class="sub-label">
-    {pdp.branchesTitle}
-  </p>
-
-  <ul class="list">
-    {
-      pdp.branches.map((item) => (
-        <li>{item}</li>
-      ))
-    }
-  </ul>
-
-  <p class="sub-label">
-    {pdp.affectsTitle}
-  </p>
-
-  <ul class="list">
-    {
-      pdp.affects.map((item) => (
-        <li>
-          <span class="affect-label">{item.label}</span>
-          <span class="affect-text">{item.text}</span>
-        </li>
-      ))
-    }
-  </ul>
-
-  <div class="tradeoff">
-
-    <span class="tradeoff-label">
-      {pdp.tradeoffLabel}
+    <span class="decision-label">
+      {eyebrows[0]}
     </span>
 
-    <p class="tradeoff-text">
-      {pdp.tradeoff}
+    <h3 class="decision-title">
+      {model.title}
+    </h3>
+
+    <p class="block-text">
+      {model.text}
     </p>
 
-  </div>
+    <div class="decision-row">
 
-  <h3 class="sub-title">
-    {orders.title}
-  </h3>
+      <div class="diagram-panel">
 
-  <div class="stat-inline">
+        <div class="diagram">
+          {
+            model.chain.map((node, index) => (
+              <>
+                <span class="diagram-node">{node}</span>
+                {index < model.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">↓</span>}
+              </>
+            ))
+          }
+        </div>
 
-    <span class="stat-value">{orders.stat.value}</span>
+      </div>
 
-    <span class="stat-label">{orders.stat.label}</span>
-
-  </div>
-
-  <p class="block-text">
-    {orders.text}
-  </p>
-
-  <div class="chain">
-    {
-      orders.chain.map((node, index) => (
-        <>
-          <span class="chain-node">{node}</span>
-          {index < orders.chain.length - 1 && <span class="chain-arrow" aria-hidden="true">→</span>}
-        </>
-      ))
-    }
-  </div>
-
-  <h3 class="sub-title">
-    {search.title}
-  </h3>
-
-  <p class="block-text">
-    {search.text}
-  </p>
-
-  <ul class="list">
-    {
-      search.capabilities.map((item) => (
-        <li>{item}</li>
-      ))
-    }
-  </ul>
-
-  {
-    screenshots.map((screenshot) => (
-      <Screenshot
-        id={screenshot.id}
-        label={screenshot.label}
-        note={screenshot.note}
+      <FlowTable
+        title={model.tableTitle}
+        rows={model.rows.map((text) => ({ text }))}
       />
-    ))
-  }
 
-</section>
+    </div>
+
+  </section>
+
+  <section class="decision-block">
+
+    <span class="decision-label">
+      {eyebrows[1]}
+    </span>
+
+    <h3 class="decision-title">
+      {pdp.title}
+    </h3>
+
+    <div class="screenshot-grid" data-lightbox-group="pdp">
+      {
+        pdp.images.map((label, index) => (
+          <Screenshot
+            id={`PDP ${index + 1}`}
+            label={label}
+            src={pdpImagePaths[index]}
+          />
+        ))
+      }
+    </div>
+
+    <div class="decision-row">
+
+      <FlowTable
+        title={pdp.branchesTitle}
+        rows={pdp.branches.map((text) => ({ text }))}
+      />
+
+      <FlowTable
+        title={pdp.affectsTitle}
+        rows={pdp.affects}
+      />
+
+    </div>
+
+  </section>
+
+  <section class="decision-block">
+
+    <div class="decision-row">
+
+      <div class="decision-heading">
+
+        <span class="decision-label">
+          {eyebrows[2]}
+        </span>
+
+        <h3 class="decision-title">
+          {orders.title}
+        </h3>
+
+      </div>
+
+      <div class="stat-callout">
+
+        <span class="stat-value">
+          {orders.stat.value}
+        </span>
+
+        <p class="stat-text">
+          {orders.stat.label}
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="diagram-panel">
+
+      <div class="diagram">
+        {
+          orders.chain.map((node, index) => (
+            <>
+              <span class="diagram-node">{node}</span>
+              {index < orders.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">↓</span>}
+            </>
+          ))
+        }
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="decision-block">
+
+    <span class="decision-label">
+      {eyebrows[3]}
+    </span>
+
+    <h3 class="decision-title">
+      {search.title}
+    </h3>
+
+    <div class="prototype-frame">
+
+      <iframe
+        src={`${base}Prototipos/buscador-inteligente-laboratorio.html`}
+        title={search.title}
+        loading="lazy"
+      ></iframe>
+
+    </div>
+
+  </section>
+
+</div>
 
 
 <style>
 
-.systems {
+.decision-block {
+
   margin-top: var(--section-spacing);
 }
 
 
-.body {
+.decision-label {
 
-  display: flex;
+  display: block;
 
-  flex-direction: column;
+  margin-bottom: var(--gap-label);
 
-  gap: var(--gap-elements);
+  color: var(--color-accent);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
+
+  font-weight: var(--weight-medium);
+
+  letter-spacing: 0;
+
+  line-height: var(--line-height-label);
+
+  text-transform: uppercase;
 }
 
 
-.body p {
+.decision-title {
+
+  margin: 0;
+
+  color: var(--color-highlight);
+
+  font-size: var(--text-subheading);
+
+  font-weight: var(--weight-medium);
+
+  line-height: var(--line-height-h3);
+}
+
+
+.block-text {
 
   margin: 0;
 
@@ -224,61 +249,55 @@ const {
 }
 
 
-.sub-title {
+.decision-row {
 
-  margin: var(--gap-blocks) 0 var(--gap-elements);
+  display: grid;
 
-  padding-top: var(--space-sm);
+  grid-template-columns: 1fr 1fr;
 
-  border-top: 1px solid var(--color-border);
+  align-items: start;
 
-  font-size: var(--text-subheading);
+  gap: var(--gap-elements);
 
-  line-height: var(--line-height-h3);
-
-  font-weight: var(--weight-medium);
+  margin-top: var(--gap-elements);
 }
 
 
-.block-text {
-
-  margin: 0 0 var(--gap-label);
-
-  color: var(--color-text-secondary);
-
-  font-size: var(--text-body);
-
-  line-height: var(--line-height-body);
-}
-
-
-.sub-label {
-
-  margin: var(--gap-elements) 0 var(--gap-label);
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-body);
-
-  font-weight: var(--weight-medium);
-}
-
-
-.chain {
+.diagram-panel {
 
   display: flex;
 
-  flex-wrap: wrap;
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  padding: var(--space-md);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-image-lg);
+
+  background: var(--color-bg-secondary);
+}
+
+
+.diagram {
+
+  display: flex;
+
+  flex-direction: column;
 
   align-items: center;
 
   gap: var(--gap-grid);
-
-  margin: var(--gap-elements) 0;
 }
 
 
-.chain-node {
+.diagram-node {
+
+  width: 100%;
 
   padding: var(--space-xs) var(--space-sm);
 
@@ -286,99 +305,59 @@ const {
 
   border-radius: var(--radius-sm);
 
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-primary);
 
   color: var(--color-text-primary);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
-
-  text-transform: uppercase;
+  font-size: var(--text-label);
 
   letter-spacing: 0;
-}
 
-
-.chain-arrow {
-
-  color: var(--color-accent);
-
-  font-size: var(--text-body);
-}
-
-
-.list {
-
-  margin: 0;
-
-  padding: 0;
-
-  list-style: none;
-
-  border-top: 1px solid var(--color-border);
-
-  border-left: 1px solid var(--color-border);
-}
-
-
-.list li {
-
-  position: relative;
-
-  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl);
-
-  border-right: 1px solid var(--color-border);
-
-  border-bottom: 1px solid var(--color-border);
-
-  color: var(--color-text-secondary);
-
-  font-size: var(--text-body);
-
-  line-height: var(--line-height-body);
-}
-
-
-.list li::before {
-
-  position: absolute;
-
-  top: var(--space-sm);
-
-  left: var(--space-sm);
-
-  content: "→";
-
-  color: var(--color-accent);
-
-  font-family: var(--font-mono);
-
-  font-size: 1rem;
+  text-align: center;
 
   text-transform: uppercase;
 }
 
 
-.affect-label {
+.diagram-arrow {
 
-  display: block;
+  color: var(--color-accent);
 
-  color: var(--color-text-primary);
+  font-size: var(--text-body);
 
-  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
 }
 
 
-.affect-text {
-  color: var(--color-text-secondary);
-  font-size: var(--text-table);
+.screenshot-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  align-items: start;
+
+  gap: var(--gap-grid);
+
+  margin: var(--gap-elements) 0 0;
 }
 
 
-.tradeoff {
+.screenshot-grid > :global(.screenshot) {
 
-  margin-top: var(--gap-elements);
+  margin: 0;
+}
+
+
+.stat-callout {
+
+  display: flex;
+
+  align-items: baseline;
+
+  gap: var(--gap-elements);
 
   padding: var(--padding-callout);
 
@@ -390,75 +369,84 @@ const {
 }
 
 
-.tradeoff-label {
+.stat-value {
 
-  display: block;
-
-  margin-bottom: var(--gap-label);
+  flex-shrink: 0;
 
   color: var(--color-accent);
-
-  font-family: var(--font-mono);
-
-  font-size: 1rem;
-
-  text-transform: uppercase;
-
-  font-weight: var(--weight-medium);
-
-  letter-spacing: 0;
-
-  line-height: var(--line-height-label);
-}
-
-
-.tradeoff-text {
-
-  margin: 0;
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-body);
-
-  line-height: var(--line-height-body);
-}
-
-
-.stat-inline {
-
-  display: flex;
-
-  align-items: baseline;
-
-  gap: var(--gap-elements);
-
-  margin-bottom: var(--gap-label);
-}
-
-
-.stat-value {
 
   font-size: var(--text-h1);
 
-  line-height: 1;
-
   font-weight: var(--weight-medium);
 
-  color: var(--color-accent);
+  letter-spacing: var(--letter-spacing-h1);
 
-  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
 }
 
 
-.stat-label {
+.stat-text {
 
-  max-width: 420px;
+  margin: 0;
 
   color: var(--color-text-secondary);
 
-  font-size: var(--text-body);
+  font-size: var(--text-table);
 
-  line-height: var(--line-height-body);
+  line-height: var(--line-height-small);
+}
+
+
+.prototype-frame {
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  margin-top: var(--gap-elements);
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-image-lg);
+
+  background: var(--color-bg-secondary);
+}
+
+
+.prototype-frame iframe {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  border: 0;
+}
+
+
+@media (max-width: 768px) {
+
+  .decision-row,
+  .screenshot-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+  .stat-callout {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+  }
+
 }
 
 </style>

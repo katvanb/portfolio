@@ -1,0 +1,127 @@
+---
+interface Row {
+  label?: string;
+  text: string;
+}
+
+interface Props {
+  title?: string;
+  rows: Row[];
+}
+
+const { title, rows } = Astro.props;
+---
+
+<div class="flow-table">
+
+  {
+    title && (
+      <p class="flow-table-title">
+        {title}
+      </p>
+    )
+  }
+
+  <ol class="flow-rows">
+    {
+      rows.map((row) => (
+        <li>
+          {
+            row.label && (
+              <span class="flow-label">{row.label}</span>
+            )
+          }
+          <span class="flow-text">{row.text}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+</div>
+
+
+<style>
+
+.flow-table-title {
+
+  margin: 0 0 var(--gap-label);
+
+  color: var(--color-text-primary);
+
+  font-size: var(--text-body);
+
+  font-weight: var(--weight-medium);
+
+  line-height: var(--line-height-body);
+}
+
+
+.flow-rows {
+
+  margin: 0;
+
+  padding: 0;
+
+  list-style: none;
+
+  border-top: 1px solid var(--color-border);
+}
+
+
+.flow-rows li {
+
+  display: flex;
+
+  align-items: baseline;
+
+  gap: var(--gap-elements);
+
+  padding: var(--padding-table-cell);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+
+.flow-label {
+
+  flex-shrink: 0;
+
+  min-width: 180px;
+
+  color: var(--color-accent);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
+
+  line-height: var(--line-height-label);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0;
+}
+
+
+.flow-text {
+
+  color: var(--color-text-primary);
+
+  font-size: var(--text-body);
+
+  line-height: var(--line-height-body);
+}
+
+
+@media (max-width: 768px) {
+
+  .flow-rows li {
+
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+  }
+
+}
+
+</style>
