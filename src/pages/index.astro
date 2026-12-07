@@ -16,12 +16,23 @@ const t = en;
   narrow
 >
 
-  <Hero content={t.home.hero} />
-
-  <Work content={t.home.work} />
-
-  <Experience content={t.home.experience} />
-
-  <Closing content={t.home.closing} />
+  <div class="sections">
+    <Hero content={t.home.hero} />
+    <Work content={t.home.work} />
+    <Experience content={t.home.experience} />
+    <Closing content={t.home.closing} />
+  </div>
 
 </BaseLayout>
+
+<style>
+  .sections {
+    --section-spacing: 80px;
+  }
+
+  /* El último ya tiene el padding-bottom del <main> de BaseLayout.
+     Sin esto, Closing suma dos paddings antes del footer. */
+  .sections :global(section:last-child) {
+    padding-bottom: 0;
+  }
+</style>
