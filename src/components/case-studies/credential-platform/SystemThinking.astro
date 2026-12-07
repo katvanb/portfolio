@@ -1,6 +1,7 @@
 ---
 import SectionHeading from "../shared/SectionHeading.astro";
 import Screenshot from "../shared/Screenshot.astro";
+import DocumentationTable from "../shared/DocumentationTable.astro";
 
 interface ScreenshotData {
   id?: string;
@@ -128,16 +129,7 @@ const {
     {docsTitle}
   </h3>
 
-  <div class="labeled-table">
-    {
-      docs.map((doc) => (
-        <div class="labeled-row">
-          <span class="row-title">{doc.title}</span>
-          <span class="row-text">{doc.text}</span>
-        </div>
-      ))
-    }
-  </div>
+  <DocumentationTable docs={docs} />
 
   {
     screenshots[1] && (
@@ -363,48 +355,6 @@ td.role {
   font-size: var(--text-body);
 
   line-height: var(--line-height-body);
-}
-
-
-.labeled-table {
-
-  width: 100%;
-
-  border-top: 1px solid var(--color-border);
-}
-
-
-.labeled-row {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: var(--space-xs);
-
-  padding: var(--padding-table-cell);
-
-  border-bottom: 1px solid var(--color-border);
-}
-
-
-.row-title {
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-table);
-
-  font-weight: var(--weight-medium);
-}
-
-
-.row-text {
-
-  color: var(--color-text-secondary);
-
-  font-size: var(--text-table);
-
-  line-height: var(--line-height-small);
 }
 
 </style>

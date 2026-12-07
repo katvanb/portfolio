@@ -4,16 +4,33 @@ interface Props {
   rows: string[][];
   emphasis?: number[];
   note?: string;
+  columnWidths?: string[];
 }
 
-const { columns, rows, emphasis = [0], note } = Astro.props;
+const {
+  columns,
+  rows,
+  emphasis = [0],
+  note,
+  columnWidths,
+} = Astro.props;
 ---
 
 <div class="data-table">
 
   <div class="table-wrap">
 
-    <table>
+    <table class={columnWidths ? "fixed" : undefined}>
+
+      {
+        columnWidths && (
+          <colgroup>
+            {columnWidths.map((width) => (
+              <col style={`width: ${width}`} />
+            ))}
+          </colgroup>
+        )
+      }
 
       <thead>
         <tr>
@@ -73,6 +90,12 @@ table {
   border-collapse: collapse;
 
   font-size: var(--text-table);
+}
+
+
+table.fixed {
+
+  table-layout: fixed;
 }
 
 

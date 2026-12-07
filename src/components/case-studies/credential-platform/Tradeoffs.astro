@@ -8,9 +8,10 @@ interface Props {
   intro: string;
   columns: string[];
   rows: string[][];
+  columnWidths?: string[];
 }
 
-const { eyebrow, title, intro, columns, rows } = Astro.props;
+const { eyebrow, title, intro, columns, rows, columnWidths } = Astro.props;
 ---
 
 <section class="tradeoffs" id="tradeoffs">
@@ -25,6 +26,7 @@ const { eyebrow, title, intro, columns, rows } = Astro.props;
     columns={columns}
     rows={rows}
     emphasis={[0]}
+    columnWidths={columnWidths}
   />
 
 </section>

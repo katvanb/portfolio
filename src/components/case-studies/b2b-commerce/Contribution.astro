@@ -1,0 +1,29 @@
+﻿---
+import SectionHeading from "../shared/SectionHeading.astro";
+import Contribution from "../shared/Contribution.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  items: string[];
+}
+
+const { eyebrow, title, items } = Astro.props;
+---
+
+<section class="contribution-section" id="contribution">
+
+  <SectionHeading title={title} eyebrow={eyebrow} />
+
+  <Contribution items={items} />
+
+</section>
+
+
+<style>
+
+.contribution-section {
+  margin-top: var(--section-spacing);
+}
+
+</style>

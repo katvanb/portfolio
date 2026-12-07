@@ -1,0 +1,49 @@
+﻿---
+import SectionHeading from "../shared/SectionHeading.astro";
+import DocumentationTable from "../shared/DocumentationTable.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  items: { title: string; text: string }[];
+  roadmapTitle: string;
+  roadmap: { title: string; text: string }[];
+}
+
+const { eyebrow, title, items, roadmapTitle, roadmap } = Astro.props;
+---
+
+<section class="future-vision" id="future-vision">
+
+  <SectionHeading title={title} eyebrow={eyebrow} />
+
+  <DocumentationTable docs={items} />
+
+  <h3 class="sub-title">
+    {roadmapTitle}
+  </h3>
+
+  <DocumentationTable docs={roadmap} />
+
+</section>
+
+
+<style>
+
+.future-vision {
+  margin-top: var(--section-spacing);
+}
+
+
+.sub-title {
+
+  margin: var(--gap-elements) 0 var(--gap-label);
+
+  font-size: var(--text-subheading);
+
+  line-height: var(--line-height-h3);
+
+  font-weight: var(--weight-medium);
+}
+
+</style>

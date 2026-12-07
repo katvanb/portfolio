@@ -1,0 +1,80 @@
+﻿---
+interface Props {
+  quote: string;
+  label?: string;
+}
+
+const { quote, label } = Astro.props;
+---
+
+<figure class="quote">
+
+  <blockquote>
+    {quote}
+  </blockquote>
+
+  {
+    label && (
+      <figcaption>
+        {label}
+      </figcaption>
+    )
+  }
+
+</figure>
+
+
+<style>
+
+.quote {
+
+  width: var(--quote-width);
+
+  margin: var(--gap-elements) auto 0;
+
+  padding: var(--padding-callout);
+
+  padding-block: 24px;
+
+  border-radius: var(--radius-callout);
+
+  background: var(--color-bg-callout);
+
+  text-align: center;
+}
+
+
+.quote blockquote {
+
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+
+  font-size: var(--text-block-title);
+
+  line-height: var(--line-height-h2);
+
+  font-weight: var(--weight-bold);
+}
+
+
+.quote figcaption {
+
+  margin-top: var(--gap-label);
+
+  color: var(--color-accent);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
+
+  text-transform: uppercase;
+
+  font-weight: var(--weight-medium);
+
+  letter-spacing: 0;
+}
+
+</style>

@@ -640,7 +640,7 @@ const fr = {
     },
 
     vision: {
-      title: "Vision Produit : De la Digitalisation d'un Catalogue à un Système de Commerce",
+      title: "De la Digitalisation d'un Catalogue à un Système de Commerce",
       paragraphs: [
         "Ma première décision a été de définir la vision produit. Nous ne pouvions ni répliquer le catalogue PDF ni copier Fisher Scientific sans comprendre d'abord notre propre activité."
       ],
@@ -735,56 +735,20 @@ const fr = {
     },
 
     execution: {
-      title: "Exécution et Leadership : Aligner l'Organisation",
-      paragraphs: [
-        "Le succès dépendait de deux choses à la fois : que ce soit techniquement possible, et que les départements l'adoptent."
+      eyebrow: "LEADERSHIP",
+      title: "Aligner l'organisation",
+      mainIdeaLabel: "IDÉE CLÉ",
+      mainIdea:
+        "Le succès dépendait de deux conditions simultanées : qu'il soit techniquement possible de le construire et que les départements l'adoptent. Si l'une échouait, le produit était inutile.",
+      resistanceTitle: "Gestion de la résistance",
+      resistanceColumns: ["GROUPE", "POURQUOI LA RÉSISTANCE ?", "COMMENT CELA A ÉTÉ GÉRÉ", "RÉSULTAT / ÉTAT"],
+      resistanceRows: [
+        ["Ventes", "Les processus ne pouvaient pas être réalisés à 100 % sur la plateforme.", "Cartographier les parties du processus qui pouvaient être intégrées et celles qui ne le pouvaient pas, puis proposer un modèle hybride.", "Accepté : la plateforme ne remplace pas l'ensemble du processus ; elle est conçue pour coexister avec l'existant."],
+        ["Marketing", "Ils voulaient des métriques spécifiques de Google Analytics.", "Implémenter d'abord les plus pertinentes et expliquer lesquelles étaient prioritaires.", "Cela reste en attente ; c'est reconnu comme une dette future."],
+        ["CEO", "Il voulait copier Fisher Scientific.", "Utiliser le benchmark comme référence, pas comme copie ; trouver un terrain d'entente entre Marketing, Engineering et CEO.", "Une copie littérale est évitée et une solution viable est négociée."]
       ],
-      feasibilityTitle: "Ce qui rendait la chose techniquement difficile",
-      feasibility: [
-        "Limites de stockage des données.",
-        "Stock mis à jour tous les quinze jours via Excel.",
-        "Déconnexion entre les images et les produits."
-      ],
-      resistanceTitle: "Gérer la résistance",
-      resistanceIntro:
-        "Trois groupes ont poussé en sens contraire, chacun pour une raison différente. Chacun avait besoin d'une réponse différente.",
-      resistance: [
-        {
-          stakeholder: "Ventes",
-          resisted: "Résistaient parce que « les processus ne pouvaient pas être réalisés à 100% dans la plateforme ».",
-          action:
-            "Mon rôle a été de cartographier quelles parties du processus pouvaient être intégrées et lesquelles non, et de proposer un modèle hybride."
-        },
-        {
-          stakeholder: "Marketing",
-          resisted: "Résistaient parce qu'ils voulaient des métriques Google Analytics spécifiques.",
-          action:
-            "J'ai suggéré d'implémenter d'abord les plus pertinentes et d'expliquer lesquelles étaient prioritaires. Cela reste en attente."
-        },
-        {
-          stakeholder: "PDG",
-          resisted: "Voulait copier Fisher Scientific.",
-          action:
-            "Mon travail a été d'utiliser la référence comme repère et non comme copie, et de trouver le juste milieu entre ce que le Marketing voulait, ce que l'équipe technique approuvait et ce que le PDG exigeait."
-        }
-      ],
-      validationTitle: "Comment nous avons validé",
-      validation: [
-        { label: "Analyse", text: "Ateliers avec les départements." },
-        { label: "Design", text: "Revues avec les parties prenantes." },
-        {
-          label: "Interaction",
-          text: "Prototypes pour évaluer la réponse du système, les processus de fond et les changements en temps réel."
-        },
-        {
-          label: "A/B testing",
-          text: "Avec les employés de l'entreprise elle-même — tester avec de vrais utilisateurs n'était pas autorisé."
-        },
-        { label: "Après lancement", text: "Retours d'utilisateurs réels après chaque déploiement." }
-      ],
-      supervisionTitle: "Supervision technique",
-      supervision:
-        "J'ai supervisé une équipe de 3 développeurs pour que ce qui est livré corresponde aux cas d'usage, aux designs et aux règles métier. J'ai également fait les tests QA aux côtés de la personne QA."
+      takeaway: "Il s'agit de comprendre ce que chaque groupe défend et de traduire le projet dans son langage.",
+      closing: "J'ai transformé les contraintes techniques et la résistance des départements en un système adopté en décidant ce qui pouvait être ajusté, ce qui ne le pouvait pas, et en proposant le modèle."
     },
 
     impact: {
@@ -825,23 +789,51 @@ const fr = {
         "Le système est devenu viable et capable de gérer la complexité réelle. Au final, l'architecture du modèle numérique de l'entreprise a été restructurée."
     },
 
-    reflections: {
-      title: "Réflexions et Vision Future",
-      intro:
-        "Ce projet n'était pas qu'une refonte d'UI/UX. C'était la re-architecture du modèle d'affaires numérique de l'entreprise, sous de fortes contraintes techniques et une culture organisationnelle résistante au changement.",
-      contributionTitle: "Ma plus grande contribution en tant que designer",
-      contribution: [
-        "Définir la vision produit depuis le métier, pas depuis l'UI.",
-        "Unifier des départements qui fonctionnaient avec des logiques différentes.",
-        "Concevoir un système qui soutient le présent et ouvre le futur — permissions, approbations, analytique.",
-        "Superviser l'implémentation pour que la logique métier ne se perde pas dans le code."
+    tradeoffs: {
+      eyebrow: "TRADE-OFFS",
+      title: "Ce que nous avons sacrifié",
+      intro: "Chaque décision de ce cas avait un coût. Voici ceux que nous avons acceptés en connaissance de cause.",
+      columns: ["DÉCISION CLÉ", "TRADE-OFF", "BÉNÉFICE"],
+      rows: [
+        ["Modèle client / contact", "Modéliser le client comme une organisation avec plusieurs contacts qui héritent des remises et partagent l'activité, plutôt que de traiter chaque achat comme une transaction individuelle isolée.", "Historique d'achat par contact et historique consolidé, une base pour les permissions futures, et un checkout pré-rempli — particulièrement important car la plupart des créateurs de commandes sont des employés, pas des propriétaires."],
+        ["Page de détail produit", "Pas d'achat en un clic. La conception a renoncé au checkout à friction minimale pour les acheteurs qui savent déjà ce qu'ils veulent.", "Commandes valides dès la première tentative. Les règles métier contradictoires — remise automatique contre devis manuel — ont dû être réconciliées, réduisant les erreurs et les retours."],
+        ["Complexité opérationnelle", "L'UI de détail de commande ne peut pas être une liste plate. Elle accepte une hiérarchie visuelle plus complexe : commande → bon de livraison → ligne.", "Refléter la réalité opérationnelle : 65 % des commandes sont divisées en plusieurs bons de livraison sans perdre la vue globale de la commande."],
+        ["Outil de recherche", "La recherche n'a pas été conçue comme un simple champ de recherche, mais comme un outil de découverte pour les acheteurs professionnels.", "Recherche par nom, SKU, marque et catégorie, ainsi que des suggestions de produits similaires demandées par Marketing."]
+      ]
+    },
+
+    futureVision: {
+      eyebrow: "VISION FUTURE",
+      title: "Vision produit stratégique",
+      items: [
+        { title: "Modèle économique", text: "Une réarchitecture du modèle économique numérique de l'entreprise, pas seulement une refonte UI/UX — sous de fortes contraintes techniques et une culture organisationnelle résistante au changement." },
+        { title: "Système de permissions", text: "Un système qui prend en charge des permissions auto-gérées pour les contacts qui supervisent d'autres contacts." },
+        { title: "Évolution du système", text: "Un système qui soutient le présent et permet le futur : permissions, approbations, analytics." }
       ],
-      roadmapTitle: "Feuille de route — 12 prochains mois",
+      roadmapTitle: "Feuille de route sur 12 mois",
       roadmap: [
-        "Instrumenter l'analytique produit (Google Analytics ou autre).",
-        "Gestion avancée des permissions pour les contacts.",
-        "Flux de retours et d'incidents.",
-        "Devis avec flux d'approbation automatisés."
+        { title: "Instrumenter l'analytics produit", text: "L'entreprise n'avait jamais défini de métriques formelles ; la mesure reposait sur la satisfaction des parties prenantes." },
+        { title: "Gestion avancée des permissions pour les contacts", text: "Évolution naturelle du modèle organisation/contact déjà conçu." },
+        { title: "Flux de retours et d'incidents", text: "En V1, les incidents n'avaient pas de plateforme ; les tickets sont désormais centralisés, mais le flux complet de retours reste ouvert." },
+        { title: "Devis avec flux d'approbation automatisés", text: "Des flux d'approbation automatisés ouverts depuis la vision initiale." },
+        { title: "Historique d'activité sur un devis", text: "Laissé ouvert." }
+      ]
+    },
+
+    contribution: {
+      eyebrow: "CONTRIBUTION",
+      title: "En tant que designer",
+      items: [
+        "J'ai dirigé la conception d'une plateforme B2B en libre-service qui a remplacé un processus manuel de commandes et devis par téléphone, email et PDF.",
+        "J'ai modélisé les clients comme des organisations avec plusieurs contacts, permettant les remises héritées, l'activité partagée et un checkout pré-rempli.",
+        "J'ai conçu la page de détail produit autour de commandes valides, en acceptant le trade-off de l'absence d'achat en un clic pour réconcilier remises automatiques et devis manuels.",
+        "J'ai conçu pour la complexité opérationnelle : une hiérarchie de détail de commande (commande → bon de livraison → ligne) afin que les bons de livraison fractionnés ne cassent pas l'expérience.",
+        "J'ai conçu la recherche comme un outil de travail, et non comme un simple champ : nom, SKU, marque, catégorie et suggestions de produits similaires.",
+        "J'ai aligné trois groupes résistants avec des réponses distinctes : Ventes (modèle hybride cartographiant ce qui pouvait ou non être intégré), Marketing (métriques Google Analytics pertinentes priorisées) et CEO (Fisher Scientific utilisé comme référence, pas comme copie).",
+        "J'ai validé dans les contraintes : ateliers départementaux, revues de design avec les parties prenantes, prototypes de réponse du système et tests A/B avec les employés de l'entreprise (les utilisateurs réels n'étaient pas autorisés).",
+        "J'ai supervisé 3 développeurs et réalisé les tests QA avec la personne QA afin de garantir que le livré corresponde aux cas d'usage, aux designs et aux règles métier.",
+        "J'ai recueilli les retours après chaque déploiement pour itérer avec l'usage réel.",
+        "J'ai laissé une feuille de route claire pour la suite : analytics produit, permissions avancées des contacts, flux de retours/incidents et approbations automatisées des devis."
       ]
     },
   },

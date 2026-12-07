@@ -1,0 +1,75 @@
+﻿---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="contribution">
+  {
+    items.map((item) => (
+      <li>{item}</li>
+    ))
+  }
+</ol>
+
+
+<style>
+
+.contribution {
+
+  display: grid;
+
+  gap: 0;
+
+  margin: 0;
+
+  padding: 0;
+
+  list-style: none;
+
+  counter-reset: contribution;
+
+  border-top: 1px solid var(--color-border);
+}
+
+
+.contribution li {
+
+  position: relative;
+
+  padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg);
+
+  border-bottom: 1px solid var(--color-border);
+
+  color: var(--color-text-primary);
+
+  font-size: var(--text-body);
+
+  line-height: var(--line-height-body);
+
+  counter-increment: contribution;
+}
+
+
+.contribution li::before {
+
+  position: absolute;
+
+  top: var(--space-sm);
+
+  left: var(--space-sm);
+
+  content: counter(contribution, decimal-leading-zero);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
+
+  text-transform: uppercase;
+
+  color: var(--color-accent);
+}
+
+</style>

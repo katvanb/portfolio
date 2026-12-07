@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import fr from "../../../i18n/fr";
 import Index from "../../../components/case-studies/shared/Index.astro";
@@ -9,7 +9,9 @@ import CommerceVision from "../../../components/case-studies/b2b-commerce/Commer
 import SystemsThinking from "../../../components/case-studies/b2b-commerce/SystemsThinking.astro";
 import Execution from "../../../components/case-studies/b2b-commerce/Execution.astro";
 import Impact from "../../../components/case-studies/shared/Impact.astro";
-import Reflections from "../../../components/case-studies/shared/Reflections.astro";
+import Tradeoffs from "../../../components/case-studies/credential-platform/Tradeoffs.astro";
+import FutureVision from "../../../components/case-studies/b2b-commerce/FutureVision.astro";
+import Contribution from "../../../components/case-studies/b2b-commerce/Contribution.astro";
 
 const t = fr;
 
@@ -28,14 +30,16 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
     ariaLabel={t.caseStudy.sectionsAriaLabel}
     sections={[
       { id: "challenge", label: "Le défi" },
-      { id: "vision", label: "Vision produit" },
+      { id: "impact", label: "Impact" },
+      { id: "vision", label: "Découverte" },
       { id: "key-decision-1", label: c.systems.indexLabels[0] },
       { id: "key-decision-2", label: c.systems.indexLabels[1] },
       { id: "key-decision-3", label: c.systems.indexLabels[2] },
       { id: "key-decision-4", label: c.systems.indexLabels[3] },
-      { id: "execution", label: "Exécution et leadership" },
-      { id: "impact", label: "Impact" },
-      { id: "reflections", label: "Réflexions" },
+      { id: "execution", label: "Leadership" },
+      { id: "tradeoffs", label: "Trade-offs" },
+      { id: "future-vision", label: "Vision future" },
+      { id: "contribution", label: "Contribution" },
     ]}
   />
 
@@ -56,6 +60,14 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
       risksTitle={c.challenge.risksTitle}
       risks={c.challenge.risks}
       pivot={c.challenge.pivot}
+    />
+
+    <Impact
+      title={c.impact.title}
+      columns={c.impact.columns}
+      rows={c.impact.rows}
+      quoteLabel={c.impact.quoteLabel}
+      quote={c.impact.quote}
     />
 
     <CommerceVision
@@ -82,34 +94,38 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
     />
 
     <Execution
+      eyebrow={c.execution.eyebrow}
       title={c.execution.title}
-      paragraphs={c.execution.paragraphs}
-      feasibilityTitle={c.execution.feasibilityTitle}
-      feasibility={c.execution.feasibility}
+      mainIdeaLabel={c.execution.mainIdeaLabel}
+      mainIdea={c.execution.mainIdea}
       resistanceTitle={c.execution.resistanceTitle}
-      resistanceIntro={c.execution.resistanceIntro}
-      resistance={c.execution.resistance}
-      validationTitle={c.execution.validationTitle}
-      validation={c.execution.validation}
-      supervisionTitle={c.execution.supervisionTitle}
-      supervision={c.execution.supervision}
+      resistanceColumns={c.execution.resistanceColumns}
+      resistanceRows={c.execution.resistanceRows}
+      takeaway={c.execution.takeaway}
+      closing={c.execution.closing}
     />
 
-    <Impact
-      title={c.impact.title}
-      columns={c.impact.columns}
-      rows={c.impact.rows}
-      quoteLabel={c.impact.quoteLabel}
-      quote={c.impact.quote}
+    <Tradeoffs
+      eyebrow={c.tradeoffs.eyebrow}
+      title={c.tradeoffs.title}
+      intro={c.tradeoffs.intro}
+      columns={c.tradeoffs.columns}
+      rows={c.tradeoffs.rows}
+      columnWidths={["22%", "39%", "39%"]}
     />
 
-    <Reflections
-      title={c.reflections.title}
-      intro={c.reflections.intro}
-      contributionTitle={c.reflections.contributionTitle}
-      contribution={c.reflections.contribution}
-      roadmapTitle={c.reflections.roadmapTitle}
-      roadmap={c.reflections.roadmap}
+    <FutureVision
+      eyebrow={c.futureVision.eyebrow}
+      title={c.futureVision.title}
+      items={c.futureVision.items}
+      roadmapTitle={c.futureVision.roadmapTitle}
+      roadmap={c.futureVision.roadmap}
+    />
+
+    <Contribution
+      eyebrow={c.contribution.eyebrow}
+      title={c.contribution.title}
+      items={c.contribution.items}
     />
 
   </div>
@@ -124,3 +140,6 @@ const readingTime = calculateReadingTime(c, t.caseStudy.readingTimeSuffix);
 
 
 </style>
+
+
+

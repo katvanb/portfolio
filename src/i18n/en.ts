@@ -640,7 +640,7 @@ const en = {
     },
 
     vision: {
-      title: "Product Vision: From Digitizing a Catalog to Building a Commerce System",
+      title: "From Digitizing a Catalog to Building a Commerce System",
       paragraphs: [
         "My first decision was to define the product vision. We could not replicate the PDF catalog or copy Fisher Scientific without first understanding our own business."
       ],
@@ -735,56 +735,20 @@ const en = {
     },
 
     execution: {
-      title: "Execution and Leadership: Aligning the Organization",
-      paragraphs: [
-        "Success depended on two things at once: that it was technically possible, and that the departments adopted it."
+      eyebrow: "LEADERSHIP",
+      title: "Aligning the Organization",
+      mainIdeaLabel: "MAIN IDEA",
+      mainIdea:
+        "Success depended on two simultaneous conditions: that it was technically possible to build it and that the departments adopted it. If one failed, the product was useless.",
+      resistanceTitle: "Resistance management",
+      resistanceColumns: ["GROUP", "WHY RESISTANCE?", "HOW WAS MANAGED", "RESULT / STATE"],
+      resistanceRows: [
+        ["Sales", "The processes could not be done 100% on the platform.", "Map which parts of the process could be integrated and which could not, and propose a hybrid model.", "Accepted: the platform does not replace the entire process; it is designed to coexist with what already exists."],
+        ["Marketing", "They wanted specific metrics from Google Analytics.", "Implement the most relevant ones first and explain which ones were a priority.", "It remains pending; it is recognized as a future debt."],
+        ["CEO", "It wanted to copy Fisher Scientific.", "Use the benchmark as a reference, not as a copy; find the middle ground between Marketing, Engineering and CEO.", "A literal copy is avoided, and a viable solution is negotiated."]
       ],
-      feasibilityTitle: "What made it technically hard",
-      feasibility: [
-        "Data storage limits.",
-        "Inventory updated biweekly via Excel.",
-        "Disconnection between product images and products."
-      ],
-      resistanceTitle: "Managing resistance",
-      resistanceIntro:
-        "Three groups pushed back, each for a different reason. Each one needed a different answer.",
-      resistance: [
-        {
-          stakeholder: "Sales",
-          resisted: "Resisted because \"the processes could not be done 100% in the platform\".",
-          action:
-            "My role was to map which areas of the process could be integrated and which could not, and to propose a hybrid model."
-        },
-        {
-          stakeholder: "Marketing",
-          resisted: "Resisted because they wanted specific Google Analytics metrics.",
-          action:
-            "I suggested implementing the most relevant ones first and explaining which were the priority. It remains pending."
-        },
-        {
-          stakeholder: "CEO",
-          resisted: "Wanted to copy Fisher Scientific.",
-          action:
-            "My work was to use the benchmark as a reference rather than a copy, and to find the middle ground between what Marketing wanted, what engineering approved, and what the CEO demanded."
-        }
-      ],
-      validationTitle: "How we validated",
-      validation: [
-        { label: "Analysis", text: "Workshops with the departments." },
-        { label: "Design", text: "Reviews with stakeholders." },
-        {
-          label: "Interaction",
-          text: "Prototypes to evaluate system response, background processes and real-time changes."
-        },
-        {
-          label: "A/B testing",
-          text: "With the company's own employees — testing with real users was not permitted."
-        },
-        { label: "After launch", text: "Feedback from real users after every deployment." }
-      ],
-      supervisionTitle: "Technical supervision",
-      supervision:
-        "I supervised a team of 3 developers so that what shipped matched the use cases, the designs and the business rules. I also ran QA testing alongside the QA person."
+      takeaway: "It's about understanding what each group stands for and translating the project into their language.",
+      closing: "I turned technical constraints and departmental resistance into an adopted system by deciding what could be adjusted, what couldn’t, and proposing the model."
     },
 
     impact: {
@@ -825,23 +789,51 @@ const en = {
         "The system became viable, and capable of handling real complexity. In the end, the company's digital model architecture was restructured."
     },
 
-    reflections: {
-      title: "Reflections and Future Vision",
-      intro:
-        "This project was not only a UI/UX redesign. It was the re-architecture of the company's digital business model, under strong technical constraints and an organizational culture resistant to change.",
-      contributionTitle: "My greatest contribution as a designer",
-      contribution: [
-        "Defining the product vision from the business, not from the UI.",
-        "Unifying departments that were operating with different logics.",
-        "Designing a system that supports the present and enables the future — permissions, approvals, analytics.",
-        "Supervising the implementation so the business logic did not get lost in the code."
+    tradeoffs: {
+      eyebrow: "TRADE-OFFS",
+      title: "What We Sacrificed",
+      intro: "Every decision in this case had a cost. These are the ones we accepted knowingly.",
+      columns: ["KEY DECISION", "TRADE-OFF", "BENEFIT"],
+      rows: [
+        ["Customer / Contact Model", "Model the customer as an organization with multiple contacts who inherit discounts and share activity, rather than treating each purchase as an isolated individual transaction.", "Purchase history by contact and consolidated history, a foundation for future permissions, and pre-filled checkout — especially important because most people creating orders are employees, not owners."],
+        ["Product detail page", "No one-click purchasing. The design gave up minimum-friction checkout for buyers who already know what they want.", "Orders valid on the first attempt. Conflicting business rules — automatic discount vs. manual quote — had to be reconciled, reducing errors and returns."],
+        ["Operational complexity", "The order detail UI cannot be a flat list. It accepts a more complex visual hierarchy: order → delivery note → line.", "Reflecting operational reality: 65% of orders split into multiple delivery notes without losing the global view of the order."],
+        ["Search tool", "Search was not designed as a simple search box, but as a discovery tool for professional buyers.", "Search by name, SKU, brand, and category, plus similar-product suggestions required by Marketing."]
+      ]
+    },
+
+    futureVision: {
+      eyebrow: "FUTURE VISION",
+      title: "Strategic product vision",
+      items: [
+        { title: "Business model", text: "A re-architecture of the company's digital business model, not just a UI/UX redesign — under strong technical constraints and a change-resistant organizational culture." },
+        { title: "Permissions system", text: "A system that supports self-managed permissions for contacts who supervise other contacts." },
+        { title: "System evolution", text: "A system that supports the present and enables the future: permissions, approvals, analytics." }
       ],
-      roadmapTitle: "Roadmap — next 12 months",
+      roadmapTitle: "12-month roadmap",
       roadmap: [
-        "Instrument product analytics (Google Analytics or otherwise).",
-        "Advanced permission management for contacts.",
-        "Returns and incident flows.",
-        "Quotes with automated approval flows."
+        { title: "Instrument product analytics", text: "The company had never defined formal metrics; measurement relied on stakeholder satisfaction." },
+        { title: "Advanced permission management for contacts", text: "Natural evolution of the organization/contact model already designed." },
+        { title: "Returns and incident flows", text: "In V1 incidents had no platform; tickets are now centralized, but the full returns flow remains open." },
+        { title: "Quotes with automated approval flows", text: "Automated approval flows open from the initial vision." },
+        { title: "Activity history on a quote", text: "Left open." }
+      ]
+    },
+
+    contribution: {
+      eyebrow: "CONTRIBUTION",
+      title: "As a Designer",
+      items: [
+        "Led the design of a B2B self-service platform that replaced a manual phone/email/PDF ordering process for orders and quotes.",
+        "Modeled customers as organizations with multiple contacts, enabling inherited discounts, shared activity, and pre-filled checkout.",
+        "Designed the product detail page around valid orders, accepting the trade-off of no one-click purchasing to reconcile automatic discounts vs. manual quotes.",
+        "Designed for operational complexity: order detail hierarchy (order → delivery note → line) so split delivery notes didn’t break the experience.",
+        "Designed search as a work tool, not a simple search box: name, SKU, brand, category, and similar-product suggestions.",
+        "Aligned three resistant groups with different responses: Sales (hybrid model mapping what could/couldn’t be integrated), Marketing (prioritized relevant Google Analytics metrics), and CEO (used Fisher Scientific as a reference, not a copy).",
+        "Validated within constraints: departmental workshops, stakeholder design reviews, system-response prototypes, and A/B testing with company employees (real users not permitted).",
+        "Supervised 3 developers and ran QA alongside the QA person to ensure shipped work matched use cases, designs, and business rules.",
+        "Collected post-launch feedback after every deployment to iterate with real usage.",
+        "Left a clear roadmap for future work: product analytics, advanced contact permissions, returns/incident flows, and automated quote approvals."
       ]
     },
   },
