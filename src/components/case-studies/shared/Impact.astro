@@ -15,7 +15,6 @@ interface Props {
   evolution?: string[];
   pendingTitle?: string;
   pending?: string[];
-  quoteLabel?: string;
   quote?: string;
 }
 
@@ -31,7 +30,6 @@ const {
   evolution,
   pendingTitle,
   pending,
-  quoteLabel,
   quote,
 } = Astro.props;
 ---
@@ -101,7 +99,7 @@ const {
 
   {
     quote && (
-      <Quote quote={quote} label={quoteLabel} />
+      <Quote quote={quote} />
     )
   }
 
@@ -135,7 +133,7 @@ const {
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 

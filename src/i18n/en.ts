@@ -658,10 +658,10 @@ const en = {
         "Instead of building a traditional e-commerce, we designed a Commerce System with a unified product model. The user can search for a product, buy it if the system allows it, or request a quote if it does not.",
       flowTitle: "Opened flow",
       flow: [
-        { step: "SEARCH", text: "Find a product by name, SKU, brand or category." },
-        { step: "BUY OR QUOTE", text: "The system decides which path is available for this customer and this product." },
-        { step: "HISTORY", text: "Every quote and order accumulates activity on the customer record." },
-        { step: "REORDER", text: "A whole order can be reordered, or marked as a favorite." }
+        { step: "Search", text: "Find a product by name, SKU, brand or category." },
+        { step: "Buy or quote", text: "The system decides which path is available for this customer and this product." },
+        { step: "History", text: "Every quote and order accumulates activity on the customer record." },
+        { step: "Reorder", text: "A whole order can be reordered, or marked as a favorite." }
       ],
       futureTitle: "Future vision",
       future:
@@ -752,7 +752,8 @@ const en = {
     },
 
     impact: {
-      title: "Impact: What We Know (Without Formal Metrics)",
+      eyebrow: "IMPACT",
+      title: "What We Know (Without Formal Metrics)",
       columns: ["Area", "Impact"],
       rows: [
         [
@@ -784,7 +785,6 @@ const en = {
           "Design was done within real constraints: storage limits, inventory updated biweekly via Excel, and product images disconnected from products."
         ]
       ],
-      quoteLabel: "Impact statement",
       quote:
         "The system became viable, and capable of handling real complexity. In the end, the company's digital model architecture was restructured."
     },

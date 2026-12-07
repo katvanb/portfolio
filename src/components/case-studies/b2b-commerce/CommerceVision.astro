@@ -1,6 +1,6 @@
 ---
 import SectionHeading from "../shared/SectionHeading.astro";
-import FlowTable from "../shared/FlowTable.astro";
+import DocumentationTable from "../shared/DocumentationTable.astro";
 
 interface Props {
   title: string;
@@ -116,8 +116,8 @@ const base = import.meta.env.BASE_URL;
     {flowTitle}
   </h3>
 
-  <FlowTable
-    rows={flow.map((step) => ({ label: step.step, text: step.text }))}
+  <DocumentationTable
+    docs={flow.map((step) => ({ title: step.step, text: step.text }))}
   />
 
   <div class="future">
@@ -336,7 +336,7 @@ const base = import.meta.env.BASE_URL;
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 

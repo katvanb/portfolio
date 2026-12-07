@@ -658,10 +658,10 @@ const es = {
         "En lugar de construir un e-commerce tradicional, diseñamos un Sistema de Comercio con un modelo de producto unificado. El usuario puede buscar un producto, comprarlo si el sistema lo permite, o cotizarlo si no.",
       flowTitle: "Flujo abierto",
       flow: [
-        { step: "BUSCAR", text: "Encontrar un producto por nombre, SKU, marca o categoría." },
-        { step: "COMPRAR O COTIZAR", text: "El sistema decide qué vía está disponible para este cliente y este producto." },
-        { step: "HISTORIAL", text: "Cada cotización y cada pedido acumulan actividad en el registro del cliente." },
-        { step: "RECOMPRAR", text: "Un pedido completo se puede volver a pedir, o marcarse como favorito." }
+        { step: "Buscar", text: "Encontrar un producto por nombre, SKU, marca o categoría." },
+        { step: "Comprar o cotizar", text: "El sistema decide qué vía está disponible para este cliente y este producto." },
+        { step: "Historial", text: "Cada cotización y cada pedido acumulan actividad en el registro del cliente." },
+        { step: "Recomprar", text: "Un pedido completo se puede volver a pedir, o marcarse como favorito." }
       ],
       futureTitle: "Visión a futuro",
       future:
@@ -752,7 +752,8 @@ const es = {
     },
 
     impact: {
-      title: "Impacto: Lo que sabemos (sin métricas formales)",
+      eyebrow: "IMPACTO",
+      title: "Lo que sabemos (sin métricas formales)",
       columns: ["Área", "Impacto"],
       rows: [
         [
@@ -784,7 +785,6 @@ const es = {
           "El diseño se hizo dentro de restricciones reales: límites de almacenamiento, inventario actualizado cada dos semanas mediante Excel e imágenes de producto desconectadas de los productos."
         ]
       ],
-      quoteLabel: "Frase de impacto",
       quote:
         "El sistema se volvió viable y capaz de gestionar la complejidad real. Al final, se reestructuró la arquitectura del modelo digital de la empresa."
     },

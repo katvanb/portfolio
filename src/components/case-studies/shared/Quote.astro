@@ -1,10 +1,9 @@
 ﻿---
 interface Props {
   quote: string;
-  label?: string;
 }
 
-const { quote, label } = Astro.props;
+const { quote } = Astro.props;
 ---
 
 <figure class="quote">
@@ -12,14 +11,6 @@ const { quote, label } = Astro.props;
   <blockquote>
     {quote}
   </blockquote>
-
-  {
-    label && (
-      <figcaption>
-        {label}
-      </figcaption>
-    )
-  }
 
 </figure>
 
@@ -30,7 +21,7 @@ const { quote, label } = Astro.props;
 
   width: var(--quote-width);
 
-  margin: var(--gap-elements) auto 0;
+  margin: var(--space-xl) auto;
 
   padding: var(--padding-callout);
 
@@ -38,7 +29,7 @@ const { quote, label } = Astro.props;
 
   border-radius: var(--radius-callout);
 
-  background: var(--color-bg-callout);
+  /*background: var(--color-bg-callout);*/
 
   text-align: center;
 }
@@ -57,24 +48,6 @@ const { quote, label } = Astro.props;
   line-height: var(--line-height-h2);
 
   font-weight: var(--weight-bold);
-}
-
-
-.quote figcaption {
-
-  margin-top: var(--gap-label);
-
-  color: var(--color-accent);
-
-  font-family: var(--font-mono);
-
-  font-size: var(--text-label);
-
-  text-transform: uppercase;
-
-  font-weight: var(--weight-medium);
-
-  letter-spacing: 0;
 }
 
 </style>

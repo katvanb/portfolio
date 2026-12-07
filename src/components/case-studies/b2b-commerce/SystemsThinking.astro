@@ -1,5 +1,6 @@
 ---
 import FlowTable from "../shared/FlowTable.astro";
+import DocumentationTable from "../shared/DocumentationTable.astro";
 import SectionHeading from "../shared/SectionHeading.astro";
 import Screenshot from "../shared/Screenshot.astro";
 
@@ -103,16 +104,29 @@ const pdpImagePaths = [
 
     <div class="decision-row">
 
-      <FlowTable
-        title={pdp.branchesTitle}
-        rows={pdp.branches.map((text) => ({ text }))}
-      />
+      <div class="table-block">
 
-      <FlowTable
-        title={pdp.affectsTitle}
-        rows={pdp.affects}
-        stackedLabels
-      />
+        <h3 class="sub-title">
+          {pdp.branchesTitle}
+        </h3>
+
+        <DocumentationTable
+          docs={pdp.branches.map((text) => ({ text }))}
+        />
+
+      </div>
+
+      <div class="table-block">
+
+        <h3 class="sub-title">
+          {pdp.affectsTitle}
+        </h3>
+
+        <DocumentationTable
+          docs={pdp.affects.map(({ label, text }) => ({ title: label, text }))}
+        />
+
+      </div>
 
     </div>
 
@@ -211,6 +225,12 @@ const pdpImagePaths = [
 }
 
 
+#key-decision-3 > .diagram-panel {
+
+  margin-top: var(--gap-elements);
+}
+
+
 .block-text {
 
   margin: 0;
@@ -238,6 +258,30 @@ const pdpImagePaths = [
 .block-text + .decision-row {
 
   margin-top: var(--gap-elements);
+}
+
+
+.screenshot-grid + .decision-row {
+
+  margin-top: var(--gap-elements);
+}
+
+
+.table-block {
+
+  min-width: 0;
+}
+
+
+.sub-title {
+
+  margin: 0 0 var(--gap-label);
+
+  font-size: var(--text-subheading);
+
+  line-height: var(--line-height-h3);
+
+  font-weight: var(--weight-medium);
 }
 
 

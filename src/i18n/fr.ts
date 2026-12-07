@@ -658,10 +658,10 @@ const fr = {
         "Au lieu de construire un e-commerce traditionnel, nous avons conçu un Système de Commerce avec un modèle produit unifié. L'utilisateur peut chercher un produit, l'acheter si le système le permet, ou demander un devis sinon.",
       flowTitle: "Flux ouvert",
       flow: [
-        { step: "CHERCHER", text: "Trouver un produit par nom, référence, marque ou catégorie." },
-        { step: "ACHETER OU DEVISER", text: "Le système décide quel chemin est ouvert pour ce client et ce produit." },
-        { step: "HISTORIQUE", text: "Chaque devis et chaque commande alimentent l'historique du client." },
-        { step: "RECOMMANDER", text: "Une commande complète peut être repassée, ou marquée comme favorite." }
+        { step: "Chercher", text: "Trouver un produit par nom, référence, marque ou catégorie." },
+        { step: "Acheter ou deviser", text: "Le système décide quel chemin est ouvert pour ce client et ce produit." },
+        { step: "Historique", text: "Chaque devis et chaque commande alimentent l'historique du client." },
+        { step: "Recommander", text: "Une commande complète peut être repassée, ou marquée comme favorite." }
       ],
       futureTitle: "Vision future",
       future:
@@ -752,7 +752,8 @@ const fr = {
     },
 
     impact: {
-      title: "Impact : Ce que Nous Savons (Sans Métriques Formelles)",
+      eyebrow: "IMPACT",
+      title: "Ce que Nous Savons (Sans Métriques Formelles)",
       columns: ["Domaine", "Impact"],
       rows: [
         [
@@ -784,7 +785,6 @@ const fr = {
           "La conception a été réalisée dans des contraintes réelles : limites de stockage, inventaire mis à jour toutes les deux semaines via Excel et images produits déconnectées des produits."
         ]
       ],
-      quoteLabel: "Déclaration d'impact",
       quote:
         "Le système est devenu viable et capable de gérer la complexité réelle. Au final, l'architecture du modèle numérique de l'entreprise a été restructurée."
     },

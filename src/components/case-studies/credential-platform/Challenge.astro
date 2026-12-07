@@ -56,9 +56,9 @@ const base = import.meta.env.BASE_URL;
 
   </div>
 
-  <h3 class="sub-title">
+  <span class="label">
     {painsTitle}
-  </h3>
+  </span>
 
   <ul class="pains">
     {
@@ -82,9 +82,9 @@ const base = import.meta.env.BASE_URL;
     }
   </ul>
 
-  <h3 class="sub-title">
+  <span class="label">
     {latentTitle}
-  </h3>
+  </span>
 
   <ul class="latent">
     {
@@ -204,22 +204,30 @@ const base = import.meta.env.BASE_URL;
 }
 
 
-.sub-title {
+.label {
 
-  margin: var(--gap-elements) 0 var(--gap-elements);
+  display: block;
 
-  font-size: var(--text-subheading);
+  margin: var(--gap-elements) 0 var(--gap-label);
+
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-mono);
+
+  font-size: var(--text-label);
 
   text-transform: uppercase;
 
-  line-height: var(--line-height-h3);
-
   font-weight: var(--weight-medium);
+
+  letter-spacing: 0;
+
+  line-height: var(--line-height-label);
 
 }
 
 
-.pains + .sub-title {
+.pains + .label {
 
   margin-top: var(--gap-elements);
 
@@ -296,7 +304,7 @@ const base = import.meta.env.BASE_URL;
 
   padding-top: var(--space-sm);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 
@@ -392,7 +400,7 @@ const base = import.meta.env.BASE_URL;
 
   margin: 0 0 var(--gap-label);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 
@@ -510,7 +518,7 @@ const base = import.meta.env.BASE_URL;
 
   margin-bottom: var(--gap-label);
 
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
 

@@ -1,6 +1,6 @@
 ﻿---
 interface Props {
-  docs: { title: string; text: string }[];
+  docs: { title?: string; text: string }[];
 }
 
 const { docs } = Astro.props;
@@ -10,7 +10,11 @@ const { docs } = Astro.props;
   {
     docs.map((doc) => (
       <div class="labeled-row">
-        <span class="row-title">{doc.title}</span>
+        {
+          doc.title && (
+            <span class="row-title">{doc.title}</span>
+          )
+        }
         <span class="row-text">{doc.text}</span>
       </div>
     ))
