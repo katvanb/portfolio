@@ -171,6 +171,9 @@ CSS: `opacity: 0; transform: translateY(-4px); pointer-events: none;` → `opaci
   - Cursor tooltip: `data-cursor-icon` (copy/hand/download) + morph dot→pill con `max-width/max-height` (0.26s) + inversión de color sobre footer (`--color-highlight`).
   - `ProjectCard` chips: ocultos por default; `:hover` / `:focus-within` en pointer; `IntersectionObserver` (threshold 0.3) en touch → `.is-revealed`.
   - i18n `footer.cursorEmail / cursorLinkedIn / cursorResume` en en/es/fr.
+    - `DemoViewer` mobile (≤768px): header apila título sobre tabs; tabs 100% width con cada tab `flex: 1` y texto centrado; footer apila descripción sobre link (alineado izquierda, gap `--space-xs`).
+  - `DemoViewer` external link: siempre underline + `--color-accent` (antes era underline-on-hover). Hover reduce a `opacity: 0.75`.
+  - i18n credential-platform tabs acortados: "Consumption" / "Sub-orgs" (en), "Consumo" / "Sub-orgs" (es), "Consommation" / "Sous-orgs" (fr) para caber side-by-side en mobile.
 
 ### Pendientes
 - [ ] **Consolidar componentes duplicados** (ver abajo).
@@ -246,6 +249,7 @@ En `SectionHeading.astro` y `CaseStudyHero.astro` se delega la tipografía a `gl
 8. **`DemoViewer` — `kind: "mobile"` no usado todavía:** ambos case studies actuales usan `kind: "web"`. La rama mobile (bezél, 300px, aspect 9:19.5) no está testeada en browser real. Validar cuando aparezca el primer uso.
 9. **`--color-highlight` como inversion color del footer tooltip:** hoy asume que `--color-highlight` (blue) tiene buen contraste sobre `--color-accent` (red). Si en el futuro el accent default cambia a otro color, revisar. Alternativa: `--color-text-on-image` o token dedicado `--color-cursor-on-accent`.
 10. **`Footer` accent + hover state:** con footer accent-colored, el `:hover` sobre links del footer cambia a `--color-text-on-image` con opacity 0.75. Revisar si se siente suficiente, o si conviene un `underline` o `--color-highlight`.
+11. **Link "action-style" con accent + underline:** hoy solo `DemoViewer.external` usa este patrón (accent + underline siempre, hover a opacity 0.75). Si aparece otro link de acción en el futuro, decidir si: (a) se extrae a clase utilitaria `.link-action` en `global.css`, o (b) cada componente redefine los 4-5 estilos. Actualmente #1 instancia — no extraer todavía.
 
 ## Cómo trabajar con IA en este repo
 1. Al iniciar sesión, pega este `ARCHITECTURE.md` como contexto.
