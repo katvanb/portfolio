@@ -126,9 +126,10 @@ const activeFile = pathname.includes("/work/b2b-commerce")
   position: fixed;
 
   top: var(--topbar-height);
+
   left: 0;
 
-  height: calc(100vh - var(--topbar-height) - var(--footer-height));
+  height: calc(100dvh - var(--topbar-height) - var(--footer-height));
 
   width: var(--current-sidebar, var(--sidebar-width));
 
@@ -143,8 +144,8 @@ const activeFile = pathname.includes("/work/b2b-commerce")
   overflow-y: auto;
 
   transition:
-    width .3s ease,
-    padding .3s ease;
+    width var(--transition-medium),
+    padding var(--transition-medium);
 
   z-index: 200;
 
@@ -157,7 +158,7 @@ const activeFile = pathname.includes("/work/b2b-commerce")
 
   flex-direction: column;
 
-  gap: 16px;
+  gap: var(--space-sm);
 
 }
 
@@ -168,28 +169,29 @@ const activeFile = pathname.includes("/work/b2b-commerce")
 
   align-items: center;
 
-  gap: 8px;
+  gap: var(--space-xs);
 
   width: 100%;
+
   height: 40px;
 
-  padding: 0 16px;
+  padding: 0 var(--space-sm);
 
   background: transparent;
 
   border: none;
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
   font-family: var(--font-mono);
 
-  font-size: 1rem;
+  font-size: var(--text-body);
 
   text-transform: uppercase;
 
   font-weight: var(--weight-medium);
 
-  line-height: 1.2;
+  line-height: var(--line-height-label);
 
   text-align: left;
 
@@ -200,8 +202,8 @@ const activeFile = pathname.includes("/work/b2b-commerce")
   white-space: nowrap;
 
   transition:
-    background .15s ease,
-    color .15s ease;
+    background var(--transition-fast),
+    color var(--transition-fast);
 
 }
 
@@ -274,7 +276,7 @@ const activeFile = pathname.includes("/work/b2b-commerce")
 
   flex-direction: column;
 
-  gap: 16px;
+  gap: var(--space-sm);
 
   padding-left: 0;
 
@@ -283,7 +285,7 @@ const activeFile = pathname.includes("/work/b2b-commerce")
 
 .folder-children .row.child {
 
-  padding-left: 40px;
+  padding-left: var(--space-lg);
 
 }
 
@@ -360,6 +362,8 @@ const activeFile = pathname.includes("/work/b2b-commerce")
 
     width: 100%;
 
+    /* dvh también aquí */
+
     height: calc(100dvh - var(--topbar-height) - var(--footer-height));
 
     padding: 24px;
@@ -410,8 +414,13 @@ const sidebar = document.getElementById("sidebar");
 const toggle = document.getElementById("sidebar-toggle");
 const layout = document.querySelector(".layout");
 
-const isMobile =
-  window.matchMedia("(max-width: 768px)").matches;
+// isMobile reactivo a resize
+const mobileQuery = window.matchMedia("(max-width: 768px)");
+let isMobile = mobileQuery.matches;
+
+mobileQuery.addEventListener("change", (e) => {
+  isMobile = e.matches;
+});
 
 
 // =========================
@@ -422,15 +431,46 @@ const sidebarHasBeenUsed =
   localStorage.getItem("sidebar-used") === "true";
 
 
-if (!isMobile && sidebarHasBeenUsed) {
-
-  sidebar?.classList.add("collapsed");
-
-  layout?.classList.add("collapsed");
-
+// Sincronizar aria-expanded con el estado real, siempre
+if (isMobile) {
+  // Mobile: cerrado por defecto
   toggle?.setAttribute("aria-expanded", "false");
-
+} else if (sidebarHasBeenUsed) {
+  // Desktop, prefiere colapsado
+  sidebar?.classList.add("collapsed");
+  layout?.classList.add("collapsed");
+  toggle?.setAttribute("aria-expanded", "false");
+} else {
+  // Desktop, expandido por defecto (primera visita)
+  toggle?.setAttribute("aria-expanded", "true");
 }
+
+
+// =========================
+// Smooth scroll
+// =========================
+
+const smoothScrollTo = (target: HTMLElement, offset = 80) => {
+  const start = window.scrollY;
+  const end = target.getBoundingClientRect().top + window.scrollY - offset;
+  const distance = end - start;
+  const duration = 1100;
+
+  let startTime: number | null = null;
+
+  const easeInOut = (t: number) =>
+    t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  const animate = (currentTime: number) => {
+    if (startTime === null) startTime = currentTime;
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    window.scrollTo(0, start + distance * easeInOut(progress));
+    if (progress < 1) requestAnimationFrame(animate);
+  };
+
+  requestAnimationFrame(animate);
+};
 
 
 // =========================
@@ -438,42 +478,17 @@ if (!isMobile && sidebarHasBeenUsed) {
 // =========================
 
 toggle?.addEventListener("click", () => {
-
   if (!sidebar) return;
 
-
-  // Mobile
-
   if (isMobile) {
-
-    const isOpen =
-      sidebar.classList.toggle("mobile-open");
-
-    toggle.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
+    const isOpen = sidebar.classList.toggle("mobile-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
     return;
-
   }
 
-
-  // Desktop
-
-  const isCollapsed =
-    sidebar.classList.toggle("collapsed");
-
-  layout?.classList.toggle(
-    "collapsed",
-    isCollapsed
-  );
-
-  toggle.setAttribute(
-    "aria-expanded",
-    String(!isCollapsed)
-  );
-
+  const isCollapsed = sidebar.classList.toggle("collapsed");
+  layout?.classList.toggle("collapsed", isCollapsed);
+  toggle.setAttribute("aria-expanded", String(!isCollapsed));
 });
 
 
@@ -484,29 +499,16 @@ toggle?.addEventListener("click", () => {
 window.addEventListener(
   "scroll",
   () => {
-
-    if (!sidebar) return;
-
-    // Mobile no usa auto-collapse
-    if (isMobile) return;
-
+    if (!sidebar || isMobile) return;
     if (window.scrollY <= 20) return;
 
     if (!sidebar.classList.contains("collapsed")) {
-
       sidebar.classList.add("collapsed");
-
       layout?.classList.add("collapsed");
-
       toggle?.setAttribute("aria-expanded", "false");
-
     }
 
-    localStorage.setItem(
-      "sidebar-used",
-      "true"
-    );
-
+    localStorage.setItem("sidebar-used", "true");
   },
   { passive: true }
 );
@@ -519,42 +521,20 @@ window.addEventListener(
 const folderToggle = document.getElementById("folder-toggle");
 const folderChildren = document.getElementById("folder-children");
 
-
 const setFolderOpen = (open: boolean) => {
-
   folderChildren?.toggleAttribute("hidden", !open);
-
   folderToggle?.classList.toggle("collapsed", !open);
-
-  folderToggle?.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
-  localStorage.setItem(
-    "work-folder-open",
-    String(open)
-  );
-
+  folderToggle?.setAttribute("aria-expanded", String(open));
+  localStorage.setItem("work-folder-open", String(open));
 };
 
-
 if (folderToggle && folderChildren) {
-
-  const savedFolder =
-    localStorage.getItem("work-folder-open");
-
+  const savedFolder = localStorage.getItem("work-folder-open");
   setFolderOpen(savedFolder !== "false");
 
-
   folderToggle.addEventListener("click", () => {
-
-    setFolderOpen(
-      folderChildren.hasAttribute("hidden")
-    );
-
+    setFolderOpen(folderChildren.hasAttribute("hidden"));
   });
-
 }
 
 
@@ -565,161 +545,34 @@ if (folderToggle && folderChildren) {
 const workLinks = document.querySelectorAll('a[href$="#work"]');
 
 workLinks.forEach((workLink) => {
-
   workLink.addEventListener("click", (event) => {
-
     const target = document.getElementById("work");
 
-    // Estamos en Home
-
     if (target) {
-
       event.preventDefault();
-
-      const start = window.scrollY;
-      const offset = 80;
-
-      const end =
-        target.getBoundingClientRect().top +
-        window.scrollY -
-        offset;
-
-      const distance = end - start;
-      const duration = 1100;
-
-      let startTime: number | null = null;
-
-      const easeInOut = (t: number) => {
-
-        return t < 0.5
-          ? 2 * t * t
-          : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
-      };
-
-      const animateScroll = (currentTime: number) => {
-
-        if (startTime === null) {
-          startTime = currentTime;
-        }
-
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        window.scrollTo(
-          0,
-          start + distance * easeInOut(progress)
-        );
-
-        if (progress < 1) {
-          requestAnimationFrame(animateScroll);
-        }
-
-      };
-
-      requestAnimationFrame(animateScroll);
-
+      smoothScrollTo(target);
       return;
-
     }
 
-
-    // Estamos en otra página
-
     event.preventDefault();
-
-    sessionStorage.setItem(
-      "scroll-to-work",
-      "true"
-    );
-
+    sessionStorage.setItem("scroll-to-work", "true");
     const href = workLink.getAttribute("href");
-
     if (!href) return;
-
-    // Quitamos #work para evitar que el navegador
-    // salte directamente a la sección.
-
-    const homeUrl = href.split("#")[0];
-
-    window.location.href = homeUrl || "/";
-
+    window.location.href = href.split("#")[0] || "/";
   });
-
 });
 
 
-// Si venimos de otra página hacia Work
-
 window.addEventListener("load", () => {
-
-  const shouldScroll =
-    sessionStorage.getItem("scroll-to-work");
-
-
+  const shouldScroll = sessionStorage.getItem("scroll-to-work");
   if (!shouldScroll) return;
 
-
-  const target =
-    document.getElementById("work");
-
-
+  const target = document.getElementById("work");
   if (!target) return;
-
 
   sessionStorage.removeItem("scroll-to-work");
 
-
-  setTimeout(() => {
-
-    const start = window.scrollY;
-    const offset = 80;
-
-    const end =
-      target.getBoundingClientRect().top +
-      window.scrollY -
-      offset;
-
-    const distance = end - start;
-    const duration = 1100;
-
-    let startTime: number | null = null;
-
-
-    const easeInOut = (t: number) => {
-      return t < 0.5
-        ? 2 * t * t
-        : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    };
-
-
-    const animateScroll = (currentTime: number) => {
-
-      if (startTime === null) {
-        startTime = currentTime;
-      }
-
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-
-      window.scrollTo(
-        0,
-        start + distance * easeInOut(progress)
-      );
-
-
-      if (progress < 1) {
-        requestAnimationFrame(animateScroll);
-      }
-
-    };
-
-
-    requestAnimationFrame(animateScroll);
-
-  }, 100);
-
+  setTimeout(() => smoothScrollTo(target), 100);
 });
 
 </script>
