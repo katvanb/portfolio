@@ -1,24 +1,32 @@
 # Architecture & Conventions
 
 > Pásame este archivo al inicio de cada sesión de IA. Es el contexto persistente
-> del proyecto. Si algo cambia aquí, actualízalo.
+> del proyecto. Actualízalo al cerrar cada fase/lote.
+
+---
 
 ## Stack
-- Astro (minimal template)
-- TypeScript (interfaces `Props` para cada componente)
-- CSS scoped por componente + variables globales en `src/styles/tokens.css` y `src/styles/global.css`
+- Astro (minimal template) + TypeScript
+- CSS scoped por componente
+- Tokens globales en `src/styles/tokens.css` y `global.css`
 
 ## Estructura de carpetas
-- `src/components/layout/` → Topbar, Sidebar, Footer, Lightbox
-- `src/components/home/` → Hero, Work, Experience, Closing, ProjectCard
-- `src/components/case-studies/shared/` → 11 componentes compartidos (ver abajo)
-- `src/components/navigation/` → LanguageSelector, AccentPicker
-- `src/i18n/` → `en.ts`, `es.ts` (objetos de contenido tipados)
-- `src/layouts/BaseLayout.astro` → shell HTML, cursor custom, slot
-- `src/pages/index.astro`
-- `src/pages/work/` → case studies
-- `src/styles/tokens.css` → design tokens (`:root`, `[data-theme="dark"]`, `[data-accent="*"]`)
-- `src/styles/global.css` → reset, tipografía base, `.eyebrow`, `::selection`
+
+src/
+├── components/
+│ ├── layout/ → Topbar, Sidebar, Footer, Lightbox
+│ ├── home/ → Hero, Work, Experience, Closing, ProjectCard
+│ ├── case-studies/
+│ │ └── shared/ → 11 componentes compartidos (ver abajo)
+│ └── navigation/ → LanguageSelector, AccentPicker
+├── i18n/ → en.ts, es.ts, fr.ts
+├── layouts/BaseLayout.astro
+├── pages/
+│ ├── index.astro
+│ └── work/ → case studies
+└── styles/
+├── tokens.css
+└── global.css
 
 
 ## Convenciones de contenido
@@ -68,6 +76,11 @@
 - `--sidebar-width`, `--sidebar-expanded`, `--sidebar-collapsed`
 - `--topbar-height`, `--footer-height`
 
+## Utilidades globales (en `global.css`)
+- `.eyebrow` — overline / section label (naranja mono uppercase)
+- `.sr-only` — screen-reader-only (clipping accesible)
+- `.highlight-text` — texto enfatizado con color
+
 ## Tokens deprecados (back-compat, migrar progresivamente)
 - `--font-family-*` → usar `--font-*`
 - `--font-weight-*` → usar `--weight-*`
@@ -86,26 +99,26 @@
 - [x] **Fase B — Layout** — `Topbar` y `Sidebar` migrados; fixes a11y (`aria-expanded`), `isMobile` reactivo, `dvh`, `smoothScrollTo` extraído.
 - [x] **Fase B — Home** — `ProjectCard` migrado (`alt=""`, tokens, `--color-text-on-image`, `--padding-tag`).
 - [x] **Lote 1 — Shared** — `SectionHeading` (sin duplicación de `.eyebrow`), `Screenshot`, `Reflections`, `Impact`, `Contribution` (sin cambios).
-- [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados, **toggle "summary/long version" eliminado — era código muerto, ningún case study definía `summary`**). `Comparison` verificado + responsive 1 columna añadido en ≤768px.
+- [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados, **toggle "summary/long version" eliminado — era código muerto**). `Comparison` verificado + responsive 1 columna añadido en ≤768px.
+- [x] **Lote 3 — Shared** — `DataTable` (caption a11y + `--letter-spacing-label`), `FlowTable` (verificado sin cambios), `Index` (**`:focus-within` a11y, `prefers-reduced-motion`, resize throttled**, tokens en transitions/gap/line-height), `DocumentationTable` (verificado sin cambios).
 
 ### Pendientes
-- [ ] **Lote 3 — Shared complejos:** `Index.astro`, `DataTable.astro`, `FlowTable.astro`, `DocumentationTable.astro`
-- [ ] **Quote.astro re-pasada:** aplicar `--color-text-on-image`, `--padding-tag`, `--transition-*` (revisado antes de añadir esos tokens)
-- [ ] **Migrar `@import` de Google Fonts a `<link>` en `BaseLayout`** (rendimiento)
-- [ ] **Consolidar componentes duplicados** (ver abajo)
-- [ ] **Decidir `Comparison` en mobile:** ¿colapsar a 1 columna ≤768px o mantener 2? Confirmar antes de tocar.
+- [ ] **Quote.astro re-pasada:** aplicar `--color-text-on-image`, `--padding-tag`, `--transition-*` (revisado antes de añadir esos tokens).
+- [ ] **Migrar `@import` de Google Fonts a `<link>` en `BaseLayout`** (rendimiento).
+- [ ] **Consolidar componentes duplicados** (ver abajo).
 
-## Consolidadas pendientes (detectadas en Lotes 1 y 2)
+## Consolidadas pendientes (detectadas en Lotes 1, 2 y 3)
 
-### `TwoColumnList.astro` (candidato)
-Patrón idéntico en `Reflections.roadmap`, `Impact.evolution`, `Impact.pending`:
-- grid 2 columnas (`repeat(2, minmax(0, 1fr))`)
-- border-top en contenedor, border-bottom en cada `li`
-- padding `var(--padding-table-cell)`
-- font `--text-table` + `--line-height-small`
-- responsive a 1 columna en ≤768px
+### `TwoColumnList.astro` (candidato fuerte)
+Patrón idéntico en 4 sitios:
+- `Reflections.roadmap` (grid 2 cols, responsive 1 col)
+- `Impact.evolution` (grid 2 cols, responsive 1 col)
+- `Impact.pending` (grid 2 cols, responsive 1 col)
+- `FlowTable` (border-top + rows con padding-table-cell + border-bottom)
 
-**Props:** `items: string[]`, `columns?: 1 | 2` (default 2).
+Todos comparten: `border-top` + `padding: var(--padding-table-cell)` + `border-bottom` + `--text-table` + `--line-height-small` + responsive.
+
+**Props candidatas:** `items: string[]`, `columns?: 1 | 2` (default 2), `ordered?: boolean` (para `<ol>` vs `<ul>`).
 
 ### `SectionSubheading.astro` (candidato)
 Duplicado entre `Reflections.sub-title` e `Impact.sub-title`:
@@ -116,21 +129,21 @@ Duplicado entre `Reflections.sub-title` e `Impact.sub-title`:
 
 **Props:** `title: string`.
 
-### `.eyebrow` contextual (patrón común)
-En `SectionHeading.astro` y `CaseStudyHero.astro` ya está resuelto: se delega la tipografía a `global.css` y cada componente solo añade `display: block` + `margin-bottom`. **Si aparece otro componente que redefine `.eyebrow` completo, migrarlo a este patrón.**
-
-### Patrón "callout con borde de acento" (candidato)
+### `Callout.astro` (candidato)
 Duplicado entre `Impact.limitation` y `CaseStudyHero.nda-disclaimer`:
 - `padding: var(--padding-callout)`
 - `border-left: var(--border-callout) solid var(--color-accent)`
 - `border-radius: var(--radius-callout)`
 - `background: var(--color-bg-callout)`
 
-**Candidato a componente `Callout.astro`** con slot. No urgente.
+**Props:** `label?: string` + slot.
 
-**No consolidar hasta cerrar Lote 3.** Documentar aquí si aparece más duplicación.
+### `.eyebrow` contextual (patrón resuelto)
+En `SectionHeading.astro` y `CaseStudyHero.astro` se delega la tipografía a `global.css` y cada componente solo añade `display: block` + `margin-bottom`. **Si aparece otro componente que redefine `.eyebrow` completo, migrarlo a este patrón.**
 
-## Componentes del shared — inventario
+**No consolidar todavía.** Documentar si aparece más duplicación.
+
+## Componentes del shared — inventario final
 
 | Archivo | Estado |
 |---|---|
@@ -140,17 +153,18 @@ Duplicado entre `Impact.limitation` y `CaseStudyHero.nda-disclaimer`:
 | `Impact.astro` | ✅ Revisado (Lote 1) |
 | `Contribution.astro` | ✅ Revisado (Lote 1, sin cambios) |
 | `CaseStudyHero.astro` | ✅ Revisado (Lote 2) |
-| `Comparison.astro` | ✅ Revisado (Lote 2, sin cambios) |
-| `Quote.astro` | ⚠️ Revisado antes de nuevos tokens — re-pasar |
-| `Index.astro` | ⏳ Lote 3 |
-| `DataTable.astro` | ⏳ Lote 3 |
-| `FlowTable.astro` | ⏳ Lote 3 |
-| `DocumentationTable.astro` | ⏳ Lote 3 |
+| `Comparison.astro` | ✅ Revisado (Lote 2) |
+| `DataTable.astro` | ✅ Revisado (Lote 3) |
+| `FlowTable.astro` | ✅ Revisado (Lote 3) |
+| `DocumentationTable.astro` | ✅ Revisado (Lote 3) |
+| `Index.astro` | ✅ Revisado (Lote 3) |
+| `Quote.astro` | ⚠️ Pendiente re-pasada con nuevos tokens |
 
 ## Decisiones pendientes (requieren confirmación tuya)
 
-1. **`Comparison` en mobile:** ¿2 columnas o 1? (ver sección "Consolidadas pendientes").
-2. **`h1` en mobile de CaseStudyHero:** `font-size: 2rem` hardcoded. ¿Añadir token `--text-h1-mobile: 2rem` o dejar hardcoded hasta que haya más de un uso?
+1. **`h1` en mobile de CaseStudyHero:** `font-size: 2rem` hardcoded. ¿Añadir token `--text-h1-mobile: 2rem` o dejar hardcoded hasta que haya más de un uso?
+2. **`FlowTable` label `min-width: 180px`:** dejar hardcoded (decisión tomada en Lote 3) o convertir a token cuando aparezca segundo uso.
+3. **`Index` `font-size: 12px`:** dejar hardcoded (UI chrome único). Si aparece segundo uso, `--text-micro: 0.75rem`.
 
 ## Cómo trabajar con IA en este repo
 1. Al iniciar sesión, pega este `ARCHITECTURE.md` como contexto.
@@ -163,3 +177,4 @@ Duplicado entre `Impact.limitation` y `CaseStudyHero.nda-disclaimer`:
 - PowerShell 5.1 no soporta `&&`. Usar `;` o comandos separados.
 - PSReadLine antiguo crashea con Ctrl+V en sesiones largas. Usar clic derecho o actualizar a PSReadLine 2.3.5+.
 - Astro dev server: si `Another astro dev server is already running`, usar `npm run astro dev stop` antes de `npm run dev`.
+- `git grep` abre `less` como pager. Salir con `q`. Alternativa: `git --no-pager grep` o `Ctrl+Shift+F` en VS Code.
