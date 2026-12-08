@@ -2,6 +2,10 @@
 import SectionHeading from "../shared/SectionHeading.astro";
 import Screenshot from "../shared/Screenshot.astro";
 import Comparison from "../shared/Comparison.astro";
+import DemoViewer, {
+  type DemoViewerContent,
+  type DemoViewerItem,
+} from "../shared/DemoViewer.astro";
 
 type Item = string | { lead: string; text: string };
 
@@ -24,6 +28,17 @@ interface Props {
   negativeLabel: string;
   negative: Item[];
   screenshots: ScreenshotData[];
+
+  // OPCIONAL: solo la instancia de credit-distribution lo pasa.
+  // Si no viene, el bloque de demo no se renderiza.
+  demoViewer?: {
+    title: string;
+    tabs: {
+      realTimeConsumption: { label: string; description?: string };
+      subOrganizations:    { label: string; description?: string };
+    };
+  };
+  demoViewerContent?: DemoViewerContent;
 }
 
 const {
@@ -36,7 +51,31 @@ const {
   negativeLabel,
   negative,
   screenshots = [],
+  demoViewer,
+  demoViewerContent,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+
+// TOKEN: aspect controla la altura del frame. Ver punto "tamaño" abajo.
+const demos: DemoViewerItem[] = demoViewer
+  ? [
+      {
+        id: "real-time-consumption",
+        src: `${base}demos/demo-consumo-tiempo-real.html`,
+        kind: "web",
+        aspect: "16 / 9",
+        ...demoViewer.tabs.realTimeConsumption,
+      },
+      {
+        id: "sub-organizations",
+        src: `${base}demos/sub-organizaciones.html`,
+        kind: "web",
+        aspect: "16 / 10",
+        ...demoViewer.tabs.subOrganizations,
+      },
+    ]
+  : [];
 ---
 
 <section class="decision" id={id}>
@@ -54,9 +93,9 @@ const {
     negative={negative}
   />
 
-  <div class="screenshot-grid" data-lightbox-group={id}>
-    {
-      screenshots.map((screenshot) => (
+  {screenshots.length > 0 && (
+    <div class="screenshot-grid" data-lightbox-group={id}>
+      {screenshots.map((screenshot) => (
         <Screenshot
           id={screenshot.id}
           label={screenshot.label}
@@ -65,9 +104,19 @@ const {
           fullSrc={screenshot.fullSrc}
           padded={screenshot.padded}
         />
-      ))
-    }
-  </div>
+      ))}
+    </div>
+  )}
+
+  {demoViewer && demoViewerContent && (
+    <section class="demo-block">
+      <DemoViewer
+        content={demoViewerContent}
+        title={demoViewer.title}
+        demos={demos}
+      />
+    </section>
+  )}
 
 </section>
 
@@ -110,6 +159,16 @@ const {
 
 .screenshot-grid > :global(.screenshot) {
   margin: 0;
+}
+
+
+.demo-block {
+
+  margin-top: var(--section-spacing);
+
+  padding-top: var(--gap-elements);
+
+  border-top: 1px solid var(--color-border);
 }
 
 

@@ -1,0 +1,491 @@
+---
+// src/components/case-studies/shared/DemoViewer.astro
+//
+// Recibe `demos` como array. Internamente resuelve 3 modos:
+//   - length === 1                  → render directo, sin tabs
+//   - layout="tabs" + length > 1    → tabs, iframes no activos no cargan
+//   - layout="split" + length > 1   → ambos visibles en ≥768px, apilados en mobile
+//
+// Carga diferida: IntersectionObserver (rootMargin 300px) + on-tab-activation.
+// Los iframes NO se desmontan al cambiar de tab (hidden), preservan estado.
+
+export interface DemoViewerItem {
+  id: string;
+  label: string;
+  /** Ruta pública del HTML. Ej: '/demos/buscador.html' */
+  src: string;
+  kind?: 'web' | 'mobile';
+  description?: string;
+  /** Override de aspect-ratio. Ej: '4 / 3'. */
+  aspect?: string;
+}
+
+export interface DemoViewerContent {
+  ariaLabel: string;
+  tabsLabel: string;
+  loading: string;
+  externalLink: string;
+}
+
+interface Props {
+  content: DemoViewerContent;
+  demos: DemoViewerItem[];
+  layout?: 'tabs' | 'split';
+  title?: string;
+  class?: string;
+}
+
+const {
+  content,
+  demos,
+  layout = 'tabs',
+  title,
+  class: className = '',
+} = Astro.props;
+
+if (!demos.length) return;
+
+const isSingle = demos.length === 1;
+const isSplit = layout === 'split' && demos.length > 1;
+const showTabs = !isSingle && !isSplit;
+
+const aspectFor = (demo: DemoViewerItem): string =>
+  demo.aspect ?? (demo.kind === 'mobile' ? '9 / 19.5' : '16 / 10');
+
+const displayUrlFor = (src: string): string =>
+  src.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+// ID único por instancia: permite múltiples DemoViewer en una misma página.
+const uid = `dv-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<section
+  class:list={['demo-viewer', className]}
+  data-demo-viewer
+  data-layout={layout}
+  aria-label={title ?? content.ariaLabel}
+>
+  {(title || showTabs) && (
+    <header class="demo-viewer__header">
+      {title && <h3 class="demo-viewer__title">{title}</h3>}
+      {showTabs && (
+        <div class="demo-viewer__tabs" role="tablist" aria-label={content.tabsLabel}>
+          {demos.map((demo, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${uid}-${demo.id}`}
+              class:list={['demo-viewer__tab', { 'is-active': i === 0 }]}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${uid}-${demo.id}`}
+              tabindex={i === 0 ? 0 : -1}
+              data-tab={demo.id}
+            >
+              {demo.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </header>
+  )}
+
+  <div class:list={['demo-viewer__body', { 'demo-viewer__body--split': isSplit }]}>
+    {demos.map((demo, i) => {
+      const kind = demo.kind ?? 'web';
+      const isVisible = isSingle || isSplit || i === 0;
+
+      return (
+        <div
+          class="demo-viewer__panel"
+          id={`panel-${uid}-${demo.id}`}
+          role={showTabs ? 'tabpanel' : undefined}
+          aria-labelledby={showTabs ? `tab-${uid}-${demo.id}` : undefined}
+          data-panel={demo.id}
+          hidden={!isVisible}
+        >
+          <div class:list={['demo-viewer__frame', `demo-viewer__frame--${kind}`]}>
+            {kind === 'web' && (
+              <div class="demo-viewer__browser" aria-hidden="true">
+                <span class="demo-viewer__dot demo-viewer__dot--r" />
+                <span class="demo-viewer__dot demo-viewer__dot--y" />
+                <span class="demo-viewer__dot demo-viewer__dot--g" />
+                <span class="demo-viewer__url">{displayUrlFor(demo.src)}</span>
+              </div>
+            )}
+
+            <div
+              class:list={['demo-viewer__viewport', `demo-viewer__viewport--${kind}`]}
+              style={`--dv-aspect: ${aspectFor(demo)};`}
+            >
+              <div class="demo-viewer__placeholder">{content.loading}</div>
+              <iframe
+                data-iframe={demo.id}
+                title={demo.label}
+                loading="lazy"
+                src="about:blank"
+                data-src={demo.src}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+                allow="clipboard-write; fullscreen"
+              />
+            </div>
+          </div>
+
+          <div class="demo-viewer__footer">
+            {demo.description && (
+              <p class="demo-viewer__description">{demo.description}</p>
+            )}
+            <a
+              href={demo.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="demo-viewer__external"
+            >
+              {content.externalLink} ↗
+            </a>
+          </div>
+          
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .demo-viewer {
+    width: 100%;
+    color: var(--color-text-primary);
+  }
+
+  /* ── Cabecera ───────────────────────────────────────────── */
+
+  .demo-viewer__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-elements);
+    margin-bottom: var(--gap-elements);
+  }
+
+  .demo-viewer__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-subheading);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-height-h3);
+    letter-spacing: var(--letter-spacing-h3);
+    color: var(--color-text-primary);
+  }
+
+  /* ── Tabs (segmented control) ───────────────────────────── */
+
+  .demo-viewer__tabs {
+    display: inline-flex;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .demo-viewer__tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: var(--space-xs) var(--space-md);
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: var(--line-height-label);
+    letter-spacing: var(--letter-spacing-label);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      background var(--transition-fast);
+  }
+
+  .demo-viewer__tab:hover:not(.is-active) {
+    color: var(--color-text-primary);
+  }
+
+  .demo-viewer__tab.is-active {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .demo-viewer__tab:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Cuerpo ─────────────────────────────────────────────── */
+
+  .demo-viewer__body {
+    display: block;
+  }
+
+  .demo-viewer__body--split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-cards);
+  }
+
+  @media (min-width: 768px) {
+    .demo-viewer__body--split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ── Marco ──────────────────────────────────────────────── */
+
+  .demo-viewer__frame {
+    overflow: hidden;
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image-lg);
+  }
+
+  .demo-viewer__frame--mobile {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: var(--radius-image-lg);
+    border: var(--space-sm) solid var(--color-chrome);
+    background: var(--color-chrome);
+  }
+
+  /* ── Chrome del navegador (solo kind="web") ─────────────── */
+
+  .demo-viewer__browser {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .demo-viewer__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+
+  .demo-viewer__dot--r { background: #ef4444; }
+  .demo-viewer__dot--y { background: #f59e0b; }
+  .demo-viewer__dot--g { background: #22c55e; }
+
+  .demo-viewer__url {
+    flex: 1;
+    margin-left: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── Viewport + iframe ──────────────────────────────────── */
+
+  .demo-viewer__viewport {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg-secondary);
+    aspect-ratio: var(--dv-aspect);
+  }
+
+  .demo-viewer__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-md);
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--color-text-muted);
+  }
+
+  .demo-viewer__viewport iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--color-bg-primary);
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+  }
+
+  .demo-viewer__viewport.is-loaded iframe {
+    opacity: 1;
+  }
+
+  .demo-viewer__viewport.is-loaded .demo-viewer__placeholder {
+    display: none;
+  }
+
+  /* ── Pie: link externo + descripción ────────────────────── */
+
+  .demo-viewer__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-elements);
+  margin-top: var(--space-sm);
+}
+
+.demo-viewer__external {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.demo-viewer__external:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.demo-viewer__external:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.demo-viewer__description {
+  margin: 0;  /* ← antes tenía var(--space-sm) 0 0 */
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-body);
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-viewer__tab,
+    .demo-viewer__viewport iframe,
+    .demo-viewer__external {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Bundled por Astro (una sola vez por página). Soporta múltiples
+  // instancias en el mismo documento y View Transitions vía astro:page-load.
+
+  function initDemoViewer(root: HTMLElement) {
+    if (root.dataset.dvInit === 'true') return;
+    root.dataset.dvInit = 'true';
+
+    const layout = root.dataset.layout ?? 'tabs';
+    const tabs = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('.demo-viewer__tab')
+    );
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>('.demo-viewer__panel')
+    );
+
+    const isSingle = tabs.length === 0;
+    const isSplit = layout === 'split' && panels.length > 1;
+
+    let activeId = tabs[0]?.dataset.tab ?? panels[0]?.dataset.panel ?? '';
+    const loaded = new Set<string>();
+
+    function loadDemo(id: string): void {
+      if (!id || loaded.has(id)) return;
+      const iframe = root.querySelector<HTMLIFrameElement>(
+        `iframe[data-iframe="${CSS.escape(id)}"]`
+      );
+      if (!iframe) return;
+      const viewport = iframe.closest<HTMLElement>('.demo-viewer__viewport');
+
+      iframe.addEventListener(
+        'load',
+        () => viewport?.classList.add('is-loaded'),
+        { once: true }
+      );
+
+      const src = iframe.dataset.src;
+      if (src) iframe.src = src;
+      loaded.add(id);
+    }
+
+    function ensureVisibleLoaded(): void {
+      if (isSingle || isSplit) {
+        panels.forEach((panel) => {
+          const id = panel.dataset.panel;
+          if (id) loadDemo(id);
+        });
+      } else {
+        loadDemo(activeId);
+      }
+    }
+
+    function setActive(id: string): void {
+      activeId = id;
+      tabs.forEach((tab) => {
+        const on = tab.dataset.tab === id;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = isSingle || isSplit ? false : panel.dataset.panel !== id;
+      });
+      loadDemo(id);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.tab;
+        if (id) setActive(id);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const i = tabs.indexOf(tab);
+        const next =
+          tabs[(i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        const nextId = next.dataset.tab;
+        if (nextId) {
+          setActive(nextId);
+          next.focus();
+        }
+      });
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          ensureVisibleLoaded();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(root);
+  }
+
+  function initAllDemoViewers(): void {
+    document
+      .querySelectorAll<HTMLElement>('[data-demo-viewer]')
+      .forEach(initDemoViewer);
+  }
+
+  initAllDemoViewers();
+  document.addEventListener('astro:page-load', initAllDemoViewers);
+</script>

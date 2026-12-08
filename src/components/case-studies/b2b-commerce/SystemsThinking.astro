@@ -3,6 +3,10 @@ import FlowTable from "../shared/FlowTable.astro";
 import DocumentationTable from "../shared/DocumentationTable.astro";
 import SectionHeading from "../shared/SectionHeading.astro";
 import Screenshot from "../shared/Screenshot.astro";
+import DemoViewer, {
+  type DemoViewerContent,
+  type DemoViewerItem,
+} from "../shared/DemoViewer.astro";
 
 interface Props {
   eyebrows: string[];
@@ -26,14 +30,21 @@ interface Props {
     stat: { value: string; label: string };
     chain: string[];
   };
-  search: {
+  demoViewer: {
     title: string;
-    hint: string;
-    cta: string;
+    single: { label: string; description?: string };
   };
+  demoViewerContent: DemoViewerContent;
 }
 
-const { eyebrows, model, pdp, orders, search } = Astro.props;
+const {
+  eyebrows,
+  model,
+  pdp,
+  orders,
+  demoViewer,
+  demoViewerContent,
+} = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 
@@ -43,163 +54,87 @@ const pdpImagePaths = [
   `${base}images/case-studies/b2b-commerce/2x/PDP%203%20-%20Variants.jpg`,
   `${base}images/case-studies/b2b-commerce/2x/PDP%204%20-%20Family%20Products.jpg`,
 ];
+
+// ── Demo(s) de la Key Decision 4 ──
+// Mismo patrón que pdpImagePaths: las rutas viven en el componente,
+// los textos traducidos vienen del bloque demoViewer del i18n.
+const demos: DemoViewerItem[] = [
+  {
+    id: "buscador",
+    src: `${base}demos/buscador-inteligente-laboratorio.html`,
+    kind: "web",
+    aspect: "4 / 3",
+    ...demoViewer.single,
+  },
+];
 ---
 
 <div class="systems" id="systems">
 
   <section class="decision-block" id="key-decision-1">
-
-    <SectionHeading
-      eyebrow={eyebrows[0]}
-      title={model.title}
-    />
-
-    <p class="block-text">
-      {model.text}
-    </p>
-
+    <SectionHeading eyebrow={eyebrows[0]} title={model.title} />
+    <p class="block-text">{model.text}</p>
     <div class="decision-row">
-
       <div class="diagram-panel">
-
         <div class="diagram">
-          {
-            model.chain.map((node, index) => (
-              <>
-                <span class="diagram-node">{node}</span>
-                {index < model.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">↓</span>}
-              </>
-            ))
-          }
+          {model.chain.map((node, index) => (
+            <>
+              <span class="diagram-node">{node}</span>
+              {index < model.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">↓</span>}
+            </>
+          ))}
         </div>
-
       </div>
-
-      <FlowTable
-        title={model.tableTitle}
-        rows={model.rows.map((text) => ({ text }))}
-      />
-
+      <FlowTable title={model.tableTitle} rows={model.rows.map((text) => ({ text }))} />
     </div>
-
   </section>
 
   <section class="decision-block" id="key-decision-2">
-
-    <SectionHeading
-      eyebrow={eyebrows[1]}
-      title={pdp.title}
-    />
-
+    <SectionHeading eyebrow={eyebrows[1]} title={pdp.title} />
     <div class="screenshot-grid" data-lightbox-group="pdp">
-      {
-        pdp.images.map((label, index) => (
-          <Screenshot
-            label={label}
-            src={pdpImagePaths[index]}
-          />
-        ))
-      }
+      {pdp.images.map((label, index) => (
+        <Screenshot label={label} src={pdpImagePaths[index]} />
+      ))}
     </div>
-
     <div class="decision-row">
-
       <div class="table-block">
-
-        <h3 class="sub-title">
-          {pdp.branchesTitle}
-        </h3>
-
-        <DocumentationTable
-          docs={pdp.branches.map((text) => ({ text }))}
-        />
-
+        <h3 class="sub-title">{pdp.branchesTitle}</h3>
+        <DocumentationTable docs={pdp.branches.map((text) => ({ text }))} />
       </div>
-
       <div class="table-block">
-
-        <h3 class="sub-title">
-          {pdp.affectsTitle}
-        </h3>
-
-        <DocumentationTable
-          docs={pdp.affects.map(({ label, text }) => ({ title: label, text }))}
-        />
-
+        <h3 class="sub-title">{pdp.affectsTitle}</h3>
+        <DocumentationTable docs={pdp.affects.map(({ label, text }) => ({ title: label, text }))} />
       </div>
-
     </div>
-
   </section>
 
   <section class="decision-block" id="key-decision-3">
-
     <div class="decision-row">
-
       <div class="decision-heading">
-
-        <SectionHeading
-          eyebrow={eyebrows[2]}
-          title={orders.title}
-        />
-
+        <SectionHeading eyebrow={eyebrows[2]} title={orders.title} />
       </div>
-
       <div class="stat-callout">
-
-        <span class="stat-value">
-          {orders.stat.value}
-        </span>
-
-        <p class="stat-text">
-          {orders.stat.label}
-        </p>
-
+        <span class="stat-value">{orders.stat.value}</span>
+        <p class="stat-text">{orders.stat.label}</p>
       </div>
-
     </div>
-
     <div class="diagram-panel">
-
       <div class="diagram diagram-horizontal">
-        {
-          orders.chain.map((node, index) => (
-            <>
-              <span class="diagram-node">{node}</span>
-              {index < orders.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">→</span>}
-            </>
-          ))
-        }
+        {orders.chain.map((node, index) => (
+          <>
+            <span class="diagram-node">{node}</span>
+            {index < orders.chain.length - 1 && <span class="diagram-arrow" aria-hidden="true">→</span>}
+          </>
+        ))}
       </div>
-
     </div>
-
   </section>
 
   <section class="decision-block" id="key-decision-4">
-
-    <SectionHeading
-      eyebrow={eyebrows[3]}
-      title={search.title}
-    />
-
-    <div class="prototype-actions">
-
-      <p class="prototype-hint">
-        {search.hint}
-      </p>
-
-      <a
-        class="prototype-button"
-        href={`${base}Prototipos/buscador-inteligente-laboratorio.html`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {search.cta}
-      </a>
-
+    <SectionHeading eyebrow={eyebrows[3]} title={demoViewer.title} />
+    <div class="demo-wrapper">
+      <DemoViewer content={demoViewerContent} demos={demos} />
     </div>
-
   </section>
 
 </div>
@@ -439,76 +374,6 @@ const pdpImagePaths = [
 }
 
 
-.prototype-actions {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: var(--gap-elements);
-
-  margin-top: var(--gap-elements);
-
-  padding: var(--padding-callout);
-
-  border: 1px solid var(--color-border);
-
-  border-radius: var(--radius-callout);
-
-  background: var(--color-bg-callout);
-}
-
-
-.prototype-hint {
-
-  margin: 0;
-
-  color: var(--color-text-secondary);
-
-  font-size: var(--text-table);
-
-  line-height: var(--line-height-small);
-}
-
-
-.prototype-button {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  flex-shrink: 0;
-
-  padding: var(--space-xs) var(--space-sm);
-
-  border-radius: var(--radius-sm);
-
-  background: var(--color-accent);
-
-  color: var(--color-bg-primary);
-
-  font-family: var(--font-body);
-
-  font-size: var(--text-label);
-
-  font-weight: var(--weight-medium);
-
-  line-height: var(--line-height-label);
-
-  text-decoration: none;
-
-  transition: opacity .2s ease;
-}
-
-
-.prototype-button:hover {
-
-  opacity: .85;
-}
-
-
 @media (max-width: 768px) {
 
   .decision-row,
@@ -524,15 +389,6 @@ const pdpImagePaths = [
     flex-direction: column;
 
     gap: var(--space-xs);
-
-  }
-
-
-  .prototype-actions {
-
-    align-items: flex-start;
-
-    flex-direction: column;
 
   }
 

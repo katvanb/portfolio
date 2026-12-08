@@ -141,6 +141,14 @@ const es = {
     readingTimeSuffix: "min de lectura",
     sectionsAriaLabel: "Secciones del caso de estudio",
   },
+  components: {
+    demoViewer: {
+      ariaLabel: 'Demo interactivo',
+      tabsLabel: 'Demos disponibles',
+      loading: 'La demo cargará mientras haces scroll',
+      externalLink: 'Abrir en una nueva pestaña',
+    },
+  },
   credentialPlatform: {
     hero: {
       tag: "PLATAFORMA DE CREDENCIALES · SECTOR EDUCATIVO Y CORPORATIVO",
@@ -348,16 +356,6 @@ const es = {
       negative: [
         "Deducir créditos al instante confundía a los administradores.",
         "Difícil de seguir la asignación de presupuesto entre sub-organizaciones."
-      ],
-      screenshots: [
-        {
-          id: "",
-          label: "Modal de distribución de créditos",
-        },
-        {
-          id: "",
-          label: "Comportamiento de consumo de créditos",
-        }
       ]
     },
 
@@ -566,6 +564,20 @@ const es = {
         "Detectar y documentar la deuda de producto generada por funcionalidades añadidas sin visión sistémica."
       ]
     },
+
+    demoViewer: {
+      title: "Velo en acción",
+      tabs: {
+        realTimeConsumption: {
+          label: "Consumo en tiempo real",
+          description: "Mirá cómo se consumen los créditos en tiempo real entre sub-organizaciones."
+        },
+        subOrganizations: {
+          label: "Sub-organizaciones",
+          description: "Gestioná los créditos de sub-organizaciones."
+        }
+      }
+    },
   },
   b2bCommerce: {
     hero: {
@@ -727,11 +739,6 @@ const es = {
         },
         chain: ["ORDEN", "NOTA DE ENTREGA", "LÍNEA"]
       },
-      search: {
-        title: "La búsqueda como herramienta de trabajo",
-        hint: "¿Quieres probar el prototipo? Ábrelo en una pestaña nueva.",
-        cta: "Probar el prototipo"
-      }
     },
 
     execution: {
@@ -835,6 +842,14 @@ const es = {
         "Recogí feedback post-lanzamiento tras cada despliegue para iterar con uso real.",
         "Dejé una hoja de ruta clara para trabajo futuro: analítica de producto, permisos avanzados de contactos, flujos de devoluciones/incidencias y aprobaciones automáticas de cotizaciones."
       ]
+    },
+
+    demoViewer: {
+      title: "Barra de búsqueda como herramienta de trabajo",
+      single: {
+        label: "Prototipo de búsqueda",
+        description: "Intenta combinando una consulta con filtros, SKU, marca o categoría."
+      }
     },
   },
 

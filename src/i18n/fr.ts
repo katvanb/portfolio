@@ -141,6 +141,14 @@ const fr = {
     readingTimeSuffix: "min de lecture",
     sectionsAriaLabel: "Sections de l'étude de cas",
   },
+  components: {
+    demoViewer: {
+      ariaLabel: 'Démo interactive',
+      tabsLabel: 'Démos disponibles',
+      loading: 'La démo se chargera au défilement',
+      externalLink: 'Ouvrir dans un nouvel onglet',
+    },
+  },
   credentialPlatform: {
     hero: {
       tag: "PLATEFORME DE CERTIFICATS · SECTEUR ÉDUCATION ET ENTREPRISE",
@@ -348,16 +356,6 @@ const fr = {
       negative: [
         "Déduire les crédits instantanément déroutait les administrateurs.",
         "Difficile de suivre la répartition du budget entre les sous-organisations."
-      ],
-      screenshots: [
-        {
-          id: "",
-          label: "Modale de distribution des crédits",
-        },
-        {
-          id: "",
-          label: "Comportement de consommation des crédits",
-        }
       ]
     },
 
@@ -566,6 +564,20 @@ const fr = {
         "Détecter et documenter la dette produit générée par des fonctionnalités ajoutées sans vision systémique."
       ]
     },
+
+    demoViewer: {
+      title: "Voir en action",
+      tabs: {
+        realTimeConsumption: {
+          label: "Consommation en temps réel",
+          description: "Suivez en temps réel la consommation des crédits entre les sous-organisations."
+        },
+        subOrganizations: {
+          label: "Sous-organisations",
+          description: "Gérer les crédits des sous-organisations"
+        }
+      }
+    },
   },
   b2bCommerce: {
     hero: {
@@ -727,11 +739,6 @@ const fr = {
         },
         chain: ["COMMANDE", "BON DE LIVRAISON", "LIGNE"]
       },
-      search: {
-        title: "La recherche comme outil de travail",
-        hint: "Vous voulez essayer le prototype ? Ouvrez-le dans un nouvel onglet.",
-        cta: "Essayer le prototype"
-      }
     },
 
     execution: {
@@ -835,6 +842,14 @@ const fr = {
         "J'ai recueilli les retours après chaque déploiement pour itérer avec l'usage réel.",
         "J'ai laissé une feuille de route claire pour la suite : analytics produit, permissions avancées des contacts, flux de retours/incidents et approbations automatisées des devis."
       ]
+    },
+
+    demoViewer: {
+      title: "La barre de recherche comme outil de travail",
+      single: {
+        label: "Prototype de recherche",
+        description: "Essayez de combiner une requête avec des filtres, une référence (SKU), une marque ou une catégorie."
+      }
     },
   },
 

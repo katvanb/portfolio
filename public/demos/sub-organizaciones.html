@@ -210,7 +210,10 @@
     transition: opacity .25s var(--ease), transform .25s var(--ease);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  .toast svg { color: var(--accent); }
+  .toast svg { color: var(--accent); flex: none; }
+  .toast .t-info { display: none; color: #A5B4FC; }
+  .toast.info .t-info { display: block; }
+  .toast.info .t-ok { display: none; }
 
   :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   .edit-line input:focus-visible { outline: none; }
@@ -218,10 +221,66 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-  @media (max-width: 640px) {
-    body { padding: 16px 10px 48px; }
+  /* Touch screens: no hover, so the pencil is always fully visible */
+  @media (hover: none) { .edit-btn { opacity: 1; } }
+
+  /* ---------- Mobile: each row becomes a card ---------- */
+  @media (max-width: 759px) {
+    body { padding: 16px 12px 96px; }
     .card { padding: 18px 14px; }
-    .head-actions { width: 100%; justify-content: space-between; }
+    .card-head { margin-bottom: 16px; gap: 12px; }
+    .head-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+    .pool { width: 100%; white-space: nowrap; border-radius: 10px; padding: 8px 12px 8px 8px; }
+    .link-btn { align-self: flex-start; }
+    .link-btn { padding: 8px 4px; }
+
+    .table-scroll { overflow: visible; border-radius: 0; }
+    table { min-width: 0; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody { display: grid; gap: 10px; }
+    tbody tr {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name menu" "status users" "usage usage" "credits credits";
+      gap: 6px 12px; padding: 12px 10px 12px 14px;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    tbody tr:hover { background: transparent; }
+    tbody tr.editing { background: #FAFAFB; border-color: var(--accent-strong); }
+    tbody td { padding: 0; border: 0; }
+    tbody td:first-child { padding-left: 0; grid-area: name; font-size: 15px; font-weight: 600; align-self: center; }
+    tbody td:last-child { padding-right: 0; grid-area: menu; }
+    td.c-status { grid-area: status; }
+    td.c-users { grid-area: users; font-size: 12.5px; color: var(--muted); padding-right: 4px; }
+    td.c-users > div { justify-content: flex-end; }
+    td.c-users > div::before { content: "Usuarios"; margin-right: 6px; }
+    td.c-users > div { color: var(--text); }
+    td.c-users > div::before { color: var(--muted); }
+    td[data-usage] { grid-area: usage; }
+    td.credits-cell {
+      grid-area: credits; width: auto;
+      border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; padding-right: 4px;
+    }
+    td.credits-cell::before { content: "Créditos asignados"; display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+    .seg { flex: 1; max-width: 240px; }
+    .seg span { flex: 1; width: auto; height: 18px; }
+    .status { font-size: 13px; }
+
+    .icon-btn { width: 40px; height: 40px; }
+    .credits-view { width: 100%; height: 40px; }
+    .credits-view .num { font-size: 16px; font-weight: 600; }
+    .edit-btn { opacity: 1; border: 1px solid var(--border); }
+    .credits-edit { width: 100%; }
+    .edit-line { gap: 4px; }
+    .edit-line input { font-size: 16px; padding: 6px 0; }
+    .confirm-btn:not(:disabled) { background: var(--accent-soft); }
+    .hint { font-size: 12.5px; }
+
+    .menu { top: 42px; }
+    .menu button { padding: 12px; font-size: 14px; }
+
+    .toast { left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateY(20px); }
+    .toast.show { transform: none; }
   }
 </style>
 </head>
@@ -243,7 +302,7 @@
           </span>
           <span><strong id="poolAvailable">200</strong> disponibles <span class="pool-total">· <span id="poolAssigned">800</span>/1000 asignados</span></span>
         </div>
-        <button class="link-btn" type="button" id="createBtn" title="No incluido en este prototipo">
+        <button class="link-btn" type="button" id="createBtn" title="Disponible en la versión completa">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Crear sub-organización
         </button>
@@ -269,7 +328,8 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <svg class="t-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <svg class="t-info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
   <span id="toastText"></span>
 </div>
 
@@ -363,10 +423,10 @@
 
     return `<tr data-id="${o.id}" class="${isEditing ? "editing" : ""}">
       <td>${o.name}</td>
-      <td class="num"><div style="height:26px;display:flex;align-items:center">${o.users}</div></td>
+      <td class="num c-users"><div style="height:26px;display:flex;align-items:center">${o.users}</div></td>
       <td class="credits-cell">${credits}</td>
       <td data-usage>${barHTML(o.used, o.assigned)}</td>
-      <td><span class="status" data-status data-s="${status.key}">${status.label}</span></td>
+      <td class="c-status"><span class="status" data-status data-s="${status.key}">${status.label}</span></td>
       <td><div class="menu-wrap">
         <button class="icon-btn" type="button" data-menu aria-haspopup="menu" aria-expanded="${openMenuId === o.id}" aria-label="Acciones de ${o.name}">${icons.dots}</button>
         ${menu}
@@ -460,12 +520,13 @@
   }
 
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, kind = "ok") {
+    document.getElementById("toast").classList.toggle("info", kind === "info");
     const t = document.getElementById("toast");
     document.getElementById("toastText").textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => t.classList.remove("show"), kind === "info" ? 4200 : 2600);
   }
 
   /* ---------- Events ---------- */
@@ -486,7 +547,7 @@
       const org = orgs.find(o => o.id === id);
       openMenuId = null;
       render();
-      toast(`${action}: ${org.name} (prototipo)`);
+      toast(`“${action}” llegará en la versión completa. En esta demo puedes probar la edición de créditos.`, "info");
     } else if (e.target.closest("[data-menu]")) {
       e.stopPropagation();
       openMenuId = openMenuId === id ? null : id;
@@ -516,7 +577,7 @@
   });
 
   document.getElementById("createBtn").addEventListener("click", () => {
-    toast("Crear sub-organización no forma parte de este prototipo.");
+    toast("“Crear sub-organización” llegará en la versión completa. En esta demo puedes probar la edición de créditos.", "info");
   });
 
   render();

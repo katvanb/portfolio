@@ -103,6 +103,7 @@ src/
 - [x] **Lote 3 — Shared** — `DataTable` (caption a11y + `--letter-spacing-label`), `FlowTable` (verificado sin cambios), `Index` (**`:focus-within` a11y, `prefers-reduced-motion`, resize throttled**, tokens en transitions/gap/line-height), `DocumentationTable` (verificado sin cambios).
 - [x] **Fase C — Rendimiento** — Google Fonts migrado de `@import` en CSS a `<link preconnect>` en `BaseLayout`. Elimina el waterfall CSS→fuentes.
 - [x] **Lote 3 — Shared** — `DataTable` (...), `FlowTable` (...), `Index` (...), `DocumentationTable` (...), `Quote` (re-pasada, sin cambios funcionales). **Los 11 shared cerrados.**
+- [x] **Lote 4 — Shared** — `DemoViewer` (mode-resolver single/tabs/split, carga diferida por IntersectionObserver + activación de tab, iframes persistentes, a11y tablist, `prefers-reduced-motion`, tokens canónicos, texto vía `content`). Integrado en case studies con demos en `public/demos/`.
 
 
 ### Pendientes
