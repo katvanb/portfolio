@@ -49,6 +49,9 @@
   --color-check: #16A34A;
   --color-cross: #DC2626;
 
+  /* texto sobre imágenes/gradientes, constante en ambos temas */
+  --color-text-on-image: #F9F9FB;
+
 
   /* ========================================
      Accent palette
@@ -165,6 +168,7 @@
   /* Component paddings */
   --padding-callout: 12px 8px;
   --padding-table-cell: 8px 8px;
+  --padding-tag: 4px 8px;
 
 
   /* ========================================
@@ -197,6 +201,13 @@
 
   --topbar-height: 56px;
   --footer-height: 64px;
+
+
+   /* ========================================
+     Motion
+  ======================================== */
+  --transition-fast: .2s ease;
+  --transition-slow: .5s ease;
 
 }
 
