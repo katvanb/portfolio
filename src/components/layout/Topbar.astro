@@ -116,300 +116,185 @@ const ActiveIcon = activeFile.endsWith(".md") ? FileText : FileCode2;
 <style>
 
 .topbar {
-
   position: fixed;
-
   top: 0;
   left: 0;
   right: 0;
-
   height: var(--topbar-height);
-
   display: flex;
-
   align-items: flex-end;
   justify-content: space-between;
-
   gap: var(--space-sm);
-
   padding: 0 24px;
-
   background: var(--color-chrome);
-
   z-index: 300;
-
 }
 
 
 .topbar::after {
-
   content: "";
-
   position: absolute;
-
   left: var(--current-sidebar, var(--sidebar-width));
   right: 0;
   bottom: 0;
-
   height: 1px;
-
   background: var(--color-border);
-
 }
 
 
 .topbar-left {
-
   display: flex;
-
   align-items: center;
-
   height: 46px;
-
   gap: 10px;
-
   min-width: 0;
-
 }
 
 
 .identity {
-
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   min-width: 0;
-
 }
 
 
 .avatar {
-
   width: 40px;
   height: 40px;
-
   flex-shrink: 0;
-
   border: 1px solid var(--color-border);
-
   border-radius: var(--radius-avatar);
-
   overflow: hidden;
-
 }
 
 
 .avatar img {
-
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-
 }
 
 
 .name {
-
   font-family: var(--font-body);
-
-  font-size: 16px;
-
+  font-size: var(--text-body);
   font-weight: var(--weight-medium);
-
-  line-height: 1.2;
-
+  line-height: var(--line-height-label);
   color: var(--color-text-secondary);
-
   white-space: nowrap;
-
   overflow: hidden;
-
   text-overflow: ellipsis;
-
 }
 
 
 .panel-toggle,
 .icon-button {
-
   width: 32px;
   height: 32px;
-
   display: grid;
-
   place-items: center;
-
   padding: 0;
-
   background: transparent;
-
   border: 1px solid var(--color-border);
-
-  border-radius: 8px;
-
+  border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
-
   cursor: pointer;
-
   transition:
-    background .2s ease,
-    color .2s ease;
-
+    background var(--transition-fast),
+    color var(--transition-fast);
 }
 
 
 .panel-toggle:hover,
 .icon-button:hover {
-
   background: var(--color-bg-primary);
-
   color: var(--color-text-primary);
-
 }
 
 
 .file-pill {
-
   display: inline-flex;
-
   align-items: center;
-
   gap: 10px;
-
   box-sizing: border-box;
-
   position: absolute;
-
   left: var(--current-sidebar, var(--sidebar-width));
-
   top: auto;
-
   bottom: 0;
-
   transform: none;
-
   height: 45px;
-
-  padding: 0px 8px 0;
-
+  padding: 0 var(--space-xs) 0;
   border-radius: 10px 10px 0 0;
-
   background: var(--color-bg-primary);
-
   border: 1px solid var(--color-border);
-
   border-bottom: none;
-
   border-left: none;
-
   font-family: var(--font-display);
-
-  font-size: 1rem;
-
+  font-size: var(--text-body);
   text-transform: lowercase;
-
-  line-height: 1.2;
-
+  line-height: var(--line-height-label);
   color: var(--color-text-secondary);
-
   white-space: nowrap;
-
   z-index: 1;
-
 }
 
 
 .file-pill svg {
-
   flex-shrink: 0;
-
 }
 
 
 .topbar-right {
-
   display: flex;
-
   align-items: center;
-
   height: 46px;
-
   gap: 10px;
-
 }
 
 
 #theme-sun {
-
   display: none;
-
 }
 
 
 :global(.layout.collapsed) .identity {
-
   display: none;
-
 }
 
 
 :global(.layout.collapsed) .file-pill {
-
   position: static;
-
   left: auto;
-
   top: auto;
-
   bottom: auto;
-
   transform: none;
-
   align-self: center;
-
 }
 
 
 @media (max-width: 768px) {
 
   .topbar {
-
     padding: 0 16px;
-
     gap: 8px;
-
   }
 
 
   .identity {
-
     display: none;
-
   }
 
 
   .file-pill {
-
     position: static;
-
     left: auto;
-
     top: auto;
-
     bottom: auto;
-
     transform: none;
-
     align-self: center;
-
     margin-left: 12px;
-
   }
 
 }
@@ -418,19 +303,14 @@ const ActiveIcon = activeFile.endsWith(".md") ? FileText : FileCode2;
 @media (max-width: 640px) {
 
   .file-pill {
-
     gap: 8px;
-
-    font-size: 14px;
-
+    font-size: var(--text-table);
   }
 
 
   .file-pill svg {
-
     width: 18px;
     height: 18px;
-
   }
 
 }
