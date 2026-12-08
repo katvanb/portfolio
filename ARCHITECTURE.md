@@ -86,15 +86,16 @@
 - [x] **Fase B — Layout** — `Topbar` y `Sidebar` migrados; fixes a11y (`aria-expanded`), `isMobile` reactivo, `dvh`, `smoothScrollTo` extraído.
 - [x] **Fase B — Home** — `ProjectCard` migrado (`alt=""`, tokens, `--color-text-on-image`, `--padding-tag`).
 - [x] **Lote 1 — Shared** — `SectionHeading` (sin duplicación de `.eyebrow`), `Screenshot`, `Reflections`, `Impact`, `Contribution` (sin cambios).
+- [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados). `Comparison` verificado sin cambios.
 
 ### Pendientes
-- [ ] **Lote 2 — Shared medium:** `CaseStudyHero.astro`, `Comparison.astro`
 - [ ] **Lote 3 — Shared complejos:** `Index.astro`, `DataTable.astro`, `FlowTable.astro`, `DocumentationTable.astro`
 - [ ] **Quote.astro re-pasada:** aplicar `--color-text-on-image`, `--padding-tag`, `--transition-*` (revisado antes de añadir esos tokens)
 - [ ] **Migrar `@import` de Google Fonts a `<link>` en `BaseLayout`** (rendimiento)
 - [ ] **Consolidar componentes duplicados** (ver abajo)
+- [ ] **Decidir `Comparison` en mobile:** ¿colapsar a 1 columna ≤768px o mantener 2? Confirmar antes de tocar.
 
-## Consolidadas pendientes (detectadas en Lote 1)
+## Consolidadas pendientes (detectadas en Lotes 1 y 2)
 
 ### `TwoColumnList.astro` (candidato)
 Patrón idéntico en `Reflections.roadmap`, `Impact.evolution`, `Impact.pending`:
@@ -113,7 +114,19 @@ Duplicado entre `Reflections.sub-title` e `Impact.sub-title`:
 - `line-height: var(--line-height-h3)`
 - `font-weight: var(--weight-medium)`
 
-**Props:** `children` (slot) o `title: string`.
+**Props:** `title: string`.
+
+### `.eyebrow` contextual (patrón común)
+En `SectionHeading.astro` y `CaseStudyHero.astro` ya está resuelto: se delega la tipografía a `global.css` y cada componente solo añade `display: block` + `margin-bottom`. **Si aparece otro componente que redefine `.eyebrow` completo, migrarlo a este patrón.**
+
+### Patrón "callout con borde de acento" (candidato)
+Duplicado entre `Impact.limitation` y `CaseStudyHero.nda-disclaimer`:
+- `padding: var(--padding-callout)`
+- `border-left: var(--border-callout) solid var(--color-accent)`
+- `border-radius: var(--radius-callout)`
+- `background: var(--color-bg-callout)`
+
+**Candidato a componente `Callout.astro`** con slot. No urgente.
 
 **No consolidar hasta cerrar Lote 3.** Documentar aquí si aparece más duplicación.
 
@@ -126,13 +139,18 @@ Duplicado entre `Reflections.sub-title` e `Impact.sub-title`:
 | `Reflections.astro` | ✅ Revisado (Lote 1) |
 | `Impact.astro` | ✅ Revisado (Lote 1) |
 | `Contribution.astro` | ✅ Revisado (Lote 1, sin cambios) |
+| `CaseStudyHero.astro` | ✅ Revisado (Lote 2) |
+| `Comparison.astro` | ✅ Revisado (Lote 2, sin cambios) |
 | `Quote.astro` | ⚠️ Revisado antes de nuevos tokens — re-pasar |
-| `CaseStudyHero.astro` | ⏳ Lote 2 |
-| `Comparison.astro` | ⏳ Lote 2 |
 | `Index.astro` | ⏳ Lote 3 |
 | `DataTable.astro` | ⏳ Lote 3 |
 | `FlowTable.astro` | ⏳ Lote 3 |
 | `DocumentationTable.astro` | ⏳ Lote 3 |
+
+## Decisiones pendientes (requieren confirmación tuya)
+
+1. **`Comparison` en mobile:** ¿2 columnas o 1? (ver sección "Consolidadas pendientes").
+2. **`h1` en mobile de CaseStudyHero:** `font-size: 2rem` hardcoded. ¿Añadir token `--text-h1-mobile: 2rem` o dejar hardcoded hasta que haya más de un uso?
 
 ## Cómo trabajar con IA en este repo
 1. Al iniciar sesión, pega este `ARCHITECTURE.md` como contexto.
