@@ -13,7 +13,6 @@ const t = en;
 <BaseLayout 
   title="Katherine Gaspare"
   content={t}
-  narrow
 >
 
   <div class="sections">
@@ -30,9 +29,8 @@ const t = en;
     --section-spacing: 80px;
   }
 
-  /* El último ya tiene el padding-bottom del <main> de BaseLayout.
-     Sin esto, Closing suma dos paddings antes del footer. */
-  .sections :global(section:last-child) {
+  /* last-of-type es robusto a futuros hijos que no sean <section> */
+  .sections > :global(section:last-of-type) {
     padding-bottom: 0;
   }
 </style>

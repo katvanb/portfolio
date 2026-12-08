@@ -8,7 +8,7 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
 
-  /* Back-compat aliases used across components */
+  /* Back-compat aliases (DEPRECATED — migrar a --font-*) */
   --font-family-primary: var(--font-body);
   --font-family-ui: var(--font-body);
   --font-family-mono: var(--font-mono);
@@ -83,14 +83,11 @@
   --text-label: 1rem;          /* 16px */
   --text-body: 1rem;           /* 16px */
   --text-table: 0.875rem;      /* 14px */
-  --text-footer: 0.75rem;      /* 12px */
 
-  /* Back-compat size aliases */
-  --font-size-display: 2.5rem;
+  /* Back-compat size aliases (DEPRECATED — migrar a --text-*) */
   --font-size-h1: 2.5rem;
   --font-size-h2: 1.25rem;
   --font-size-h3: 1.125rem;
-  --font-size-body-lg: 1rem;
   --font-size-body: 1rem;
   --font-size-small: 0.875rem;
   --font-size-label: 1rem;
@@ -104,6 +101,7 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
+  /* Back-compat weight aliases (DEPRECATED — migrar a --weight-*) */
   --font-weight-display: 500;
   --font-weight-h1: 500;
   --font-weight-h2: 500;
@@ -118,9 +116,6 @@
 
 
   /* Line heights */
-  --leading-tight: 1.2;
-  --leading-normal: 1.5;
-
   --line-height-display: 1.2;
   --line-height-h1: 1.2;
   --line-height-h2: 1.2;
@@ -155,7 +150,6 @@
   --space-md: 32px;
   --space-lg: 40px;
   --space-xl: 80px;
-  --space-2xl: 96px;
 
   /* Semantic spacing */
   --gap-blocks: 40px;    /* Between sections */
@@ -166,7 +160,7 @@
   --gap-cards: 16px;     /* Horizontal cards */
   --gap-grid: 8px;       /* Image grid (vertical & horizontal) */
   --gap-caption: 8px;    /* Image to caption */
-  --quote-width: 70%;   /* Quote block width */
+  --quote-width: 70%;    /* Quote block width */
 
   /* Component paddings */
   --padding-callout: 12px 8px;
@@ -194,7 +188,7 @@
   ======================================== */
 
   --container-width: 46.875rem; /* 750px */
-  --content-width: 46.875rem;   /* 750px */
+  --content-width: 46.875rem;   /* 750px — reservado para layouts más estrechos */
 
   --sidebar-expanded: 280px;
   --sidebar-collapsed: 0px;

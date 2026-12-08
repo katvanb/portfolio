@@ -7,28 +7,16 @@
 }
 
 
-@media (pointer: fine) {
+/* El cursor nativo solo se oculta cuando el cursor custom está montado.
+   BaseLayout.astro añade `has-cursor` al <html> únicamente si:
+   pointer: fine && !prefers-reduced-motion && JS OK.
+   Si algo falla, no hay clase y el cursor nativo sigue funcionando. */
 
-  *,
-  *::before,
-  *::after {
-    cursor: none !important;
-  }
-
-}
-
-
-/* El cursor personalizado no se monta cuando el usuario pide
-   movimiento reducido; en ese caso devolvemos el cursor nativo. */
-
-@media (pointer: fine) and (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    cursor: auto !important;
-  }
-
+html.has-cursor,
+html.has-cursor *,
+html.has-cursor *::before,
+html.has-cursor *::after {
+  cursor: none !important;
 }
 
 
@@ -116,28 +104,17 @@ b {
 ======================================== */
 
 .eyebrow {
-
   font-family: var(--font-mono);
-
   font-size: var(--text-label);
-
   text-transform: uppercase;
-
   font-weight: var(--weight-medium);
-
   letter-spacing: 0;
-
   line-height: var(--line-height-label);
-
   color: var(--color-accent);
-
 }
 
 
 ::selection {
-
   background: var(--color-accent);
-
   color: var(--color-bg-primary);
-
 }
