@@ -101,10 +101,10 @@ src/
 - [x] **Lote 1 — Shared** — `SectionHeading` (sin duplicación de `.eyebrow`), `Screenshot`, `Reflections`, `Impact`, `Contribution` (sin cambios).
 - [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados, **toggle "summary/long version" eliminado — era código muerto**). `Comparison` verificado + responsive 1 columna añadido en ≤768px.
 - [x] **Lote 3 — Shared** — `DataTable` (caption a11y + `--letter-spacing-label`), `FlowTable` (verificado sin cambios), `Index` (**`:focus-within` a11y, `prefers-reduced-motion`, resize throttled**, tokens en transitions/gap/line-height), `DocumentationTable` (verificado sin cambios).
+- [x] **Fase C — Rendimiento** — Google Fonts migrado de `@import` en CSS a `<link preconnect>` en `BaseLayout`. Elimina el waterfall CSS→fuentes.
+| `Quote.astro` | ✅ Revisado (cerrado) |
 
 ### Pendientes
-- [ ] **Quote.astro re-pasada:** aplicar `--color-text-on-image`, `--padding-tag`, `--transition-*` (revisado antes de añadir esos tokens).
-- [ ] **Migrar `@import` de Google Fonts a `<link>` en `BaseLayout`** (rendimiento).
 - [ ] **Consolidar componentes duplicados** (ver abajo).
 
 ## Consolidadas pendientes (detectadas en Lotes 1, 2 y 3)
