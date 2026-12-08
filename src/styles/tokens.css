@@ -202,6 +202,8 @@
   --topbar-height: 56px;
   --footer-height: 64px;
 
+  --prose-max-width: 800px; /* ancho máximo de párrafos largos en case studies */
+
 
    /* ========================================
      Motion

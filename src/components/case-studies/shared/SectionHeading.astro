@@ -35,54 +35,26 @@ const { title, eyebrow } = Astro.props;
 }
 
 
+/* .eyebrow base vive en global.css. Aquí solo lo específico de este contexto. */
 .eyebrow {
-
   display: block;
-
   margin-bottom: var(--gap-label);
-
-  color: var(--color-accent);
-
-  font-family: var(--font-mono);
-
-  font-size: var(--text-label);
-
-  text-transform: uppercase;
-
-  font-weight: var(--weight-medium);
-
-  letter-spacing: 0;
-
-  line-height: var(--line-height-label);
-
 }
 
 
 .heading-row {
-
   display: flex;
-
   align-items: baseline;
-
   gap: var(--space-md);
-
 }
 
 
 h2 {
-
   margin: 0;
-
   color: var(--color-highlight);
-
   font-size: var(--text-block-title);
-
   line-height: var(--line-height-h2);
-
-  font-weight: var(--font-weight-h2);
-
   letter-spacing: var(--letter-spacing-h2);
-
 }
 
 </style>
