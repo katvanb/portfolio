@@ -102,7 +102,8 @@ src/
 - [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados, **toggle "summary/long version" eliminado — era código muerto**). `Comparison` verificado + responsive 1 columna añadido en ≤768px.
 - [x] **Lote 3 — Shared** — `DataTable` (caption a11y + `--letter-spacing-label`), `FlowTable` (verificado sin cambios), `Index` (**`:focus-within` a11y, `prefers-reduced-motion`, resize throttled**, tokens en transitions/gap/line-height), `DocumentationTable` (verificado sin cambios).
 - [x] **Fase C — Rendimiento** — Google Fonts migrado de `@import` en CSS a `<link preconnect>` en `BaseLayout`. Elimina el waterfall CSS→fuentes.
-| `Quote.astro` | ✅ Revisado (cerrado) |
+- [x] **Lote 3 — Shared** — `DataTable` (...), `FlowTable` (...), `Index` (...), `DocumentationTable` (...), `Quote` (re-pasada, sin cambios funcionales). **Los 11 shared cerrados.**
+
 
 ### Pendientes
 - [ ] **Consolidar componentes duplicados** (ver abajo).
@@ -158,7 +159,7 @@ En `SectionHeading.astro` y `CaseStudyHero.astro` se delega la tipografía a `gl
 | `FlowTable.astro` | ✅ Revisado (Lote 3) |
 | `DocumentationTable.astro` | ✅ Revisado (Lote 3) |
 | `Index.astro` | ✅ Revisado (Lote 3) |
-| `Quote.astro` | ⚠️ Pendiente re-pasada con nuevos tokens |
+| `Quote.astro` | ✅ Revisado (cerrado) |
 
 ## Decisiones pendientes (requieren confirmación tuya)
 
