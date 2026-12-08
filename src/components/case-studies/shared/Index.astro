@@ -45,184 +45,99 @@ const { sections, ariaLabel = "Case study sections" } = Astro.props;
 <style>
 
 .case-study-index {
-
   position: fixed;
-
   top: 50%;
   right: 0;
-
   transform: translateY(-50%);
-
   z-index: 50;
-
   width: 210px;
-
   padding: 24px 24px 24px 12px;
-
-  /*
-   * El propio índice es ahora
-   * la zona interactiva.
-   */
   pointer-events: auto;
-
 }
 
 
 .index-items {
-
   display: flex;
-
   flex-direction: column;
-
   align-items: flex-end;
-
   gap: 5px;
-
 }
 
-
-/* Individual item */
 
 .index-item {
-
   display: flex;
-
   flex-direction: row-reverse;
-
   align-items: center;
-
-  gap: 8px;
-
+  gap: var(--space-xs);
   color: var(--color-text-secondary);
-
   text-decoration: none;
-
 }
 
-
-/* Lines */
 
 .index-line {
-
   width: 18px;
   height: 2px;
-
   flex-shrink: 0;
-
   background: var(--color-text-secondary);
-
   opacity: .45;
-
   transition:
-    width .2s ease,
-    background .2s ease,
-    opacity .2s ease;
-
+    width var(--transition-fast),
+    background var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
-
-/* Labels */
 
 .index-label {
-
   max-width: 0;
-
   overflow: hidden;
-
   white-space: nowrap;
-
   opacity: 0;
-
   transform: translateX(6px);
-
   color: var(--color-text-secondary);
-
   font-size: 12px;
-
-  line-height: 1.2;
-
+  line-height: var(--line-height-label);
   transition:
-    max-width .25s ease,
-    opacity .2s ease,
-    transform .2s ease,
-    color .2s ease;
-
+    max-width var(--transition-fast),
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    color var(--transition-fast);
 }
 
 
-/*
- * EXPANDED
- *
- * Al hacer hover sobre cualquier parte
- * del índice, todos los títulos aparecen.
- */
-
-.case-study-index.expanded .index-label {
-
+/* Expandir con hover (ratón) O con focus (teclado) */
+.case-study-index.expanded .index-label,
+.case-study-index:focus-within .index-label {
   max-width: 160px;
-
   opacity: 1;
-
   transform: translateX(0);
-
 }
 
 
-/*
- * Cuando está expandido las líneas
- * se retraen.
- */
-
-.case-study-index:hover .index-line {
-
+.case-study-index:hover .index-line,
+.case-study-index:focus-within .index-line {
   width: 0;
-
   opacity: 0;
-
 }
 
 
-/*
- * Hover sobre una sección específica
- */
-
-.index-item:hover .index-label {
-
+.index-item:hover .index-label,
+.index-item:focus-visible .index-label {
   color: var(--color-accent);
-
 }
 
 
-/*
- * Aunque las líneas estén retraídas,
- * la sección bajo hover puede mostrar
- * una pequeña línea accent.
- */
-
-.index-item:hover .index-line {
-
+.index-item:hover .index-line,
+.index-item:focus-visible .index-line {
   width: 22px;
-
   background: var(--color-accent);
-
   opacity: 1;
-
 }
 
 
-/*
- * ACTIVE SECTION
- *
- * Cuando el índice está cerrado:
- * línea más larga y ligeramente opaca.
- */
-
+/* ACTIVE SECTION */
 .index-item.active {
-
   pointer-events: none;
-
 }
-
 
 .index-item.active .index-line {
   width: 34px;
@@ -232,82 +147,47 @@ const { sections, ariaLabel = "Case study sections" } = Astro.props;
 }
 
 .index-item.active .index-label {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(6px);
   color: var(--color-accent);
   font-weight: var(--weight-medium);
 }
 
-
-/*
- * Cuando el índice está expandido,
- * la sección activa vuelve a comportarse
- * como una línea retraída.
- */
-
-.case-study-index:hover .index-item.active .index-line {
-
+.case-study-index:hover .index-item.active .index-line,
+.case-study-index:focus-within .index-item.active .index-line {
   width: 0;
-
   opacity: 0;
-
 }
 
-
-/*
- * IMPORTANTE:
- * la sección activa NO muestra texto
- * cuando el índice está cerrado.
- */
-
-.index-item.active .index-label {
-
-  max-width: 0;
-
-  opacity: 0;
-
-  transform: translateX(6px);
-
-}
-
-
-/*
- * Pero cuando el índice está expandido,
- * todos muestran su texto.
- */
-
-.case-study-index:hover .index-item.active .index-label {
-
+.case-study-index:hover .index-item.active .index-label,
+.case-study-index:focus-within .index-item.active .index-label {
   max-width: 160px;
-
   opacity: 1;
-
   transform: translateX(0);
-
 }
 
 
-/*
- * Mobile
- */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .index-line,
+  .index-label {
+    transition: none;
+  }
+}
+
 
 @media (max-width: 1200px) {
-
   .case-study-index {
-
     right: var(--space-md);
-
   }
-
 }
 
 
 @media (max-width: 768px) {
-
   .case-study-index {
-
     display: none;
-
   }
-
 }
 
 </style>
@@ -315,79 +195,48 @@ const { sections, ariaLabel = "Case study sections" } = Astro.props;
 
 <script>
 
-const index =
-  document.getElementById("case-study-index");
-
-const items =
-  document.querySelectorAll<HTMLElement>(
-    ".index-item"
-  );
+const index = document.getElementById("case-study-index");
+const items = document.querySelectorAll<HTMLElement>(".index-item");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 
-const sections =
-  Array.from(items)
-    .map((item) => {
-
-      const id =
-        item.dataset.section;
-
-      if (!id) return null;
-
-      return document.getElementById(id);
-
-    })
-    .filter(
-      (section): section is HTMLElement =>
-        section !== null
-    );
+const sections = Array.from(items)
+  .map((item) => {
+    const id = item.dataset.section;
+    if (!id) return null;
+    return document.getElementById(id);
+  })
+  .filter((section): section is HTMLElement => section !== null);
 
 
 const updateActiveSection = () => {
-
-  const scrollPosition =
-    window.scrollY + window.innerHeight * 0.35;
-
-
+  const scrollPosition = window.scrollY + window.innerHeight * 0.35;
   let activeSection: HTMLElement | null = null;
 
-
   sections.forEach((section) => {
-
-    if (
-      section.offsetTop <= scrollPosition
-    ) {
-
+    if (section.offsetTop <= scrollPosition) {
       activeSection = section;
-
     }
-
   });
-
 
   items.forEach((item) => {
-
     item.classList.toggle(
       "active",
-      item.dataset.section ===
-        activeSection?.id
+      item.dataset.section === activeSection?.id
     );
-
   });
-
 };
 
 
-window.addEventListener(
-  "scroll",
-  updateActiveSection,
-  { passive: true }
-);
+window.addEventListener("scroll", updateActiveSection, { passive: true });
 
 
-window.addEventListener(
-  "resize",
-  updateActiveSection
-);
+// Resize throttled
+let resizeTimeout: number | null = null;
+window.addEventListener("resize", () => {
+  if (resizeTimeout !== null) window.clearTimeout(resizeTimeout);
+  resizeTimeout = window.setTimeout(updateActiveSection, 100);
+});
 
 
 updateActiveSection();
@@ -398,38 +247,23 @@ updateActiveSection();
 // =========================
 
 items.forEach((item) => {
-
   item.addEventListener("click", (event) => {
-
     event.preventDefault();
-
-    const id =
-      item.dataset.section;
-
+    const id = item.dataset.section;
     if (!id) return;
 
-    const target =
-      document.getElementById(id);
-
+    const target = document.getElementById(id);
     if (!target) return;
 
     const offset = 80;
-
     const targetPosition =
-      target.getBoundingClientRect().top +
-      window.scrollY -
-      offset;
+      target.getBoundingClientRect().top + window.scrollY - offset;
 
     window.scrollTo({
-
       top: targetPosition,
-
-      behavior: "smooth"
-
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
     });
-
   });
-
 });
 
 
@@ -439,48 +273,24 @@ items.forEach((item) => {
 
 let closeTimeout: number | null = null;
 
-
 const showIndex = () => {
-
   if (closeTimeout !== null) {
-
     window.clearTimeout(closeTimeout);
-
     closeTimeout = null;
-
   }
-
   index?.classList.add("expanded");
-
 };
-
 
 const hideIndex = () => {
-
   if (closeTimeout !== null) {
-
     window.clearTimeout(closeTimeout);
-
   }
-
   closeTimeout = window.setTimeout(() => {
-
     index?.classList.remove("expanded");
-
   }, 180);
-
 };
 
-
-index?.addEventListener(
-  "mouseenter",
-  showIndex
-);
-
-
-index?.addEventListener(
-  "mouseleave",
-  hideIndex
-);
+index?.addEventListener("mouseenter", showIndex);
+index?.addEventListener("mouseleave", hideIndex);
 
 </script>

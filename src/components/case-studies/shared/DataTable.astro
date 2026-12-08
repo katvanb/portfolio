@@ -5,6 +5,7 @@ interface Props {
   emphasis?: number[];
   note?: string;
   columnWidths?: string[];
+  caption?: string;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   emphasis = [0],
   note,
   columnWidths,
+  caption,
 } = Astro.props;
 ---
 
@@ -115,7 +117,7 @@ th {
 
   font-weight: var(--weight-medium);
 
-  letter-spacing: 0;
+  letter-spacing: var(--letter-spacing-label);
 
   line-height: var(--line-height-label);
 

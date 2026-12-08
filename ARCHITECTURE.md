@@ -86,7 +86,7 @@
 - [x] **Fase B — Layout** — `Topbar` y `Sidebar` migrados; fixes a11y (`aria-expanded`), `isMobile` reactivo, `dvh`, `smoothScrollTo` extraído.
 - [x] **Fase B — Home** — `ProjectCard` migrado (`alt=""`, tokens, `--color-text-on-image`, `--padding-tag`).
 - [x] **Lote 1 — Shared** — `SectionHeading` (sin duplicación de `.eyebrow`), `Screenshot`, `Reflections`, `Impact`, `Contribution` (sin cambios).
-- [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados). `Comparison` verificado sin cambios.
+- [x] **Lote 2 — Shared** — `CaseStudyHero` (sin duplicación de `.eyebrow`, `alt=""` en heroImage, `--transition-fast`, prop `ndaText` huérfano eliminado, max-widths consolidados, **toggle "summary/long version" eliminado — era código muerto, ningún case study definía `summary`**). `Comparison` verificado + responsive 1 columna añadido en ≤768px.
 
 ### Pendientes
 - [ ] **Lote 3 — Shared complejos:** `Index.astro`, `DataTable.astro`, `FlowTable.astro`, `DocumentationTable.astro`
