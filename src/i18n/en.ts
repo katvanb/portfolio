@@ -575,11 +575,11 @@ const en = {
       title: "See it in action",
       tabs: {
         realTimeConsumption: {
-          label: "Real-time consumption",
+          label: "Consumption",
           description: "Watch how credits are consumed in real time across sub-organizations"
         },
         subOrganizations: {
-          label: "Sub-organizations",
+          label: "Sub-orgs",
           description: "Manage the sub-organizations' credits"
         }
       }
