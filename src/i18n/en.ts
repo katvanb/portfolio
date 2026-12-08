@@ -109,6 +109,12 @@ const en = {
 
     copied: "Copied",
 
+    cursorEmail: "Copy my Email",
+    
+    cursorLinkedIn: "See you there!",
+
+    cursorResume: "Open in new tab",
+
   },
 
   controls: {

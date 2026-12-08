@@ -6,6 +6,9 @@ interface Props {
     resume: string;
     credit: string;
     copied: string;
+    cursorEmail?: string;
+    cursorLinkedIn?: string;
+    cursorResume?: string;
   };
 }
 
@@ -21,43 +24,40 @@ const { content } = Astro.props;
       {content.credit}
     </p>
 
-
     <div class="actions">
 
       <button
         class="email"
         id="footer-email-button"
         data-copied={content.copied}
+        data-cursor-text={content.cursorEmail ?? content.email}
+        data-cursor-icon="copy"
         aria-label={content.email}
       >
-        <span>
-          {content.email}
-        </span>
+        <span>{content.email}</span>
       </button>
-
 
       <a
         href="https://www.linkedin.com/in/katherine-gaspare/"
         target="_blank"
         rel="noopener noreferrer"
         class="linkedin"
+        data-cursor-text={content.cursorLinkedIn ?? content.linkedin}
+        data-cursor-icon="hand"
         aria-label={content.linkedin}
       >
-        <span>
-          {content.linkedin}
-        </span>
+        <span>{content.linkedin}</span>
       </a>
 
-
       <a
-        href={`${import.meta.env.BASE_URL}Katherine-Gaspare-CV.pdf`}
+        href={`${import.meta.env.BASE_URL}Katherine-Gaspare-CV-Product-Designer.pdf`}
         class="resume"
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor-text={content.cursorResume ?? content.resume}
+        data-cursor-icon="download"
       >
-        <span>
-          {content.resume}
-        </span>
+        <span>{content.resume}</span>
       </a>
 
     </div>
@@ -85,9 +85,13 @@ const { content } = Astro.props;
 
   padding: 0 40px;
 
-  background: var(--color-chrome);
+  /* DEFAULT: chrome neutro */
+  /*background: var(--color-chrome);
+  border-top: 1px solid var(--color-border);*/
 
-  border-top: 1px solid var(--color-border);
+  /* TEST accent: descomentá estas 2 y comentá las 2 de arriba */
+  background: var(--color-accent);
+  border-top: none;
 
   z-index: 250;
 
@@ -235,6 +239,23 @@ const { content } = Astro.props;
 
   }
 
+}
+
+/* ── TEST accent: solo si el footer es accent ── */
+.footer .credit,
+.footer .actions a,
+.footer .actions button {
+  color: var(--color-text-on-image);
+}
+.footer .actions a:hover,
+.footer .actions button:hover {
+  color: var(--color-text-on-image);
+  opacity: 0.75;
+}
+.email.copied,
+.email.copied span {
+  color: var(--color-text-on-image) !important;
+  opacity: 0.75;
 }
 
 </style>

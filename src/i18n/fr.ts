@@ -109,6 +109,12 @@ const fr = {
 
     copied: "Copié",
 
+    cursorEmail: "Choper mon e-mail",
+    
+    cursorLinkedIn: "À très vite ! ",
+
+    cursorResume: "Découvrir mon CV",
+
   },
 
   controls: {

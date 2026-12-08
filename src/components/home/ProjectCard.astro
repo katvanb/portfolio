@@ -10,7 +10,7 @@ interface Props {
 const { title, tags, link, image, action } = Astro.props;
 ---
 
-<a href={link} class="card" data-cursor-text={action}>
+<a href={link} class="card" data-cursor-text={action} data-project-card>
 
   <div class="media">
 
@@ -20,18 +20,13 @@ const { title, tags, link, image, action } = Astro.props;
       loading="lazy"
     />
 
-
     <div class="tags">
-
       {tags.map((tag) => (
         <span class="tag">{tag}</span>
       ))}
-
     </div>
 
-
     <div class="shade" aria-hidden="true"></div>
-
 
     <h3 class="title">
       {title}
@@ -41,14 +36,9 @@ const { title, tags, link, image, action } = Astro.props;
 
 </a>
 
-
 <style>
 
-.card {
-  display: block;
-  min-width: 0;
-}
-
+.card { display: block; min-width: 0; }
 
 .media {
   position: relative;
@@ -59,7 +49,6 @@ const { title, tags, link, image, action } = Astro.props;
   background: var(--color-bg-secondary);
 }
 
-
 .media img {
   display: block;
   width: 100%;
@@ -68,24 +57,35 @@ const { title, tags, link, image, action } = Astro.props;
   transition: transform .5s ease;
 }
 
+.card:hover .media img { transform: scale(1.03); }
 
-.card:hover .media img {
-  transform: scale(1.03);
-}
-
+/* ── Chips: ocultos por default, revelados al hover / focus / scroll ── */
 
 .tags {
   position: absolute;
   top: var(--gap-grid);
   left: var(--gap-grid);
   right: var(--gap-grid);
-
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-grid);
   z-index: 2;
+
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--transition-medium),
+    transform var(--transition-medium);
+  pointer-events: none;
 }
 
+.card:hover .tags,
+.card:focus-within .tags,
+.card.is-revealed .tags {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
 
 .tag {
   padding: 4px 8px;
@@ -99,25 +99,18 @@ const { title, tags, link, image, action } = Astro.props;
   white-space: nowrap;
 }
 
-
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, .62),
-    rgba(0, 0, 0, 0) 55%
-  );
+  background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0) 55%);
   z-index: 1;
 }
-
 
 .title {
   position: absolute;
   left: var(--space-sm);
   right: var(--space-sm);
   bottom: 14px;
-
   margin: 0;
   color: #F9F9FB;
   font-family: var(--font-display);
@@ -128,4 +121,30 @@ const { title, tags, link, image, action } = Astro.props;
   z-index: 2;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .tags { opacity: 1; transform: none; transition: none; pointer-events: auto; }
+}
+
 </style>
+
+<script>
+  const hoverCapable = window.matchMedia('(hover: hover)').matches;
+
+  if (!hoverCapable && 'IntersectionObserver' in window) {
+    const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+    if (cards.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      cards.forEach((card) => observer.observe(card));
+    }
+  }
+</script>

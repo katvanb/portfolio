@@ -109,6 +109,12 @@ const es = {
 
     copied: "Copiado",
 
+    cursorEmail: "Copia mi email",
+    
+    cursorLinkedIn: "¡Nos vemos!",
+
+    cursorResume: "Abre mi CV",
+
   },
 
   controls: {

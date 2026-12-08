@@ -4,7 +4,7 @@ import Topbar from "../components/layout/Topbar.astro";
 import Sidebar from "../components/layout/Sidebar.astro";
 import Footer from "../components/layout/Footer.astro";
 import Lightbox from "../components/layout/Lightbox.astro";
-import { Eye, Hand, HandFist } from "lucide-astro";
+import { Eye, Hand, HandFist, Copy, Download } from "lucide-astro";
 
 interface Props {
   title: string;
@@ -43,6 +43,9 @@ const { title, description = "Product Designer portfolio", content, lang = "en",
 
     <div class="cursor" id="cursor" aria-hidden="true">
       <Eye class="cursor-eye" size={14} />
+      <Copy class="cursor-icon cursor-icon-copy" size={14} />
+      <Hand class="cursor-icon cursor-icon-hand" size={14} />
+      <Download class="cursor-icon cursor-icon-download" size={14} />
       <span class="cursor-chip-text" id="cursor-chip-text"></span>
       <Hand class="cursor-hand cursor-hand-grab" size={18} />
       <HandFist class="cursor-hand cursor-hand-grabbing" size={18} />
@@ -154,36 +157,30 @@ main {
 ======================================== */
 
 .cursor {
-
   position: fixed;
-
   top: 0;
-
   left: 0;
-
   width: 10px;
-
   height: 10px;
-
-  border-radius: 50%;
-
+  border-radius: 999px;
   background: var(--color-accent);
-
   transform: translate(-50%, -50%);
-
   pointer-events: none;
-
   z-index: 9999;
-
   opacity: 0;
 
+  /* Clamp que anima — arranca igual al width */
+  max-width: 10px;
+  max-height: 10px;
+  overflow: hidden;
+
   transition:
-    width .2s ease,
-    height .2s ease,
+    max-width .32s ease,
+    max-height .32s ease,
+    padding .32s ease,
     background .2s ease,
     border-color .2s ease,
     opacity .3s ease;
-
 }
 
 
@@ -195,62 +192,75 @@ main {
 
 
 .cursor.cursor-active {
-
   width: 24px;
-
   height: 24px;
-
+  max-width: 24px;
+  max-height: 24px;
   background: var(--color-accent-soft);
-
   border: 1.5px solid var(--color-accent);
-
 }
 
 
 /* ========================================
-   Cursor chip (hover on case study cards)
+   Cursor chip (data-cursor-text)
 ======================================== */
 
 .cursor-eye,
+.cursor-icon,
 .cursor-chip-text {
   display: none;
 }
 
 
 #cursor.cursor-chip {
+  max-width: 200px; /* ← techos de seguridad durante el morph */
+  max-height: 60px; /* ← el elemento toma su tamaño natural (content+padding) */
+                    /*   y los max-* crecen desde 10px a estos topes */
 
   width: auto;
   height: auto;
-
   padding: 7px 14px;
-
   border-radius: 999px;
-
   border: none;
-
   background: var(--color-accent);
-
   color: #fff;
-
   display: flex;
   align-items: center;
   gap: 7px;
-
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 500;
-
   white-space: nowrap;
-
   line-height: 1;
 }
 
+/* Icono default (eye) cuando no hay data-icon */
 #cursor.cursor-chip .cursor-eye {
   display: block;
 }
 
+/* Iconos específicos — solo uno visible según data-icon */
+#cursor.cursor-chip[data-icon="copy"] .cursor-eye,
+#cursor.cursor-chip[data-icon="hand"] .cursor-eye,
+#cursor.cursor-chip[data-icon="download"] .cursor-eye {
+  display: none;
+}
+
+#cursor.cursor-chip[data-icon="copy"] .cursor-icon-copy,
+#cursor.cursor-chip[data-icon="hand"] .cursor-icon-hand,
+#cursor.cursor-chip[data-icon="download"] .cursor-icon-download {
+  display: block;
+}
+
+/* Texto del chip */
 #cursor.cursor-chip .cursor-chip-text {
   display: block;
+}
+
+/* Sobre footer accent → chip usa --color-highlight (azul del index) */
+#cursor.cursor-chip[data-on-accent="true"] {
+  background: var(--color-highlight);
+  color: var(--color-bg-primary);
 }
 
 
@@ -265,21 +275,16 @@ main {
 
 #cursor.cursor-grab,
 #cursor.cursor-grabbing {
-
   display: grid;
   place-items: center;
-
   width: 40px;
   height: 40px;
-
+  max-width: 40px;
+  max-height: 40px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-
   background: rgba(12, 12, 16, 0.62);
-
   color: #fff;
-
   backdrop-filter: blur(4px);
-
 }
 
 
@@ -412,48 +417,64 @@ if (
   });
 
 
-  // ========================================
-  // Cursor chip (case study cards)
-  // ========================================
+// ========================================
+// Cursor chip (data-cursor-text + data-cursor-icon)
+// ========================================
 
-  const cursorChipText =
-    document.getElementById("cursor-chip-text");
+const cursorChipText =
+  document.getElementById("cursor-chip-text");
 
-  document.addEventListener("mouseover", (event) => {
+document.addEventListener("mouseover", (event) => {
 
-    const target = event.target as HTMLElement | null;
+  const target = event.target as HTMLElement | null;
 
-    const chipEl =
-      target?.closest<HTMLElement>(
-        "[data-cursor-text]"
-      );
+  const chipEl =
+    target?.closest<HTMLElement>(
+      "[data-cursor-text]"
+    );
 
-    if (chipEl && cursorChipText) {
+  if (chipEl && cursorChipText) {
 
-      cursorChipText.textContent =
-        chipEl.dataset.cursorText || "";
+    cursorChipText.textContent =
+      chipEl.dataset.cursorText || "";
 
-      cursor!.classList.add("cursor-chip");
+    cursor!.classList.add("cursor-chip");
 
+    // Icono (opcional): data-cursor-icon="copy|hand|download"
+    if (chipEl.dataset.cursorIcon) {
+      cursor!.dataset.icon = chipEl.dataset.cursorIcon;
+    } else {
+      delete cursor!.dataset.icon;
     }
 
-  });
-
-  document.addEventListener("mouseout", (event) => {
-
-    const from = event.target as HTMLElement | null;
-    const to = event.relatedTarget as HTMLElement | null;
-
-    if (
-      from?.closest("[data-cursor-text]") &&
-      !to?.closest("[data-cursor-text]")
-    ) {
-
-      cursor!.classList.remove("cursor-chip");
-
+    // Footer (fondo accent) → invertir color del chip
+    if (chipEl.closest(".footer")) {
+      cursor!.dataset.onAccent = "true";
+    } else {
+      delete cursor!.dataset.onAccent;
     }
 
-  });
+  }
+
+});
+
+document.addEventListener("mouseout", (event) => {
+
+  const from = event.target as HTMLElement | null;
+  const to = event.relatedTarget as HTMLElement | null;
+
+  if (
+    from?.closest("[data-cursor-text]") &&
+    !to?.closest("[data-cursor-text]")
+  ) {
+
+    cursor!.classList.remove("cursor-chip");
+    delete cursor!.dataset.icon;
+    delete cursor!.dataset.onAccent;
+
+  }
+
+});
 
 }
 
